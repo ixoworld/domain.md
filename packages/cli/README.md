@@ -20,7 +20,17 @@ distribution, and signer checks that remain unresolved; it is not an executable 
 Static validation never proves live authority. Anchored and runtime reports enumerate the resolver, CID,
 revocation, trusted-clock, and chain checks that remain external.
 
-The bundled `1.0.0-rc.3` contract models constitutional subjects independently of legal form. Every domain
+Every finding carries the specification statements (`DMD-NNN`) its rule enforces. For anchored and runtime
+documents, `runtime-external-checks-required` lists the runtime-layer statements a static pass leaves
+unverified.
+
+```bash
+npx domainmd spec --unchecked            # every statement static validation cannot verify, with its layer
+npx domainmd lint ./domain.md --unchecked # the same list, narrowed to the document's profile
+npx domainmd lint ./domain.md --as-of 2026-12-31 # also evaluate stale-domain-index
+```
+
+The bundled `1.0.0-rc.4` contract models constitutional subjects independently of legal form. Every domain
 declares a uniform `constitution.subject_profile`; exported subject-type and archetype constants cover
 assets, work, information, places, biological subjects, networks, governance patterns, claims, wallets,
 and agentic twins.

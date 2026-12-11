@@ -1,5 +1,6 @@
 import { CANONICAL_SECTIONS, KNOWN_TOP_LEVEL_KEYS } from './constants.js';
 import validators from './compiled-validators.js';
+import { runtimeStatementIds } from './unchecked.js';
 import type {
   ConformanceProfile,
   DomainDocument,
@@ -11,6 +12,56 @@ import type {
 const AUTHOR_PLACEHOLDER = /\{\{[^{}\n]+\}\}/;
 const PUBLISH_PLACEHOLDER = /<<FILL_AT_PUBLISH:[A-Za-z0-9_.-]+>>/;
 const validateSchema = validators.domain;
+/** The `manifest_type` each `domain.type` defines (§4.4). */
+const MANIFEST_TYPE_BY_DOMAIN_TYPE: Readonly<Record<string, string>> = {
+  dao: 'charter',
+  organisation: 'charter',
+  project: 'charter',
+  pod: 'charter',
+  asset: 'dossier',
+  investment: 'prospectus',
+  portfolio: 'prospectus',
+  deed: 'terms',
+  protocol: 'specification',
+  dataset: 'datasheet',
+  device: 'device-profile',
+};
+const STANDARD_DISCLOSURE_PASS: Readonly<Record<string, number>> = {
+  description: 2,
+  changelog: 2,
+  manifest: 3,
+};
+const DAY_MS = 86_400_000;
+
+export interface SemanticOptions {
+  /** Reference date for `stale-domain-index`; the rule is skipped when absent. */
+  asOf?: string;
+}
+
+function durationMs(duration: string): number | null {
+  const match =
+    /^P(?:(\d+)Y)?(?:(\d+)M)?(?:(\d+)W)?(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?$/.exec(
+      duration,
+    );
+  if (!match || match.slice(1).every((group) => group === undefined)) return null;
+  const [years, months, weeks, days, hours, minutes, seconds] = match
+    .slice(1)
+    .map((group) => (group === undefined ? 0 : Number(group))) as [
+    number,
+    number,
+    number,
+    number,
+    number,
+    number,
+    number,
+  ];
+  return (
+    (years * 365 + months * 30 + weeks * 7 + days) * DAY_MS +
+    hours * 3_600_000 +
+    minutes * 60_000 +
+    seconds * 1_000
+  );
+}
 
 function isRecord(value: unknown): value is DomainRecord {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -173,8 +224,8 @@ function validateDocuments(frontmatter: DomainRecord, findings: Finding[]): Set<
   const roles = entries
     .map((entry) => entry.role)
     .filter((role): role is string => typeof role === 'string');
-  for (const required of ['description', 'changelog']) {
-    if (!roles.includes(required))
+  for (const required of ['description', 'changelog'] as const) {
+    if (!roles.includes(required)) {
       add(
         findings,
         'error',
@@ -182,6 +233,50 @@ function validateDocuments(frontmatter: DomainRecord, findings: Finding[]): Set<
         `Missing universal document role ${required}.`,
         '/documents/entries',
       );
+      if (required === 'description')
+        add(
+          findings,
+          'error',
+          'missing-description-doc',
+          'No documents entry with role "description".',
+          '/documents/entries',
+        );
+      else
+        add(
+          findings,
+          'error',
+          'missing-changelog-doc',
+          'No documents entry with role "changelog".',
+          '/documents/entries',
+        );
+    }
+  }
+  const domainType = isRecord(frontmatter.domain) ? frontmatter.domain.type : undefined;
+  const expectedManifestType =
+    typeof domainType === 'string' ? MANIFEST_TYPE_BY_DOMAIN_TYPE[domainType] : undefined;
+  for (const entry of entries) {
+    if (
+      expectedManifestType !== undefined &&
+      entry.role === 'manifest' &&
+      entry.manifest_type !== expectedManifestType
+    ) {
+      add(
+        findings,
+        'warning',
+        'manifest-type-mismatch',
+        `Domain type ${JSON.stringify(domainType)} defines a ${expectedManifestType} manifest; found manifest_type ${JSON.stringify(entry.manifest_type)}.`,
+        '/documents/entries',
+      );
+    }
+  }
+  if (expectedManifestType !== undefined && !roles.includes('manifest')) {
+    add(
+      findings,
+      'warning',
+      'missing-manifest',
+      `Domain type ${JSON.stringify(domainType)} defines a manifest document, but no manifest entry exists.`,
+      '/documents/entries',
+    );
   }
   const duplicates = roles.filter((role, index) => roles.indexOf(role) !== index);
   for (const role of new Set(duplicates))
@@ -193,6 +288,17 @@ function validateDocuments(frontmatter: DomainRecord, findings: Finding[]): Set<
       '/documents/entries',
     );
   for (const entry of entries) {
+    const standardPass =
+      typeof entry.role === 'string' ? STANDARD_DISCLOSURE_PASS[entry.role] : undefined;
+    if (standardPass !== undefined && entry.disclosure_pass !== standardPass) {
+      add(
+        findings,
+        'warning',
+        'document-pass-mismatch',
+        `Document role ${String(entry.role)} uses disclosure pass ${String(entry.disclosure_pass)}; the standard pass is ${standardPass}.`,
+        '/documents/entries',
+      );
+    }
     if (
       entry.role === 'manifest' &&
       (entry.category !== 'manifest' ||
@@ -251,6 +357,25 @@ function validateAuthority(
       'Primary controller does not resolve.',
       '/controllers/summary/primary_controller',
     );
+    add(
+      findings,
+      'error',
+      'missing-controller',
+      'Primary controller does not resolve in controllers.entries.',
+      '/controllers/summary/primary_controller',
+    );
+  }
+  if (
+    typeof summary?.primary_controller !== 'string' ||
+    typeof summary.governance_model !== 'string'
+  ) {
+    add(
+      findings,
+      'error',
+      'missing-controller',
+      'controllers.summary must declare a primary controller and a governance model.',
+      '/controllers/summary',
+    );
   }
   const rightEntries = records(frontmatter.rights, 'entries');
   const rights = uniqueIds(rightEntries, 'right', findings);
@@ -261,6 +386,17 @@ function validateAuthority(
     'linked entity',
     findings,
   );
+  for (const linked of records(frontmatter.linked_entities, 'entries')) {
+    if (typeof linked.relationship !== 'string' || linked.relationship.trim() === '') {
+      add(
+        findings,
+        'warning',
+        'linked-entity-without-rel',
+        `Linked entity ${String(linked.id)} lacks a relationship.`,
+        '/linked_entities/entries',
+      );
+    }
+  }
   const claimCollections = records(frontmatter.claims, 'collections');
   const claims = new Set(
     [
@@ -351,7 +487,7 @@ function validateConstitution(
       findings,
       'error',
       'constitution-required',
-      'Every domain.md 1.0.0-rc.3 document must declare constitutional status.',
+      'Every domain.md 1.0.0-rc.4 document must declare constitutional status.',
       '/constitution',
     );
     return;
@@ -990,6 +1126,20 @@ function validateClaims(
         }
       }
       const outcomes = new Set(Array.isArray(claim.allowed_outcomes) ? claim.allowed_outcomes : []);
+      const reviewTriggers = Array.isArray(review?.required_for) ? review.required_for : [];
+      if (
+        reviewTriggers.length === 0 &&
+        !outcomes.has('disputed') &&
+        !outcomes.has('manual_review_required')
+      ) {
+        add(
+          findings,
+          'warning',
+          'claim-without-review-path',
+          `Claim ${String(claim.id)} lacks a human-review or dispute path.`,
+          '/claims/collections',
+        );
+      }
       for (const action of records(claim, 'next_actions')) {
         if (!outcomes.has(action.outcome))
           add(
@@ -1056,6 +1206,91 @@ function validatePrivacy(frontmatter: DomainRecord, findings: Finding[]): void {
   }
 }
 
+function validateAgentCeiling(frontmatter: DomainRecord, findings: Finding[]): void {
+  const mode = frontmatter.agent_default_mode;
+  if (!isRecord(mode) || !isRecord(mode.overrides)) return;
+  for (const [key, value] of Object.entries(mode.overrides)) {
+    if (value !== false) {
+      add(
+        findings,
+        'error',
+        'open-ended-agent-authority',
+        `agent_default_mode.overrides.${key} must be false; overrides may only lower the mode ceiling.`,
+        '/agent_default_mode/overrides',
+      );
+    }
+  }
+}
+
+function validateOperationalDocuments(frontmatter: DomainRecord, findings: Finding[]): void {
+  const documents = documentEntries(frontmatter.documents);
+  const roles = new Set(documents.map((entry) => entry.role));
+  const notApplicable = new Set(
+    isRecord(frontmatter.documents) ? stringArray(frontmatter.documents.not_applicable) : [],
+  );
+  const sensitive = (entry: DomainRecord): boolean =>
+    entry.sensitivity === 'restricted' || entry.sensitivity === 'regulated';
+  const claimTypes = records(frontmatter.claims, 'collections').flatMap((collection) =>
+    records(collection, 'claim_types'),
+  );
+  const domainType = isRecord(frontmatter.domain) ? frontmatter.domain.type : undefined;
+  const expected: Array<[string, boolean, string]> = [
+    [
+      'operations',
+      records(frontmatter.pods, 'entries').some((pod) => records(pod, 'flows').length > 0),
+      'the domain has live flows',
+    ],
+    [
+      'governance',
+      typeof domainType === 'string' &&
+        ['dao', 'organisation', 'project', 'pod'].includes(domainType),
+      'control is collective',
+    ],
+    ['agents', records(frontmatter.agents, 'entries').length > 0, 'at least one agent operates'],
+    [
+      'data-policy',
+      documents.some(sensitive) ||
+        records(frontmatter.resources, 'entries').some(sensitive) ||
+        claimTypes.some((claim) => records(claim, 'evidence_requirements').some(sensitive)),
+      'restricted or regulated data flows through the domain',
+    ],
+  ];
+  for (const [role, applies, reason] of expected) {
+    if (applies && !roles.has(role) && !notApplicable.has(role)) {
+      add(
+        findings,
+        'warning',
+        'operational-doc-expected',
+        `Expected operational document role ${JSON.stringify(role)} because ${reason}; add it or list it in documents.not_applicable.`,
+        '/documents/entries',
+      );
+    }
+  }
+}
+
+function validateFreshness(frontmatter: DomainRecord, asOf: string, findings: Finding[]): void {
+  const validation = frontmatter.validation;
+  if (
+    !isRecord(validation) ||
+    typeof validation.stale_after !== 'string' ||
+    typeof frontmatter.last_updated !== 'string'
+  )
+    return;
+  const limit = durationMs(validation.stale_after);
+  const updated = Date.parse(`${frontmatter.last_updated}T00:00:00Z`);
+  const reference = Date.parse(asOf.length === 10 ? `${asOf}T00:00:00Z` : asOf);
+  if (limit === null || Number.isNaN(updated) || Number.isNaN(reference)) return;
+  if (reference - updated > limit) {
+    add(
+      findings,
+      'warning',
+      'stale-domain-index',
+      `last_updated ${frontmatter.last_updated} is older than validation.stale_after ${validation.stale_after} as of ${asOf}.`,
+      '/last_updated',
+    );
+  }
+}
+
 export function inferMode(frontmatter: DomainRecord): DomainMode | null {
   if (!isRecord(frontmatter.domain)) return null;
   if (frontmatter.domain.type === 'protocol') return 'protocol';
@@ -1072,6 +1307,7 @@ export function getProfile(frontmatter: DomainRecord): ConformanceProfile | null
 export function validateSemantics(
   document: DomainDocument,
   expectedProfile?: ConformanceProfile,
+  options: SemanticOptions = {},
 ): Finding[] {
   const findings: Finding[] = [];
   if (!validateSchema(document.frontmatter)) {
@@ -1144,13 +1380,19 @@ export function validateSemantics(
   const flows = validateFlows(document.frontmatter, rights, findings);
   validateClaims(document.frontmatter, rights, resources, flows, findings);
   validatePrivacy(document.frontmatter, findings);
+  validateAgentCeiling(document.frontmatter, findings);
+  validateOperationalDocuments(document.frontmatter, findings);
+  if (options.asOf !== undefined) validateFreshness(document.frontmatter, options.asOf, findings);
   if (profile === 'anchored' || profile === 'runtime') {
+    const unverified = runtimeStatementIds(profile);
     add(
       findings,
       'info',
       'runtime-external-checks-required',
-      'Static validation cannot prove all anchored or runtime checks.',
+      `Static validation cannot prove all anchored or runtime checks. ${unverified.length} runtime-layer statements remain unverified for profile ${profile}: ${unverified.join(', ')}.`,
     );
+    const finding = findings.at(-1);
+    if (finding) finding.statements = unverified;
   }
   return findings.map((finding) => locate(document, finding));
 }

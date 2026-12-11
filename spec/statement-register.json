@@ -1,0 +1,771 @@
+{
+  "$comment": "Hand-maintained classification of specification statements. `layer` is static (checkable from the file), runtime (needs canonical resolution, capability or revocation state, trusted time, or fetched bytes), or reading (behavioural or definitional; no machine check). `profiles` lists the conformance profiles for which a runtime statement is reported as unverified. `partial` records the part of a statement that its implemented rules do not check. `uncovered` explains a static statement that no rule cites. Retired identifiers move to `retired` and are never reused.",
+  "statements": {
+    "DMD-001": {
+      "layer": "static"
+    },
+    "DMD-002": {
+      "layer": "static"
+    },
+    "DMD-003": {
+      "layer": "reading"
+    },
+    "DMD-004": {
+      "layer": "reading"
+    },
+    "DMD-005": {
+      "layer": "static"
+    },
+    "DMD-006": {
+      "layer": "reading"
+    },
+    "DMD-007": {
+      "layer": "static"
+    },
+    "DMD-008": {
+      "layer": "static"
+    },
+    "DMD-009": {
+      "layer": "reading"
+    },
+    "DMD-010": {
+      "layer": "runtime",
+      "profiles": ["persisted_draft", "anchored", "runtime"]
+    },
+    "DMD-011": {
+      "layer": "runtime",
+      "profiles": ["anchored", "runtime"]
+    },
+    "DMD-012": {
+      "layer": "runtime",
+      "profiles": ["runtime"]
+    },
+    "DMD-013": {
+      "layer": "static"
+    },
+    "DMD-014": {
+      "layer": "reading"
+    },
+    "DMD-015": {
+      "layer": "reading"
+    },
+    "DMD-016": {
+      "layer": "runtime",
+      "profiles": ["runtime"]
+    },
+    "DMD-017": {
+      "layer": "static"
+    },
+    "DMD-018": {
+      "layer": "static"
+    },
+    "DMD-019": {
+      "layer": "static",
+      "partial": "Non-UTF-8 byte input is rejected by the CLI reader before lint, not as a finding."
+    },
+    "DMD-020": {
+      "layer": "static",
+      "partial": "The 2 MiB linked-document limit is not checked; static validation fetches no linked document."
+    },
+    "DMD-021": {
+      "layer": "reading"
+    },
+    "DMD-022": {
+      "layer": "reading"
+    },
+    "DMD-023": {
+      "layer": "reading"
+    },
+    "DMD-024": {
+      "layer": "reading"
+    },
+    "DMD-025": {
+      "layer": "reading"
+    },
+    "DMD-026": {
+      "layer": "reading"
+    },
+    "DMD-027": {
+      "layer": "reading"
+    },
+    "DMD-028": {
+      "layer": "reading"
+    },
+    "DMD-029": {
+      "layer": "reading"
+    },
+    "DMD-030": {
+      "layer": "reading"
+    },
+    "DMD-031": {
+      "layer": "runtime",
+      "profiles": ["runtime"]
+    },
+    "DMD-032": {
+      "layer": "runtime",
+      "profiles": ["persisted_draft", "anchored", "runtime"]
+    },
+    "DMD-033": {
+      "layer": "static"
+    },
+    "DMD-034": {
+      "layer": "static"
+    },
+    "DMD-035": {
+      "layer": "static"
+    },
+    "DMD-036": {
+      "layer": "static"
+    },
+    "DMD-037": {
+      "layer": "static"
+    },
+    "DMD-038": {
+      "layer": "static"
+    },
+    "DMD-039": {
+      "layer": "static"
+    },
+    "DMD-040": {
+      "layer": "static"
+    },
+    "DMD-041": {
+      "layer": "reading"
+    },
+    "DMD-042": {
+      "layer": "static"
+    },
+    "DMD-043": {
+      "layer": "static",
+      "uncovered": "No schema or lint rule ties manifest_type to category: manifest."
+    },
+    "DMD-044": {
+      "layer": "static"
+    },
+    "DMD-045": {
+      "layer": "static"
+    },
+    "DMD-046": {
+      "layer": "static",
+      "partial": "Only the manifest/defining pairing is checked; changelog/advisory and the interpretive default are not."
+    },
+    "DMD-047": {
+      "layer": "static"
+    },
+    "DMD-048": {
+      "layer": "static"
+    },
+    "DMD-049": {
+      "layer": "static"
+    },
+    "DMD-050": {
+      "layer": "static"
+    },
+    "DMD-051": {
+      "layer": "static"
+    },
+    "DMD-052": {
+      "layer": "static"
+    },
+    "DMD-053": {
+      "layer": "static"
+    },
+    "DMD-054": {
+      "layer": "static"
+    },
+    "DMD-055": {
+      "layer": "runtime",
+      "profiles": ["runtime"]
+    },
+    "DMD-056": {
+      "layer": "runtime",
+      "profiles": ["runtime"]
+    },
+    "DMD-057": {
+      "layer": "static"
+    },
+    "DMD-058": {
+      "layer": "static"
+    },
+    "DMD-059": {
+      "layer": "static"
+    },
+    "DMD-060": {
+      "layer": "reading"
+    },
+    "DMD-061": {
+      "layer": "reading"
+    },
+    "DMD-062": {
+      "layer": "static"
+    },
+    "DMD-063": {
+      "layer": "static"
+    },
+    "DMD-064": {
+      "layer": "static"
+    },
+    "DMD-065": {
+      "layer": "static",
+      "partial": "That the authority evidence resolves externally is a runtime check."
+    },
+    "DMD-066": {
+      "layer": "runtime",
+      "profiles": ["anchored", "runtime"]
+    },
+    "DMD-067": {
+      "layer": "static",
+      "partial": "That an implementation is immutable is not checked."
+    },
+    "DMD-068": {
+      "layer": "reading"
+    },
+    "DMD-069": {
+      "layer": "runtime",
+      "profiles": ["runtime"]
+    },
+    "DMD-070": {
+      "layer": "static"
+    },
+    "DMD-071": {
+      "layer": "runtime",
+      "profiles": ["runtime"]
+    },
+    "DMD-072": {
+      "layer": "static"
+    },
+    "DMD-073": {
+      "layer": "static"
+    },
+    "DMD-074": {
+      "layer": "static"
+    },
+    "DMD-075": {
+      "layer": "static"
+    },
+    "DMD-076": {
+      "layer": "static"
+    },
+    "DMD-077": {
+      "layer": "static"
+    },
+    "DMD-078": {
+      "layer": "static"
+    },
+    "DMD-079": {
+      "layer": "static"
+    },
+    "DMD-080": {
+      "layer": "reading"
+    },
+    "DMD-081": {
+      "layer": "reading"
+    },
+    "DMD-082": {
+      "layer": "static"
+    },
+    "DMD-083": {
+      "layer": "static"
+    },
+    "DMD-084": {
+      "layer": "static"
+    },
+    "DMD-085": {
+      "layer": "static"
+    },
+    "DMD-086": {
+      "layer": "static"
+    },
+    "DMD-087": {
+      "layer": "static"
+    },
+    "DMD-088": {
+      "layer": "static"
+    },
+    "DMD-089": {
+      "layer": "static"
+    },
+    "DMD-090": {
+      "layer": "static"
+    },
+    "DMD-091": {
+      "layer": "runtime",
+      "profiles": ["anchored", "runtime"]
+    },
+    "DMD-092": {
+      "layer": "static",
+      "partial": "That the CID matches the exact bytes is a runtime check (DMD-093)."
+    },
+    "DMD-093": {
+      "layer": "runtime",
+      "profiles": ["persisted_draft", "anchored", "runtime"]
+    },
+    "DMD-094": {
+      "layer": "runtime",
+      "profiles": ["persisted_draft", "anchored", "runtime"]
+    },
+    "DMD-095": {
+      "layer": "static"
+    },
+    "DMD-096": {
+      "layer": "reading"
+    },
+    "DMD-097": {
+      "layer": "reading"
+    },
+    "DMD-098": {
+      "layer": "runtime",
+      "profiles": ["persisted_draft", "anchored", "runtime"]
+    },
+    "DMD-099": {
+      "layer": "runtime",
+      "profiles": ["anchored", "runtime"]
+    },
+    "DMD-100": {
+      "layer": "runtime",
+      "profiles": ["runtime"]
+    },
+    "DMD-101": {
+      "layer": "reading"
+    },
+    "DMD-102": {
+      "layer": "runtime",
+      "profiles": ["anchored", "runtime"]
+    },
+    "DMD-103": {
+      "layer": "reading"
+    },
+    "DMD-104": {
+      "layer": "runtime",
+      "profiles": ["anchored", "runtime"]
+    },
+    "DMD-105": {
+      "layer": "static",
+      "partial": "Only schema-required fields are checked."
+    },
+    "DMD-106": {
+      "layer": "static",
+      "partial": "Only schema-required fields are checked."
+    },
+    "DMD-107": {
+      "layer": "static",
+      "partial": "Only schema-required fields are checked."
+    },
+    "DMD-108": {
+      "layer": "static",
+      "partial": "Only schema-required fields are checked."
+    },
+    "DMD-109": {
+      "layer": "static",
+      "partial": "Only schema-required fields are checked."
+    },
+    "DMD-110": {
+      "layer": "static",
+      "partial": "Only schema-required fields are checked."
+    },
+    "DMD-111": {
+      "layer": "static",
+      "partial": "Only the relationship field is checked."
+    },
+    "DMD-112": {
+      "layer": "static",
+      "partial": "Only schema-required fields are checked."
+    },
+    "DMD-113": {
+      "layer": "runtime",
+      "profiles": ["anchored", "runtime"]
+    },
+    "DMD-114": {
+      "layer": "runtime",
+      "profiles": ["anchored", "runtime"]
+    },
+    "DMD-115": {
+      "layer": "runtime",
+      "profiles": ["anchored", "runtime"]
+    },
+    "DMD-116": {
+      "layer": "reading"
+    },
+    "DMD-117": {
+      "layer": "static"
+    },
+    "DMD-118": {
+      "layer": "runtime",
+      "profiles": ["anchored", "runtime"]
+    },
+    "DMD-119": {
+      "layer": "runtime",
+      "profiles": ["anchored", "runtime"]
+    },
+    "DMD-120": {
+      "layer": "static"
+    },
+    "DMD-121": {
+      "layer": "static"
+    },
+    "DMD-122": {
+      "layer": "reading"
+    },
+    "DMD-123": {
+      "layer": "static"
+    },
+    "DMD-124": {
+      "layer": "runtime",
+      "profiles": ["anchored", "runtime"]
+    },
+    "DMD-125": {
+      "layer": "static"
+    },
+    "DMD-126": {
+      "layer": "static"
+    },
+    "DMD-127": {
+      "layer": "static"
+    },
+    "DMD-128": {
+      "layer": "static"
+    },
+    "DMD-129": {
+      "layer": "static"
+    },
+    "DMD-130": {
+      "layer": "static"
+    },
+    "DMD-131": {
+      "layer": "static"
+    },
+    "DMD-132": {
+      "layer": "static",
+      "uncovered": "No rule rejects a conditional type block borrowed by a type without a profile row; the schema accepts it."
+    },
+    "DMD-133": {
+      "layer": "runtime",
+      "profiles": ["runtime"]
+    },
+    "DMD-134": {
+      "layer": "runtime",
+      "profiles": ["runtime"]
+    },
+    "DMD-135": {
+      "layer": "runtime",
+      "profiles": ["runtime"]
+    },
+    "DMD-136": {
+      "layer": "runtime",
+      "profiles": ["runtime"]
+    },
+    "DMD-137": {
+      "layer": "runtime",
+      "profiles": ["runtime"]
+    },
+    "DMD-138": {
+      "layer": "runtime",
+      "profiles": ["runtime"]
+    },
+    "DMD-139": {
+      "layer": "runtime",
+      "profiles": ["runtime"]
+    },
+    "DMD-140": {
+      "layer": "runtime",
+      "profiles": ["runtime"]
+    },
+    "DMD-141": {
+      "layer": "runtime",
+      "profiles": ["runtime"]
+    },
+    "DMD-142": {
+      "layer": "runtime",
+      "profiles": ["runtime"]
+    },
+    "DMD-143": {
+      "layer": "runtime",
+      "profiles": ["runtime"]
+    },
+    "DMD-144": {
+      "layer": "runtime",
+      "profiles": ["runtime"]
+    },
+    "DMD-145": {
+      "layer": "static"
+    },
+    "DMD-146": {
+      "layer": "static"
+    },
+    "DMD-147": {
+      "layer": "reading"
+    },
+    "DMD-148": {
+      "layer": "reading"
+    },
+    "DMD-149": {
+      "layer": "static"
+    },
+    "DMD-150": {
+      "layer": "reading"
+    },
+    "DMD-151": {
+      "layer": "reading"
+    },
+    "DMD-152": {
+      "layer": "runtime",
+      "profiles": ["runtime"]
+    },
+    "DMD-153": {
+      "layer": "static"
+    },
+    "DMD-154": {
+      "layer": "static"
+    },
+    "DMD-155": {
+      "layer": "static"
+    },
+    "DMD-156": {
+      "layer": "static",
+      "partial": "Only the human-review gate is checked; the matching right, account policy and claim or UDID condition are runtime checks."
+    },
+    "DMD-157": {
+      "layer": "static",
+      "uncovered": "No rule checks that execute_transition remains in disabled_agent_actions absent an explicit delegation."
+    },
+    "DMD-158": {
+      "layer": "reading"
+    },
+    "DMD-159": {
+      "layer": "reading"
+    },
+    "DMD-160": {
+      "layer": "runtime",
+      "profiles": ["runtime"]
+    },
+    "DMD-161": {
+      "layer": "runtime",
+      "profiles": ["runtime"]
+    },
+    "DMD-162": {
+      "layer": "static",
+      "partial": "Raw evidence, personal data and private room history are not detectable statically."
+    },
+    "DMD-163": {
+      "layer": "reading"
+    },
+    "DMD-164": {
+      "layer": "static"
+    },
+    "DMD-165": {
+      "layer": "reading"
+    },
+    "DMD-166": {
+      "layer": "runtime",
+      "profiles": ["anchored", "runtime"]
+    },
+    "DMD-167": {
+      "layer": "runtime",
+      "profiles": ["anchored", "runtime"]
+    },
+    "DMD-168": {
+      "layer": "runtime",
+      "profiles": ["runtime"]
+    },
+    "DMD-169": {
+      "layer": "reading"
+    },
+    "DMD-170": {
+      "layer": "runtime",
+      "profiles": ["runtime"]
+    },
+    "DMD-171": {
+      "layer": "static"
+    },
+    "DMD-172": {
+      "layer": "reading"
+    },
+    "DMD-173": {
+      "layer": "runtime",
+      "profiles": ["runtime"]
+    },
+    "DMD-174": {
+      "layer": "runtime",
+      "profiles": ["runtime"]
+    },
+    "DMD-175": {
+      "layer": "reading"
+    },
+    "DMD-176": {
+      "layer": "reading"
+    },
+    "DMD-177": {
+      "layer": "reading"
+    },
+    "DMD-178": {
+      "layer": "reading"
+    },
+    "DMD-179": {
+      "layer": "runtime",
+      "profiles": ["anchored", "runtime"]
+    },
+    "DMD-180": {
+      "layer": "reading"
+    },
+    "DMD-181": {
+      "layer": "static"
+    },
+    "DMD-182": {
+      "layer": "static",
+      "uncovered": "Change classification is applied by `domainmd diff`, not by a lint rule; the diff classifier is not traced to this statement."
+    },
+    "DMD-183": {
+      "layer": "static",
+      "uncovered": "Change classification is applied by `domainmd diff`, not by a lint rule; the diff classifier is not traced to this statement."
+    },
+    "DMD-184": {
+      "layer": "static",
+      "uncovered": "Change classification is applied by `domainmd diff`, not by a lint rule; the diff classifier is not traced to this statement."
+    },
+    "DMD-185": {
+      "layer": "static",
+      "uncovered": "No rule compares validation.review_required_for_changes_to with the §14 security-sensitive set."
+    },
+    "DMD-186": {
+      "layer": "static",
+      "uncovered": "Document-role change tiers are applied by `domainmd diff`, not by a lint rule; the diff classifier is not traced to this statement."
+    },
+    "DMD-187": {
+      "layer": "runtime",
+      "profiles": ["anchored", "runtime"]
+    },
+    "DMD-188": {
+      "layer": "reading"
+    },
+    "DMD-189": {
+      "layer": "reading"
+    },
+    "DMD-190": {
+      "layer": "static",
+      "partial": "Compression bombs and ambiguous encodings are not detected."
+    },
+    "DMD-191": {
+      "layer": "static"
+    },
+    "DMD-192": {
+      "layer": "reading"
+    },
+    "DMD-193": {
+      "layer": "static"
+    },
+    "DMD-194": {
+      "layer": "static",
+      "partial": "Denomination-safe value checks and prose/frontmatter consistency checks are not implemented."
+    },
+    "DMD-195": {
+      "layer": "runtime",
+      "profiles": ["persisted_draft", "anchored", "runtime"]
+    },
+    "DMD-196": {
+      "layer": "reading"
+    },
+    "DMD-197": {
+      "layer": "runtime",
+      "profiles": ["anchored", "runtime"]
+    },
+    "DMD-198": {
+      "layer": "runtime",
+      "profiles": ["runtime"]
+    },
+    "DMD-199": {
+      "layer": "reading"
+    },
+    "DMD-200": {
+      "layer": "reading"
+    },
+    "DMD-201": {
+      "layer": "static",
+      "partial": "Covers template retrieval only; static validation retrieves no linked document."
+    },
+    "DMD-202": {
+      "layer": "runtime",
+      "profiles": ["persisted_draft", "anchored", "runtime"]
+    },
+    "DMD-203": {
+      "layer": "reading"
+    },
+    "DMD-204": {
+      "layer": "reading"
+    },
+    "DMD-205": {
+      "layer": "static"
+    },
+    "DMD-206": {
+      "layer": "static"
+    },
+    "DMD-207": {
+      "layer": "static"
+    },
+    "DMD-208": {
+      "layer": "static"
+    },
+    "DMD-209": {
+      "layer": "static"
+    },
+    "DMD-210": {
+      "layer": "static"
+    },
+    "DMD-211": {
+      "layer": "static"
+    },
+    "DMD-212": {
+      "layer": "static"
+    },
+    "DMD-213": {
+      "layer": "static"
+    },
+    "DMD-214": {
+      "layer": "static"
+    },
+    "DMD-215": {
+      "layer": "static"
+    },
+    "DMD-216": {
+      "layer": "static"
+    },
+    "DMD-217": {
+      "layer": "static"
+    },
+    "DMD-218": {
+      "layer": "static"
+    },
+    "DMD-219": {
+      "layer": "static",
+      "uncovered": "Renderer control flow in `domainmd init`; a violation is not expressible as a finding on a document."
+    },
+    "DMD-220": {
+      "layer": "static",
+      "uncovered": "Renderer control flow in `domainmd init`; a violation is not expressible as a finding on a document."
+    },
+    "DMD-221": {
+      "layer": "reading"
+    },
+    "DMD-222": {
+      "layer": "reading"
+    },
+    "DMD-223": {
+      "layer": "reading"
+    },
+    "DMD-224": {
+      "layer": "reading"
+    },
+    "DMD-225": {
+      "layer": "static"
+    },
+    "DMD-226": {
+      "layer": "static"
+    }
+  },
+  "untracedRules": {
+    "missing-required-section": "validation.required_sections is defined by the schema and the §4.3 notation only; no prose statement requires the listed sections to be present.",
+    "stale-domain-index": "Carried over from the 1.0.0-rc.3 §13 table; no prose statement defines index staleness against validation.stale_after.",
+    "frontmatter-shape": "No prose statement requires frontmatter to decode to a mapping; the schema's root type implies it.",
+    "privacy-public-sensitive": "Carried over from the 1.0.0-rc.3 §13 table (\"Sensitive payload marked public\"); no prose statement ties sensitivity to access_policy."
+  },
+  "retired": []
+}

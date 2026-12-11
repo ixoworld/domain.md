@@ -47,7 +47,7 @@ export interface TemplateBundleRecord {
 }
 
 export interface TemplateManifest {
-  version: '1.0.0-rc.3';
+  version: '1.0.0-rc.4';
   kind: 'domain.md/template-manifest';
   protocol: string;
   protocol_version: string;

@@ -1,0 +1,1135 @@
+{
+  "$comment": "Generated ledger of every statement identifier ever issued. Identifiers are never reused; npm run spec:check fails when an issued identifier disappears without a retirement record.",
+  "issued": {
+    "DMD-001": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "5225bd812389bd6934c567579afaa58ce937105eef317991e14d883001be7333"
+    },
+    "DMD-002": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "90e8d00d532408b154377ffd82cf2aeab4fbbdf3312c578277b5dbdf835c8754"
+    },
+    "DMD-003": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "99119f99895b1a2b58f1ea32b38ead884e229601f4d229047477325f30f2eea5"
+    },
+    "DMD-004": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "1cc86ccfbc13858ec52cdffbf6fcad6e4abc2a60262d451d62bc610382fe09af"
+    },
+    "DMD-005": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "5e1dfb204d9c9fea008c8b1512039eb6ffe8400e8cfaeca7ebb84f022f8a9f2b"
+    },
+    "DMD-006": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "c61744eb40339990ee3dca6b7dc3fa477a72c5274157cd9c426fc3f7cabcd5ca"
+    },
+    "DMD-007": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "74eb18eabf2b022e413dedac170cbd5aa86754b52d6be41a9db7b32ec5f88e6b"
+    },
+    "DMD-008": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "bf55b6a1cee93286a62686101198cefab3e7e1d0973ae8742f29e94726476d5b"
+    },
+    "DMD-009": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "4e1f46f695e9455c140a0bd445065c49e5090cf3b0248da08dc9ba16b6138ad2"
+    },
+    "DMD-010": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "38e44366fddf0d968522706aef5799bc5b7d8686e28ee3af1668c475024008f8"
+    },
+    "DMD-011": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "94134c4a2f584ae5e7949e9a4418c77a81ef2a4c5c80bea52ebf79c55e98db1a"
+    },
+    "DMD-012": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "94cfc89043d87ce20d3130f83736a6baa9bd465deb7c147902aee8d669c12831"
+    },
+    "DMD-013": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "447f372b8fb1d82731579504af62e7a47816202a5a4335f03b801a080ae92aa5"
+    },
+    "DMD-014": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "5f5e1d55de861a0b0a3598609b122fd26ff6b4bbba6e68451101610489c1d11c"
+    },
+    "DMD-015": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "ada3745a9a674b1e495c569d46e7c710ad4b3bd76a873658657cd8ba082e92d8"
+    },
+    "DMD-016": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "31c19c8559ba62fc30016647c012872a3ff479b60ce4c4bfc091aea1aa099dcf"
+    },
+    "DMD-017": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "b0e863edfe011f2a26b4355ee13c5afd8e0e0458fb5c2dff19cdbd31d1aa295a"
+    },
+    "DMD-018": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "eb7643c3c63e6816b6d761924be81dcb50ffead1c9ccc5df2ce602b151da6a44"
+    },
+    "DMD-019": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "51c714f80eff5d6264c9be5f6efe007dcee2a336265b0119a9a3622e97229dc3"
+    },
+    "DMD-020": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "676d7eec931a086cd2ec042f5e4ca490f8db1dfa1923a991ec994f36ea9b949e"
+    },
+    "DMD-021": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "ad6712c3750a7c3dc79d82a7ecc3ca00e38157a2ac040cb380327878b4194213"
+    },
+    "DMD-022": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "ca60251d5fd4d3d7a874046a365439f82c8151ce4a1489cf9cbed07483f6cc60"
+    },
+    "DMD-023": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "6cabaf8c42ee1192925f70d02fa3f24ff88ff3cf2f089c83fc703950e6fe6a5d"
+    },
+    "DMD-024": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "3dd5e4e6d8d1885275e9e0f835c40d8676b7d22208d462355c041adfbc4c5717"
+    },
+    "DMD-025": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "a722889726d5a1f31fb7d4cad933b9173f51cd94959ab54444fe66c26299dfa2"
+    },
+    "DMD-026": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "573217d419a02c2942de25f4aa9f5e2ff4020ca07a80997a2de3db7ce56c1b9a"
+    },
+    "DMD-027": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "4db8596f1efc16326d667786dfa12392fd3b6a56db1ca06086d78964e1d4509d"
+    },
+    "DMD-028": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "a8fdb31f17be609f819201539058e0f7c51a19e12b83aa3692d631609b20a3ce"
+    },
+    "DMD-029": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "6ec9882f33976aa1ac82214218858217bac9e42070c51558d674bcab01d0a7ac"
+    },
+    "DMD-030": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "b2f45a21a164186d91be42f8e781bc55af5c904ce77c069aef0433f6d42155a8"
+    },
+    "DMD-031": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "138793253e64c5005cd07c1318a90297bc5f69bee246ff3baab2114b44265435"
+    },
+    "DMD-032": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "71287ca6d4deeb3b430bcbbe5865256dbfee7aa4a4e9b75b09bd41947b950dae"
+    },
+    "DMD-033": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "f9c7f884ea264b72dd57681ef854950c64fc46927fb49152aad8fef1e2b6e860"
+    },
+    "DMD-034": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "081f14adc1aa1bc8e171ae24492094726248697a70b63cc26aa2aefaf040c0ec"
+    },
+    "DMD-035": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "352b4d69938a0dee11051a35142ffa04d08a24df5d73bf57fc6a06fd2009bd58"
+    },
+    "DMD-036": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "3368064fc77ddd89ea3c07c65ff370c77dc80aad710c78d3be38f696e6105b24"
+    },
+    "DMD-037": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "ca53ad62b211a3fdb77a66309338fb8083999dd68efb33f7116339fb84404361"
+    },
+    "DMD-038": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "5270fc6b174d1d94c2f4a33e5ee16bb0f243c7c464b4a5371e7d34016f407ed4"
+    },
+    "DMD-039": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "75b7ea58854d36a80c8a9fa56e444a3db9a475e2f170fd383d0f252b2e6343fb"
+    },
+    "DMD-040": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "3c8b52706e4b63bb28c54444c7dc3bc20ffa5f7f8a8415d3de65ad2626017157"
+    },
+    "DMD-041": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "14b2e872a1e22e2f5d00a68accb736d4dbba4f487be2997b2c3ca0d55c3463d3"
+    },
+    "DMD-042": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "48e3f1bd294974cafa31b841f96809f9114634dcb745b617b63d8715ccbc58f6"
+    },
+    "DMD-043": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "3dfb19ed43b206a34214f066f0f2866c5d2e3fbf6b03b57e8f8566e56e94d358"
+    },
+    "DMD-044": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "f5bbaa5e199f988c714a26dbd027dfabc064158bcddabe1f5e215dbdf645f6cb"
+    },
+    "DMD-045": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "65c4641d457454f6852e51aab7fd59868a3ee98c157671560df0e89ebb57c78f"
+    },
+    "DMD-046": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "c40679302be09e630878d403cfd11aa85854037011e04642a73067f96361e4fe"
+    },
+    "DMD-047": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "8f2308ecc460782e12fd300d7f31f3e392f70ceda046b0db89ae3b0c166b0f92"
+    },
+    "DMD-048": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "182b5b4ba029a92e28262c023f1b2da5a98ce959ab95f0ba20aeb1893bcc8be2"
+    },
+    "DMD-049": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "fcdebe7e4dc74c46b85620543d792d54d925874b8498467717f7510e73e54955"
+    },
+    "DMD-050": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "de2eeda387cfbe43da07bc8b73173200c165060c2220bd81a4031484792cc56d"
+    },
+    "DMD-051": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "5d74e434fc2cd1237c8161332b2b00701595f166979c5fe6bc1985192a9f59ca"
+    },
+    "DMD-052": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "68ac7216b3ec9cae3ace6b54ed719d5f48757338dd9362da5a45eba8289d6ffc"
+    },
+    "DMD-053": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "066b3076f494f725c5c692b165337ac1c3ce17a50d9b569055ea66569d04151c"
+    },
+    "DMD-054": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "0c6bc1a763dbf1554f11e4153c44fd2b50786b3c16088e279d6b6bd8edc6fbcb"
+    },
+    "DMD-055": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "7e53f84b2acea4d4df4fd6fbbc1da5a1a6ec65084dd88bb64ebfc78e1dfe63ce"
+    },
+    "DMD-056": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "bd7f001bbdcfbb58ed207bfa55ec2ad03a2c457bb04da1db721f2f1068879ac4"
+    },
+    "DMD-057": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "9928013007600c36b289c814cd5b8158170fcee60c13bdbe66e42f802361daf3"
+    },
+    "DMD-058": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "b317e32d613f808bba67af9c847c8f77ff004e20d06c0617bdaec70b49fd7681"
+    },
+    "DMD-059": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "ed53b2bdcb66e3c33d33d919aaf37639b9c663ab3bae7f32ff5880a412651cd5"
+    },
+    "DMD-060": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "23f8b25227e3d7c6827d9316148a66955e02cb2669dded80f5f61f204b6ff272"
+    },
+    "DMD-061": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "1698cd0da9ab1e099ecbbeabac33829548b24ae313100b2258bfa91fcb75f032"
+    },
+    "DMD-062": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "ece0a751b27f441eca9225c232bdf912859a19290137df8565ead97cc01fe368"
+    },
+    "DMD-063": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "b42309e2288e9230b3de75daa675ba5dca202a939455ae6dd314fa0178b503e4"
+    },
+    "DMD-064": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "8e74ba57686cd31c527eeb59deadf71b568bced758968841d33a3b44c1d09259"
+    },
+    "DMD-065": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "d963b279f665bac83f350eb4d2bddf3fb8956d795da208b76889ba0c1d945424"
+    },
+    "DMD-066": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "148a8dd26a7bb258c9d4fe0b99793bbc552df73e5037679359a7b0f42c9cb188"
+    },
+    "DMD-067": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "fe2e70d28cf281004ff529a8079bc29d88267e9b5608725df45bcc6a476e7504"
+    },
+    "DMD-068": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "49d9631e04773e4635405c88d04857a3db350fc98c0188f55be46ae3cbbc5bc1"
+    },
+    "DMD-069": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "f1af7b409ec504266f665720a339046a07d2c11dacd3c54be2391f5158c907b7"
+    },
+    "DMD-070": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "0d6faf48e6fe285a184ff1e108e071e50c49c3a4c30a30d44c9319e50cedc973"
+    },
+    "DMD-071": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "3efafe9c4daa9f1de6d91fe85cba425a9fdc1094d4b5ac72cc5622bc630b6dbc"
+    },
+    "DMD-072": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "71b9b4a43d0b143323ff3f370db3be7538816e9d8e0e57908ef53f292aa8c190"
+    },
+    "DMD-073": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "52e1832a00ea37e8d392888762669f461a643e3a54a0c2ec83f25dae93823f70"
+    },
+    "DMD-074": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "2569246136caeded02ad7ba5d8ef152af79aa1c417cb824090977dec41047538"
+    },
+    "DMD-075": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "237b2047e34f0c22f2642c2b137437aae2228e2b063629d282c0606277f5948c"
+    },
+    "DMD-076": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "dda245b083020cabc8573d27fa63305f24b92e8c75fe1ff8adf74fbf5fdecc4a"
+    },
+    "DMD-077": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "7429432d4b7472738fe00fcf6dd674c4ee266bdcc3384baeafb7624cdd489424"
+    },
+    "DMD-078": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "0b349bea50dd2d77b00bfb5a3e82c979b76a4921ebdc94ddc4c350843669f553"
+    },
+    "DMD-079": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "ad4d8eb8c1d01f8f49998b6a4f1a18c21c651b767252d5206c37b28ea69b9c6d"
+    },
+    "DMD-080": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "17f85e051d98cd9a38c47fc038e90e675c24621510a130c2206667086920de3c"
+    },
+    "DMD-081": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "353d3efdae91ed4b8a4b2189d64533780647733af453b97daca52f38f260fdae"
+    },
+    "DMD-082": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "9331cb677b12206cf5cf94fe8bcab2619012db0dd4721ded53dd6450205899a6"
+    },
+    "DMD-083": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "c5f98b5c529074c32f2143a88470cb85e1e976eca27c77d0959e37257758b03d"
+    },
+    "DMD-084": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "78d74db1f4eb2d0fc938929abe6d8d5300fef68c9a8ad403f65e6fda2d24531b"
+    },
+    "DMD-085": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "8f154d718f6780defb49973bac7e6719c5dedcca0a608088148098df036780b0"
+    },
+    "DMD-086": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "17010c593f8c08f175a722bd649c205edd84e2baf8e71c55cd0dd92630ccabdb"
+    },
+    "DMD-087": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "b292e6d8fe9872eb28ca9eba5401b83e61683a7e933e978f5f23ed9b2aaebfc2"
+    },
+    "DMD-088": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "a1df83b307a81eb38deed13cfacc434395840f1b5f204fce9f35a0acd27f274a"
+    },
+    "DMD-089": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "060f2c1bf40ca141d7e1e40f73c56a50966e6d5ba0d59cc189675139acf912f9"
+    },
+    "DMD-090": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "df33c2e0d26b2a872109901aa96d021d62e95c549f903b7da798061c1dad92be"
+    },
+    "DMD-091": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "836e0de699670d4dd3767b3e5a4b22ed95e245fb72af2b9498f27e06170a3b69"
+    },
+    "DMD-092": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "d9cf7fa5ce9c9628ebe06d49e6733c204b19008fbc86cff6ecca54f8250f524b"
+    },
+    "DMD-093": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "d5435b9ee24fe7b8c35bba21ba4d07e7451f84964f2f14dec2bbbee8e02e5494"
+    },
+    "DMD-094": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "119c73f2e06ad1a0f846b8bad89ce7e222a42a749a9cf90292da33728a1f1b1d"
+    },
+    "DMD-095": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "f7ee429d8ae10504f0ed0a19009f0384434c31c3bbde763edacbcaaac281398e"
+    },
+    "DMD-096": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "d6de6685bd4a723ce1d6ba0c7230d938ce3f34f4601ed3612dc14da46daafb6a"
+    },
+    "DMD-097": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "f782a8af863039e41ae1a73b6ecf4154132d0ef13df0112ea5aed78efe6fa423"
+    },
+    "DMD-098": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "a903098a7cc8aa384b8a2a874e5c4512289285fc4cfca3d7bc58fc2132786dc2"
+    },
+    "DMD-099": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "53ff6437c2d79ed20733ddcaa0fcce409c60af862a09454a0ca7ab7fc927fe73"
+    },
+    "DMD-100": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "252f1e5b7c5acfd362157f91f87315e8bc9e10a6e014ee9afc13928a631f633b"
+    },
+    "DMD-101": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "43a5312f6480c3093709a80a9344408f7c60f12785cc2a1a04d81c96da176f3d"
+    },
+    "DMD-102": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "9f07f44e6375fb12d00c29f977b52b004e0d321e38b648eccaab1e52eb976932"
+    },
+    "DMD-103": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "ab25ca301d58a2644099dcad2c16cc767fab6376f3e054a3a456b66a2cd05f84"
+    },
+    "DMD-104": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "d14d78b50bbf6a04b9de4e103d4309e58666b249774a0f6df030d978bb33ec5e"
+    },
+    "DMD-105": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "bed7cf1620d2a12fb7c145b2ecda6eeac81d0cf11106f1bd5a1719acec0bcbd9"
+    },
+    "DMD-106": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "6cc0c9f5ca01d1e3388999c41dc7e9e87303da8e19f5ea870a57cb3fee1c905a"
+    },
+    "DMD-107": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "5e86f87ad671353bf3d653160464eca45eb52ea39f203ac034e9009e94cdb53a"
+    },
+    "DMD-108": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "b89be5ff5167012188b8d9f1124d7860ba4e41da558ff122270303724a472cd5"
+    },
+    "DMD-109": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "17424c8fd62bbec4f569bb5989da5fa43dac0fca9527f7739563cd02eb48327b"
+    },
+    "DMD-110": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "8735cc2c3daef8c82d291ecdb82ff0da43c995360fa9ebd7d34f44ea1180b413"
+    },
+    "DMD-111": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "d3a49059535c97f8d5a8c0b6ae31e18fd59e404b0fbe4f3231d49f544919e85f"
+    },
+    "DMD-112": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "570e2a3d78f8e06446bfb8179659a6b00a3663441b9bab237448c1ac389be384"
+    },
+    "DMD-113": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "eacea688ebc69a30150d6e9400895235b1bff7f8961d3374237652eb117d0f9a"
+    },
+    "DMD-114": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "15b00bb87e787db74b0e8dfa11ad3e521626e5913d2d2dfc93f1442617d76d40"
+    },
+    "DMD-115": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "b425e4960511a6fce1f229c27e6b65d9a73c31e100c02b0e9e83840dd1ca0eef"
+    },
+    "DMD-116": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "e64f1bb4c0cf76e289ff66668addd32442b369c2e9d4d5dd9c9a2a3ad8129846"
+    },
+    "DMD-117": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "39a14ee08e3419c126f07466a3dddc9515a20987fea6c93e4fb13441cd17c32a"
+    },
+    "DMD-118": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "484eab1c70fb01f73e0b9b15e8f39c4ed7a586cf696d13609bbdc0270e3fc54f"
+    },
+    "DMD-119": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "a37bd78e7b5732cfc3401785545682587a30a13264f7505d6c0be56fbcf21c2e"
+    },
+    "DMD-120": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "aaea5440c3c535da0bb55d2e9903e105a2b5d0503aaceb73daa4e60c0037f1ce"
+    },
+    "DMD-121": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "fee61bdd28dd06ecbefcaf726f78e02a6b97e2c73461001af951d465aba09c0c"
+    },
+    "DMD-122": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "817803f83e8fd38d5cac0b2e6424bdc08731635615fb382a56780504bb8cbfb1"
+    },
+    "DMD-123": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "4f22d0da41ddac3e401cd4a833c4418b239c69180d6b2cbf68146ec8125fe7d5"
+    },
+    "DMD-124": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "95113c7df66f7dcff6933ddf12b35c2734d2460066e5408de92fdc16a7fdc98b"
+    },
+    "DMD-125": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "b791e5c1b0c0e11857f33825d4e0eebb27b8f6f4ea3bb10f77769aa72244e9d1"
+    },
+    "DMD-126": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "4f3f3c3c2115afd57643731f2ee77b6ae6f09746e5f886fc0a80db106a6d5c42"
+    },
+    "DMD-127": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "e098ea89948801d11f6ebe913d711a6ffced8aa0576a296761a620b880417cc5"
+    },
+    "DMD-128": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "005929dd92e52b13fdf839f6e4d38e3acae9cb2af33b423c592e5df5f74a0458"
+    },
+    "DMD-129": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "88e48c53124101cf5f9e3d32eee07974dc7e6462b6f3c938ca6759877993e5d0"
+    },
+    "DMD-130": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "15f255acfcf7b57f14778abf04a9cfb1119e40136cce0727c30fbaa4c9583d57"
+    },
+    "DMD-131": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "d372a24bff2d9dcbfbe872c93e6febf6b09edb8db645e73fb0199ab36c3cc7eb"
+    },
+    "DMD-132": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "c061b9566f4079777cb70a00507ee4f73be287dca705573978a62141639c12ae"
+    },
+    "DMD-133": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "b4f5c00469326db163a99ede6231189701149a17a49b9fa598d778ca3b89279c"
+    },
+    "DMD-134": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "1bfae1726f3e6e3bdc47bfa80fa767143c9b0803f229db2709d21da86e0650de"
+    },
+    "DMD-135": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "c8ff11e08823e4134762736a455242e5f8303630985de2c5532dbf8956a84f52"
+    },
+    "DMD-136": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "6196db95fcb8593535454ab8b55c19a98b2e91b3b7342effc64f25c75693c056"
+    },
+    "DMD-137": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "42951bf50ad017ef6428e47bcd4c52afb63ad586102e383fb018135f67f91c79"
+    },
+    "DMD-138": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "38b7e3abae7e534cebbbd7c34b235eeb5db0d618e386928dafc9570fde663954"
+    },
+    "DMD-139": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "486cc5d6a56c0db6f9133967de1dff8ac448fba3c921cdce3dc85ed2a82f2b18"
+    },
+    "DMD-140": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "f616c6135c19e7808b77c9c88d58b7815f6af057fd5c46c9a0e843f23b133ce8"
+    },
+    "DMD-141": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "635eb984b5ed26930b2cfa926898cb1d3f37dfe92721883b7f7a7c8f014664db"
+    },
+    "DMD-142": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "93ad8d1d395e3548f22abdbbdc326017eb2e91aa03b048ac9a85f9668c16c065"
+    },
+    "DMD-143": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "c152f3af7f570cee426f92b4d57516be9299bf1926a1b8bf8d25df7ee523bace"
+    },
+    "DMD-144": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "4a338258b499ba3dd77731c973c2ee9e874f58b44a2b65ff490503bf8f422dff"
+    },
+    "DMD-145": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "017096298cf892094b05307d68b85f2b3a4eca114fe7944f95bbd014d1e48294"
+    },
+    "DMD-146": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "5e8145febba9699251de1fb73acb872953638751d21b368964e0c5e4725744a1"
+    },
+    "DMD-147": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "6969a25ad380cec174120e7a64a70af9f9bca4abeecfba574ee70fd4dc2b65c3"
+    },
+    "DMD-148": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "f21ecf37641c3800f632265bba6be9ea34883fa7557c04b7a29e4a8f5518a019"
+    },
+    "DMD-149": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "8c6588b0df619ad3614cba4f431f7466e2db53b19c724f353dce654eb6118864"
+    },
+    "DMD-150": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "98ea4c34cd02e6b2d13f8dea009b803fe7021d837f4e4fcac5c2029fda52e612"
+    },
+    "DMD-151": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "9bba8dffb60b3c5d7e4c0a5d37dbab74cddf014e2b3560ef6003d36782d00b46"
+    },
+    "DMD-152": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "c80e0efb76e85fe2838704bd3fad34f320fc25e14bbcc1786f2ee89aee364443"
+    },
+    "DMD-153": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "be4bf3065d9e180789600a88a6b025fb42ffe3ea6ec539b86535d0c4a71e4f0d"
+    },
+    "DMD-154": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "69d2da64358e401fd5f150453a20bb300f6e804601636ec4b53ff50fda3f7ea4"
+    },
+    "DMD-155": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "5a014d8d0bba77a3f2527ca05621e16e8c64ec6b588cff406c295c1422676e48"
+    },
+    "DMD-156": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "ac88391b8cec8582c30020f558c967e77519e3c4ca74ec6e750a3d580495e8fa"
+    },
+    "DMD-157": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "3a82b56e9bc9b4fb1f33a185d6b7e25f204e6431c45a434c11cbdc4c86666775"
+    },
+    "DMD-158": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "b01fac908464189701b7541632ebee541650999cef7572e38ff0b56a1bd28a81"
+    },
+    "DMD-159": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "d69be57ebd8cdcff5ae931d38777cb4dc77d206e756c61fd8b1a26f0d493b7bf"
+    },
+    "DMD-160": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "81da3f5828cad74b207d9ff23a921088248f66a699cd4e58293f3a87965079f5"
+    },
+    "DMD-161": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "2193db7c591790e0896db7066174784276657a6a8d785e17f79b71a1c403c356"
+    },
+    "DMD-162": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "438959e889b11317e8de9c34ac79e6cfd2d76b5b215f0d1f8f33cc68dd060dfa"
+    },
+    "DMD-163": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "0f1673363478bbdad4da9cbc131e7d9edb5018068bcc9c7ba981b46d07a2a89d"
+    },
+    "DMD-164": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "6926b1bb0543fd5256057ea56f4207508cc420941bb26c259a7892df92b01b2a"
+    },
+    "DMD-165": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "17a1f11456e200c9757229977df1a6eddd0662f1029c311d04dacc2b2552d436"
+    },
+    "DMD-166": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "931c45a7fa060e5da4cec57718136bbb67b62b181f6feb70c0e7df7bf9ea4b6b"
+    },
+    "DMD-167": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "4b69a3f9930662ee1e575c4cd743b175f36670782cc68ab3a6e471215bb14e8f"
+    },
+    "DMD-168": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "8c7cc54318778b81b124225bc6656b18971b842eb8700f066d5532f50e82f0d0"
+    },
+    "DMD-169": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "f1b1dc52e3eb7476ea21a413bf9845cf22ba3061030ec845b3be5e7204f383d7"
+    },
+    "DMD-170": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "a2b2e9502c806150415d664fe11f61ea1934a7db9eeba8d1ebeccde405a3b9ab"
+    },
+    "DMD-171": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "614689c420ce3e69419d211285ef99d1f99512c950e66f114eef09014a86270b"
+    },
+    "DMD-172": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "079245fbbd85c376e928e3f37a476433a515f3ef0fa9aca4277d342167725bc8"
+    },
+    "DMD-173": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "4a2c141270f4100b5e1f37cfe1a5467e294b3db74a7b0ff1220266e9384c00f9"
+    },
+    "DMD-174": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "7862078bb082c7fd6eea50b8698c2e15a49c9b9190d017913b83c5eee57ef8d1"
+    },
+    "DMD-175": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "3a28fe86c1ef8d6dfff63a5c4dae8fac9e33ff86650254fd83ef0c939d51619d"
+    },
+    "DMD-176": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "210cc9a4db4885f0441c78784bbb8cad04c6274b41a88466438d8988a847618a"
+    },
+    "DMD-177": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "22935f44e83c03b8cddf105e4dc48d9ff2e409fdc1b9a027f64a8e0f8c442e8a"
+    },
+    "DMD-178": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "29a10db944519ae7d227cbc318ec3efa60155a7d3e87ab2364c749795796405b"
+    },
+    "DMD-179": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "c383973bd25e2abebc275c617dccbec39d914616088c26d4cb5e930ea4246b73"
+    },
+    "DMD-180": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "de1ad964d80cec7bcb805fb5d2f4548c631a88d48e4ed3ca36e51fa16cfbf1c9"
+    },
+    "DMD-181": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "5c9a60eb0d282d3895cde81706374adec0a9532d9d1fc3d40f65171f96697a86"
+    },
+    "DMD-182": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "b74c6c9c752d342e49f2db8b0224a9d549ef0a6a0364eadc17cc40dd5cfb161d"
+    },
+    "DMD-183": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "d4dd5a64fece3b5bac4559ed75cfd828a9a77fb3c2ca0420da041baf633ccedb"
+    },
+    "DMD-184": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "1422eaf9d8d3d7c48d4d3238d6c19c88b2f5ebdb948738b945c17d488ab9a888"
+    },
+    "DMD-185": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "f38945d147549dff479c359fbefd4468f0f0a8b27142daed7d662a67d8b10cb9"
+    },
+    "DMD-186": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "9a5e712af78a9207475e2847c220d70cc10f692661b4d99c4ff8f3a1f55b72b6"
+    },
+    "DMD-187": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "45186bfa8b0025d71759751ca94d3ca22eda0b51ce75c72dcffc48427a9787b0"
+    },
+    "DMD-188": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "461a5dc38213a60327cd170955b85c3cd2408716880413781fb39abe44b0049d"
+    },
+    "DMD-189": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "e27a880258925ee28cc7fccf66578265b0320774e6590e07b445dbe49463036f"
+    },
+    "DMD-190": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "02e4e83dfe4fda94e7d1af397db1b87326d645fbd1899155f3aef86fe7b83498"
+    },
+    "DMD-191": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "13b0461e2833bb49fee8c02440b24f51dac0fec988efdbc16d8945364094bd83"
+    },
+    "DMD-192": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "632dd8a8a657b00deb7e970d9b472a7c8bfd1eb194f591b6d76319c1e07ce342"
+    },
+    "DMD-193": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "9834a1e75d751204a1b092e7beef500e9db338636a60600445fe4ae6d378edf5"
+    },
+    "DMD-194": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "5090995b6c2c819e8a8a97266c9ff475dba4f7270c47a49e541387a04602226f"
+    },
+    "DMD-195": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "5f03426629bbd89ba28aa22ab01008c28fda4bf4e88e205ab3ed5ec43828a5dd"
+    },
+    "DMD-196": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "a775601e5720853c0d3a10a9dccb8acf2718e25796d2342ce820288db0376b3c"
+    },
+    "DMD-197": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "ebfe9de5f32043dcb565b3dabb9c3949eb9a9315edf301ac7d939297d8fd9190"
+    },
+    "DMD-198": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "498a9556199bf5e5f55cad1fde63999634b1d2218f6ad523bae2199ec6dc8f95"
+    },
+    "DMD-199": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "b688c3fbbecb8c5360fb27a3e2dd1df8ee0507b0227ff09d02502cea64855603"
+    },
+    "DMD-200": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "d1093b3150e7f6c1436fee65b7b0ad44ec055c67e4789fad48c2d202f65e5d37"
+    },
+    "DMD-201": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "1b481b5c223bb8d595feb785ddc04d26b814a1b70e6ac244956c458abf53bf1b"
+    },
+    "DMD-202": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "103b96d82a6d3005d1d043008f519d230a652de98bde471a50871f12539519d2"
+    },
+    "DMD-203": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "35accc7140699c37f23baeed38c4a736be220839dca5f28a03663063e606545a"
+    },
+    "DMD-204": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "1efabe54fbc504ad7f677a4ee964ff237bd366ca7c8aa3f444b713fe9fce8bb8"
+    },
+    "DMD-205": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "c15ba9ea53d073369043f6acd08a9288c7ef99647faa985fbe9ee9fae08a4395"
+    },
+    "DMD-206": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "f45d9463b0d01c901ea13188576efd2ca71c34e3a6026f12dad6d61f7990c862"
+    },
+    "DMD-207": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "eaa8a5c3d67f7e446a61004c3c21dc0b5b2ee1cd4abc4ec9c777ef1185225726"
+    },
+    "DMD-208": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "493eb56c7ad6085c2a241afa0d78ead330f337b0c028e91212cbfe5bbf1ea37c"
+    },
+    "DMD-209": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "f9d09089b8cc38bd82095393e4bb4e93e9b24d41e614ac86e4437ad815cfc46a"
+    },
+    "DMD-210": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "93bd603633e1f67122ef4bdf3da78ade945be8169b7b0f26dd2d2bf1e9f317c1"
+    },
+    "DMD-211": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "8edad0fb6aca5a1712927ab8c5963880a0c05d0524e19c507d4b4ca7d60bea21"
+    },
+    "DMD-212": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "6bd16ddbf5a6bb668b3904d8b76341494d93f100f2376371c13e88bd2ed81907"
+    },
+    "DMD-213": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "91a18bdbf50573dedfaa0102f0a838dc03b3acb79ff5b857bdba1d874d016b7c"
+    },
+    "DMD-214": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "18a5368cc4d987d00190555538e2a33ac71d178ba932360e95d04b7781862fa1"
+    },
+    "DMD-215": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "48486821f427f8e14d2251fdf1f71cff05fb1138280e3bc48a9bf11267363bd4"
+    },
+    "DMD-216": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "666451bb529c7d8004431b1ae0be48bd4226cfa2de890770374a303b47caf932"
+    },
+    "DMD-217": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "d8f470f1ef52e1c0899cf6a6534674d00a8a73d3bb48fc08d49527c7d05cd838"
+    },
+    "DMD-218": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "691d981e3da4d2042ce05281026a9a05bd98ed21c7342b06f50c10b619eadc2d"
+    },
+    "DMD-219": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "ae6b40488a1fa15cdca9a215dcf24edb9d90c982ee519d2162c3f1bd1be1e0e6"
+    },
+    "DMD-220": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "f316fde5081b1a32a8b733b972441c6e7fc015db18281def953639363e7d0edc"
+    },
+    "DMD-221": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "7f99dbfe083ac8ca67b0a942cc80e87f1cd91c50d2182aec02d285f1d6fbcb5b"
+    },
+    "DMD-222": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "0048b77d81c80b3f8cc6ec23c9bb501e7a6fdca303ac2a34c181c2054f98cbdf"
+    },
+    "DMD-223": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "0cd6f324ea90b21921c2e25440cd5d324054027c33c145645921a1d44b7b8d3c"
+    },
+    "DMD-224": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "041dd277216ce7c6ded1fbd50de49ea1a781c13ac10e80cd59fa200ff5eca1f5"
+    },
+    "DMD-225": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "d783b0f1198fe3b53a01be6d24e40cfe451476b621781c432ecedf2057406bc3"
+    },
+    "DMD-226": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "9cfeaa47f25b64f39896d48298a39b0609f2cacb93e28ee7ef92ac4772ce675d"
+    }
+  }
+}

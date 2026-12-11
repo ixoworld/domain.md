@@ -14,7 +14,7 @@ import {
 } from '../constants.js';
 import { lint } from '../lint.js';
 import type { DomainRecord } from '../types.js';
-import { TemplateValidationError } from './errors.js';
+import { TemplatePolicyError, TemplateValidationError } from './errors.js';
 import { parseTemplateManifest } from './manifest.js';
 import {
   FileTemplateResolver,
@@ -60,22 +60,26 @@ async function verifyIdentity(
   expectedCid?: string | null,
 ): Promise<void> {
   if (expectedSha && sha(resource.bytes) !== expectedSha.toLowerCase())
-    throw new TemplateValidationError(`SHA-256 mismatch for ${resource.uri}.`);
+    throw new TemplateValidationError(
+      `SHA-256 mismatch for ${resource.uri}.`,
+      'integrity-mismatch',
+    );
   if (expectedCid) {
     let cid: CID;
     try {
       cid = CID.parse(expectedCid);
     } catch {
-      throw new TemplateValidationError(`Invalid CID ${expectedCid}.`);
+      throw new TemplateValidationError(`Invalid CID ${expectedCid}.`, 'integrity-mismatch');
     }
     if (cid.code !== 0x55 || cid.multihash.code !== sha256.code) {
       throw new TemplateValidationError(
         `CID verification supports raw sha2-256 CIDs only: ${expectedCid}`,
+        'integrity-mismatch',
       );
     }
     const digest = await sha256.digest(resource.bytes);
     if (!Buffer.from(digest.digest).equals(Buffer.from(cid.multihash.digest)))
-      throw new TemplateValidationError(`CID mismatch for ${resource.uri}.`);
+      throw new TemplateValidationError(`CID mismatch for ${resource.uri}.`, 'integrity-mismatch');
   }
 }
 
@@ -313,10 +317,16 @@ export async function renderTemplateBundle(
     ...(request.ipfsGateway ? [new IpfsTemplateResolver(request.ipfsGateway)] : []),
   ];
   if (request.manifestUri.startsWith('https:') && !request.manifestSha256 && !request.manifestCid) {
-    throw new Error('HTTPS manifests require --manifest-sha256 or --manifest-cid.');
+    throw new TemplatePolicyError(
+      'HTTPS manifests require --manifest-sha256 or --manifest-cid.',
+      'template-contract',
+    );
   }
   if (request.manifestUri.startsWith('ipfs:') && !request.ipfsGateway) {
-    throw new Error('IPFS templates require an explicit HTTPS gateway.');
+    throw new TemplatePolicyError(
+      'IPFS templates require an explicit HTTPS gateway.',
+      'template-contract',
+    );
   }
   const context = { maxBytes: MAX_LINKED_BYTES, timeoutMs: request.timeoutMs ?? 10_000 };
   const manifestResource = await chooseResolver(request.manifestUri, resolvers).resolve(
@@ -332,7 +342,10 @@ export async function renderTemplateBundle(
     ipfsManifest.pathname !== '/' &&
     !request.manifestSha256
   ) {
-    throw new Error('IPFS manifests below a root path require an explicit SHA-256 digest.');
+    throw new TemplatePolicyError(
+      'IPFS manifests below a root path require an explicit SHA-256 digest.',
+      'template-contract',
+    );
   }
   const impliedCid =
     ipfsManifest && (ipfsManifest.pathname === '' || ipfsManifest.pathname === '/')

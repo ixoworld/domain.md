@@ -117,8 +117,8 @@ try {
     "import * as api from '@ixo/domain.md';",
     "const required = ['parseDomain','lint','diffDomains','exportDomain','renderTemplateBundle','getSpecification','getSchema','getRules','parseCapsuleJson','canonicalizeCapsuleJson','validateOracleCapsule','getOracleCapsuleSchema','getOracleCapsuleSourceLockSchema','getOracleCapsuleJcsVectors'];",
     "for (const name of required) if (typeof api[name] !== 'function') throw new Error(`missing export ${name}`);",
-    "if (!api.getSpecification().includes('1.0.0-rc.3')) throw new Error('spec asset mismatch');",
-    "if (api.getSchema().$id !== 'urn:ixo:domain-md:schema:1.0.0-rc.3') throw new Error('schema asset mismatch');",
+    "if (!api.getSpecification().includes('1.0.0-rc.4')) throw new Error('spec asset mismatch');",
+    "if (api.getSchema().$id !== 'urn:ixo:domain-md:schema:1.0.0-rc.4') throw new Error('schema asset mismatch');",
     "if (api.getOracleCapsuleSchema().$id !== 'urn:ixo:domain-md:x-oracle-capsule:manifest:0.1.0') throw new Error('capsule schema asset mismatch');",
     "if (api.getOracleCapsuleJcsVectors().vectors.length < 8) throw new Error('capsule vectors missing');",
   ].join('\n');
@@ -130,7 +130,7 @@ try {
   const version = await execFile(process.execPath, [cli, '--version'], { cwd: temporary });
   if (version.stdout.trim() !== expectedVersion) throw new Error('Packed CLI version mismatch.');
   const schema = await execFile(process.execPath, [cli, 'schema'], { cwd: temporary });
-  if (!schema.stdout.includes('urn:ixo:domain-md:schema:1.0.0-rc.3'))
+  if (!schema.stdout.includes('urn:ixo:domain-md:schema:1.0.0-rc.4'))
     throw new Error('Packed CLI schema mismatch.');
 
   console.log(`Packed-package smoke test passed on ${process.platform}/${process.arch}.`);
