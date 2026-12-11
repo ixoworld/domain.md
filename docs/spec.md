@@ -955,14 +955,14 @@ For an `anchored` or `runtime` document, a static validator **MUST** list the ru
 | `template-placeholder` | error | static | implemented | Reject unresolved authoring or publication placeholders in conforming output. | [DMD-013](#DMD-013) | — |
 | `secret-in-index` | error | static | implemented | Reject secret-bearing fields and private key material. | [DMD-162](#DMD-162) | — |
 | `privacy-public-sensitive` | error | static | implemented | Reject public access for sensitive documents, resources, and services. | [DMD-160](#DMD-160) | — |
-| `duplicate-entry-id` | error | static | implemented | Require controller, right, resource, flow, and transition identifiers to be unique. | [DMD-042](#DMD-042) [DMD-155](#DMD-155) | — |
+| `duplicate-entry-id` | error | static | implemented | Require controller, right, resource, flow, and transition identifiers to be unique. | [DMD-042](#DMD-042) [DMD-155](#DMD-155) [DMD-194](#DMD-194) | — |
 | `duplicate-section` | error | static | implemented | Reject duplicate canonical Markdown sections. | [DMD-018](#DMD-018) [DMD-181](#DMD-181) | — |
 | `missing-required-section` | error | static | implemented | Require every section declared by validation.required_sections. | — | — |
 | `section-order` | warning | static | implemented | Report canonical sections that appear out of order. | [DMD-017](#DMD-017) | — |
 | `unknown-section` | info | static | implemented | Preserve and report unknown Markdown sections. | [DMD-018](#DMD-018) [DMD-181](#DMD-181) | — |
 | `unknown-top-level-key` | warning | static | implemented | Report unknown non-extension frontmatter fields. | [DMD-033](#DMD-033) [DMD-181](#DMD-181) | — |
 | `document-contract` | error | static | implemented | Enforce universal roles, manifest authority, disclosure, privacy, and profile identity rules. | [DMD-046](#DMD-046) [DMD-073](#DMD-073) [DMD-074](#DMD-074) [DMD-075](#DMD-075) [DMD-083](#DMD-083) | `duplicate-document-role` |
-| `constitution-required` | error | static | implemented | Require governed and agentic domains to declare a complete constitutional package. | [DMD-048](#DMD-048) [DMD-052](#DMD-052) [DMD-062](#DMD-062) [DMD-063](#DMD-063) | — |
+| `constitution-required` | error | static | implemented | Require governed and agentic domains to declare a complete constitutional package. | [DMD-048](#DMD-048) [DMD-052](#DMD-052) [DMD-062](#DMD-062) [DMD-063](#DMD-063) [DMD-194](#DMD-194) | — |
 | `constitutional-subject-profile-unresolved` | error | static | implemented | Require every domain to classify its subject and resolve each declared constitutional facet. | [DMD-049](#DMD-049) [DMD-050](#DMD-050) [DMD-051](#DMD-051) [DMD-059](#DMD-059) [DMD-062](#DMD-062) | — |
 | `constitution-not-applicable-invalid` | error | static | implemented | Permit not_applicable only for passive domains without agent or executable governance. | [DMD-063](#DMD-063) [DMD-064](#DMD-064) | — |
 | `constitutional-instrument-unresolved` | error | static | implemented | Require every constitutional instrument to resolve to a unique domain document entry. | [DMD-042](#DMD-042) [DMD-053](#DMD-053) | — |
@@ -971,10 +971,10 @@ For an `anchored` or `runtime` document, a static validator **MUST** list the ru
 | `constitutional-ai-incomplete` | error | static | implemented | Require agentic domains to bind principles, procedures, agents, conflict policy, and an audit record. | [DMD-070](#DMD-070) [DMD-072](#DMD-072) [DMD-171](#DMD-171) | — |
 | `constitution-conflicts-canonical` | error | static | implemented | Reject inconsistent effective periods or simultaneously canonical superseded instruments. | [DMD-167](#DMD-167) | — |
 | `constitutional-amendment-unapproved` | error | static | implemented | Require amending instruments to resolve an amendment procedure and constitutional authority source. | [DMD-179](#DMD-179) | — |
-| `broken-local-reference` | error | static | implemented | Require locally scoped controller, right, resource, claim, flow, and transition references to resolve. | [DMD-034](#DMD-034) [DMD-059](#DMD-059) [DMD-155](#DMD-155) | — |
+| `broken-local-reference` | error | static | implemented | Require locally scoped controller, right, resource, claim, flow, and transition references to resolve. | [DMD-034](#DMD-034) [DMD-059](#DMD-059) [DMD-155](#DMD-155) [DMD-194](#DMD-194) | — |
 | `source-authority` | error | static | implemented | Require fact-scoped authority sources to appear in the conflict-resolution order. | [DMD-113](#DMD-113) | — |
 | `incomplete-claim-contract` | error | static | implemented | Require claim evidence, rubric, determination, review, and next-action contracts. | [DMD-149](#DMD-149) | — |
-| `invalid-flow` | error | static | implemented | Require valid, reachable, right-gated flow transitions and review for consequential effects. | [DMD-153](#DMD-153) [DMD-154](#DMD-154) [DMD-155](#DMD-155) [DMD-156](#DMD-156) | — |
+| `invalid-flow` | error | static | implemented | Require valid, reachable, right-gated flow transitions and review for consequential effects. | [DMD-153](#DMD-153) [DMD-154](#DMD-154) [DMD-155](#DMD-155) [DMD-156](#DMD-156) [DMD-194](#DMD-194) | — |
 | `template-contract` | error | static | implemented | Require a pinned protocol, derived type, allowlisted path, parameter schema, and verified file identity. | [DMD-205](#DMD-205) [DMD-206](#DMD-206) [DMD-207](#DMD-207) [DMD-208](#DMD-208) [DMD-209](#DMD-209) [DMD-210](#DMD-210) [DMD-211](#DMD-211) [DMD-213](#DMD-213) [DMD-214](#DMD-214) [DMD-215](#DMD-215) [DMD-216](#DMD-216) [DMD-217](#DMD-217) [DMD-218](#DMD-218) | — |
 | `integrity-mismatch` | error | static | implemented | Reject bytes that do not match their declared SHA-256 digest or CID. | [DMD-205](#DMD-205) [DMD-209](#DMD-209) | — |
 | `network-policy` | error | static | implemented | Reject unsafe HTTPS or IPFS retrieval, redirects, credentials, and private network targets. | [DMD-201](#DMD-201) [DMD-212](#DMD-212) | — |

@@ -193,7 +193,7 @@ export const RULES: RuleDefinition[] = [
     scope: 'domain.md',
     layer: 'static',
     status: 'implemented',
-    statements: ['DMD-042', 'DMD-155'],
+    statements: ['DMD-042', 'DMD-155', 'DMD-194'],
   },
   {
     code: 'duplicate-section',
@@ -259,7 +259,7 @@ export const RULES: RuleDefinition[] = [
     scope: 'domain.md',
     layer: 'static',
     status: 'implemented',
-    statements: ['DMD-048', 'DMD-052', 'DMD-062', 'DMD-063'],
+    statements: ['DMD-048', 'DMD-052', 'DMD-062', 'DMD-063', 'DMD-194'],
   },
   {
     code: 'constitutional-subject-profile-unresolved',
@@ -349,7 +349,7 @@ export const RULES: RuleDefinition[] = [
     scope: 'domain.md',
     layer: 'static',
     status: 'implemented',
-    statements: ['DMD-034', 'DMD-059', 'DMD-155'],
+    statements: ['DMD-034', 'DMD-059', 'DMD-155', 'DMD-194'],
   },
   {
     code: 'source-authority',
@@ -379,7 +379,7 @@ export const RULES: RuleDefinition[] = [
     scope: 'domain.md',
     layer: 'static',
     status: 'implemented',
-    statements: ['DMD-153', 'DMD-154', 'DMD-155', 'DMD-156'],
+    statements: ['DMD-153', 'DMD-154', 'DMD-155', 'DMD-156', 'DMD-194'],
   },
   {
     code: 'template-contract',

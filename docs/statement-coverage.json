@@ -8,8 +8,8 @@
       "reading": 51
     },
     "byCoverage": {
-      "implemented": 107,
-      "planned": 5,
+      "implemented": 108,
+      "planned": 4,
       "runtime": 51,
       "reading": 51,
       "uncovered": 10
@@ -2238,8 +2238,24 @@
       "id": "DMD-194",
       "section": "§16",
       "layer": "static",
-      "coverage": "planned",
+      "coverage": "implemented",
       "rules": [
+        {
+          "code": "duplicate-entry-id",
+          "status": "implemented"
+        },
+        {
+          "code": "constitution-required",
+          "status": "implemented"
+        },
+        {
+          "code": "broken-local-reference",
+          "status": "implemented"
+        },
+        {
+          "code": "invalid-flow",
+          "status": "implemented"
+        },
         {
           "code": "prose-conflicts-yaml",
           "status": "planned"
@@ -2722,7 +2738,8 @@
       "status": "implemented",
       "statements": [
         "DMD-042",
-        "DMD-155"
+        "DMD-155",
+        "DMD-194"
       ],
       "aliases": []
     },
@@ -2802,7 +2819,8 @@
         "DMD-048",
         "DMD-052",
         "DMD-062",
-        "DMD-063"
+        "DMD-063",
+        "DMD-194"
       ],
       "aliases": []
     },
@@ -2902,7 +2920,8 @@
       "statements": [
         "DMD-034",
         "DMD-059",
-        "DMD-155"
+        "DMD-155",
+        "DMD-194"
       ],
       "aliases": []
     },
@@ -2935,7 +2954,8 @@
         "DMD-153",
         "DMD-154",
         "DMD-155",
-        "DMD-156"
+        "DMD-156",
+        "DMD-194"
       ],
       "aliases": []
     },

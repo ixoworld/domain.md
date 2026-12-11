@@ -15,13 +15,13 @@ Specification `1.0.0-rc.4` carries 224 identified statements. This map records, 
 
 | Coverage | Statements | Meaning |
 | :---- | ----: | :---- |
-| implemented | 107 | static statement cited by at least one implemented rule |
-| planned | 5 | static statement cited only by planned rules |
+| implemented | 108 | static statement cited by at least one implemented rule |
+| planned | 4 | static statement cited only by planned rules |
 | uncovered | 10 | static statement cited by no rule, with a recorded reason |
 | runtime | 51 | left to a runtime validator; an implemented rule that cites it checks only its static portion |
 | reading | 51 | no machine check |
 
-The static validator verifies 107 statements and leaves 117 unchecked; `domainmd spec --unchecked` prints that list.
+The static validator verifies 108 statements and leaves 116 unchecked; `domainmd spec --unchecked` prints that list.
 
 ## Statements
 
@@ -224,7 +224,7 @@ The static validator verifies 107 statements and leaves 117 unchecked; `domainmd
 | [DMD-191](spec.md#DMD-191) | §16 | — | static | `unsafe-yaml` (implemented) | implemented | **Parse safely** — use YAML 1.2 core semantics with duplicate keys, aliases, anchors, merge keys, and custom tags disabled. |
 | [DMD-192](spec.md#DMD-192) | §16 | — | reading | — | reading | YAML is data, never executable configuration. |
 | [DMD-193](spec.md#DMD-193) | §16 | — | static | `schema` (implemented), `profile-mismatch` (implemented) | implemented | **Validate structure** — select `domain-md.schema.json` by the exact declared spec version; reject unavailable or mismatched schema artifacts; apply profile-specific JSON Schema rules. |
-| [DMD-194](spec.md#DMD-194) | §16 | — | static | `prose-conflicts-yaml` (planned) | planned | **Validate semantics** — run §13 lints, unique-ID and local-reference checks, constitutional tiering, class-binding checks, graph/Flow reachability, denomination-safe value checks, and prose/frontmatter consistency checks. |
+| [DMD-194](spec.md#DMD-194) | §16 | — | static | `duplicate-entry-id` (implemented), `constitution-required` (implemented), `broken-local-reference` (implemented), `invalid-flow` (implemented), `prose-conflicts-yaml` (planned) | implemented | **Validate semantics** — run §13 lints, unique-ID and local-reference checks, constitutional tiering, class-binding checks, graph/Flow reachability, denomination-safe value checks, and prose/frontmatter consistency checks. |
 | [DMD-195](spec.md#DMD-195) | §16 | — | runtime | `invalid-cid` (runtime) | runtime | **Verify integrity** — verify each required CID, including constitutional instruments and executable implementations, over the exact returned bytes using supported multicodecs and hashes. |
 | [DMD-196](spec.md#DMD-196) | §16 | — | reading | — | reading | Do not assume that two storage systems produce equivalent CIDs unless their codec, chunking, and hash contracts are explicitly compatible. |
 | [DMD-197](spec.md#DMD-197) | §16 | — | runtime | `canonical-conflict` (runtime), `document-unanchored` (runtime) | runtime | **Resolve runtime state** — for `anchored` and `runtime`, resolve constitutional adoption/effectiveness plus canonical IID/protocol state and anchoring evidence, then apply fact-scoped conflict resolution. |
@@ -267,14 +267,14 @@ The static validator verifies 107 statements and leaves 117 unchecked; `domainmd
 | `template-placeholder` | domain.md | error | static | implemented | [DMD-013](spec.md#DMD-013) | — |
 | `secret-in-index` | domain.md | error | static | implemented | [DMD-162](spec.md#DMD-162) | — |
 | `privacy-public-sensitive` | domain.md | error | static | implemented | [DMD-160](spec.md#DMD-160) | — |
-| `duplicate-entry-id` | domain.md | error | static | implemented | [DMD-042](spec.md#DMD-042) [DMD-155](spec.md#DMD-155) | — |
+| `duplicate-entry-id` | domain.md | error | static | implemented | [DMD-042](spec.md#DMD-042) [DMD-155](spec.md#DMD-155) [DMD-194](spec.md#DMD-194) | — |
 | `duplicate-section` | domain.md | error | static | implemented | [DMD-018](spec.md#DMD-018) [DMD-181](spec.md#DMD-181) | — |
 | `missing-required-section` | domain.md | error | static | implemented | — | — |
 | `section-order` | domain.md | warning | static | implemented | [DMD-017](spec.md#DMD-017) | — |
 | `unknown-section` | domain.md | info | static | implemented | [DMD-018](spec.md#DMD-018) [DMD-181](spec.md#DMD-181) | — |
 | `unknown-top-level-key` | domain.md | warning | static | implemented | [DMD-033](spec.md#DMD-033) [DMD-181](spec.md#DMD-181) | — |
 | `document-contract` | domain.md | error | static | implemented | [DMD-046](spec.md#DMD-046) [DMD-073](spec.md#DMD-073) [DMD-074](spec.md#DMD-074) [DMD-075](spec.md#DMD-075) [DMD-083](spec.md#DMD-083) | `duplicate-document-role` |
-| `constitution-required` | domain.md | error | static | implemented | [DMD-048](spec.md#DMD-048) [DMD-052](spec.md#DMD-052) [DMD-062](spec.md#DMD-062) [DMD-063](spec.md#DMD-063) | — |
+| `constitution-required` | domain.md | error | static | implemented | [DMD-048](spec.md#DMD-048) [DMD-052](spec.md#DMD-052) [DMD-062](spec.md#DMD-062) [DMD-063](spec.md#DMD-063) [DMD-194](spec.md#DMD-194) | — |
 | `constitutional-subject-profile-unresolved` | domain.md | error | static | implemented | [DMD-049](spec.md#DMD-049) [DMD-050](spec.md#DMD-050) [DMD-051](spec.md#DMD-051) [DMD-059](spec.md#DMD-059) [DMD-062](spec.md#DMD-062) | — |
 | `constitution-not-applicable-invalid` | domain.md | error | static | implemented | [DMD-063](spec.md#DMD-063) [DMD-064](spec.md#DMD-064) | — |
 | `constitutional-instrument-unresolved` | domain.md | error | static | implemented | [DMD-042](spec.md#DMD-042) [DMD-053](spec.md#DMD-053) | — |
@@ -283,10 +283,10 @@ The static validator verifies 107 statements and leaves 117 unchecked; `domainmd
 | `constitutional-ai-incomplete` | domain.md | error | static | implemented | [DMD-070](spec.md#DMD-070) [DMD-072](spec.md#DMD-072) [DMD-171](spec.md#DMD-171) | — |
 | `constitution-conflicts-canonical` | domain.md | error | static | implemented | [DMD-167](spec.md#DMD-167) | — |
 | `constitutional-amendment-unapproved` | domain.md | error | static | implemented | [DMD-179](spec.md#DMD-179) | — |
-| `broken-local-reference` | domain.md | error | static | implemented | [DMD-034](spec.md#DMD-034) [DMD-059](spec.md#DMD-059) [DMD-155](spec.md#DMD-155) | — |
+| `broken-local-reference` | domain.md | error | static | implemented | [DMD-034](spec.md#DMD-034) [DMD-059](spec.md#DMD-059) [DMD-155](spec.md#DMD-155) [DMD-194](spec.md#DMD-194) | — |
 | `source-authority` | domain.md | error | static | implemented | [DMD-113](spec.md#DMD-113) | — |
 | `incomplete-claim-contract` | domain.md | error | static | implemented | [DMD-149](spec.md#DMD-149) | — |
-| `invalid-flow` | domain.md | error | static | implemented | [DMD-153](spec.md#DMD-153) [DMD-154](spec.md#DMD-154) [DMD-155](spec.md#DMD-155) [DMD-156](spec.md#DMD-156) | — |
+| `invalid-flow` | domain.md | error | static | implemented | [DMD-153](spec.md#DMD-153) [DMD-154](spec.md#DMD-154) [DMD-155](spec.md#DMD-155) [DMD-156](spec.md#DMD-156) [DMD-194](spec.md#DMD-194) | — |
 | `template-contract` | template-manifest | error | static | implemented | [DMD-205](spec.md#DMD-205) [DMD-206](spec.md#DMD-206) [DMD-207](spec.md#DMD-207) [DMD-208](spec.md#DMD-208) [DMD-209](spec.md#DMD-209) [DMD-210](spec.md#DMD-210) [DMD-211](spec.md#DMD-211) [DMD-213](spec.md#DMD-213) [DMD-214](spec.md#DMD-214) [DMD-215](spec.md#DMD-215) [DMD-216](spec.md#DMD-216) [DMD-217](spec.md#DMD-217) [DMD-218](spec.md#DMD-218) | — |
 | `integrity-mismatch` | template-manifest | error | static | implemented | [DMD-205](spec.md#DMD-205) [DMD-209](spec.md#DMD-209) | — |
 | `network-policy` | template-manifest | error | static | implemented | [DMD-201](spec.md#DMD-201) [DMD-212](spec.md#DMD-212) | — |

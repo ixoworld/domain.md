@@ -8,8 +8,8 @@
       "reading": 51
     },
     "byCoverage": {
-      "implemented": 107,
-      "planned": 5,
+      "implemented": 108,
+      "planned": 4,
       "runtime": 51,
       "reading": 51,
       "uncovered": 10
@@ -2989,9 +2989,13 @@
       "text": "**Validate semantics** — run §13 lints, unique-ID and local-reference checks, constitutional tiering, class-binding checks, graph/Flow reachability, denomination-safe value checks, and prose/frontmatter consistency checks.",
       "layer": "static",
       "rules": [
+        "duplicate-entry-id",
+        "constitution-required",
+        "broken-local-reference",
+        "invalid-flow",
         "prose-conflicts-yaml"
       ],
-      "coverage": "planned"
+      "coverage": "implemented"
     },
     {
       "id": "DMD-195",

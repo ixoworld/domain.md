@@ -241,7 +241,6 @@ export const UNCHECKED_STATEMENTS: readonly UncheckedStatement[] = [
   { id: 'DMD-188', section: '§14', layer: 'reading', coverage: 'reading' },
   { id: 'DMD-189', section: '§16', layer: 'reading', coverage: 'reading' },
   { id: 'DMD-192', section: '§16', layer: 'reading', coverage: 'reading' },
-  { id: 'DMD-194', section: '§16', layer: 'static', coverage: 'planned' },
   {
     id: 'DMD-195',
     section: '§16',
@@ -407,7 +406,7 @@ export const RULE_TRACE: Readonly<Record<string, RuleTrace>> = {
     scope: 'domain.md',
     layer: 'static',
     status: 'implemented',
-    statements: ['DMD-042', 'DMD-155'],
+    statements: ['DMD-042', 'DMD-155', 'DMD-194'],
   },
   'duplicate-section': {
     description: 'Reject duplicate canonical Markdown sections.',
@@ -458,7 +457,7 @@ export const RULE_TRACE: Readonly<Record<string, RuleTrace>> = {
     scope: 'domain.md',
     layer: 'static',
     status: 'implemented',
-    statements: ['DMD-048', 'DMD-052', 'DMD-062', 'DMD-063'],
+    statements: ['DMD-048', 'DMD-052', 'DMD-062', 'DMD-063', 'DMD-194'],
   },
   'constitutional-subject-profile-unresolved': {
     description:
@@ -530,7 +529,7 @@ export const RULE_TRACE: Readonly<Record<string, RuleTrace>> = {
     scope: 'domain.md',
     layer: 'static',
     status: 'implemented',
-    statements: ['DMD-034', 'DMD-059', 'DMD-155'],
+    statements: ['DMD-034', 'DMD-059', 'DMD-155', 'DMD-194'],
   },
   'source-authority': {
     description:
@@ -554,7 +553,7 @@ export const RULE_TRACE: Readonly<Record<string, RuleTrace>> = {
     scope: 'domain.md',
     layer: 'static',
     status: 'implemented',
-    statements: ['DMD-153', 'DMD-154', 'DMD-155', 'DMD-156'],
+    statements: ['DMD-153', 'DMD-154', 'DMD-155', 'DMD-156', 'DMD-194'],
   },
   'template-contract': {
     description:
