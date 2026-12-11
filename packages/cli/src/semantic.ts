@@ -12,20 +12,20 @@ import type {
 const AUTHOR_PLACEHOLDER = /\{\{[^{}\n]+\}\}/;
 const PUBLISH_PLACEHOLDER = /<<FILL_AT_PUBLISH:[A-Za-z0-9_.-]+>>/;
 const validateSchema = validators.domain;
-/** `domain.type` values that define a manifest document (§4.4). */
-const MANIFEST_DOMAIN_TYPES = new Set([
-  'dao',
-  'organisation',
-  'project',
-  'pod',
-  'asset',
-  'investment',
-  'portfolio',
-  'deed',
-  'protocol',
-  'dataset',
-  'device',
-]);
+/** The `manifest_type` each `domain.type` defines (§4.4). */
+const MANIFEST_TYPE_BY_DOMAIN_TYPE: Readonly<Record<string, string>> = {
+  dao: 'charter',
+  organisation: 'charter',
+  project: 'charter',
+  pod: 'charter',
+  asset: 'dossier',
+  investment: 'prospectus',
+  portfolio: 'prospectus',
+  deed: 'terms',
+  protocol: 'specification',
+  dataset: 'datasheet',
+  device: 'device-profile',
+};
 const STANDARD_DISCLOSURE_PASS: Readonly<Record<string, number>> = {
   description: 2,
   changelog: 2,
@@ -252,11 +252,24 @@ function validateDocuments(frontmatter: DomainRecord, findings: Finding[]): Set<
     }
   }
   const domainType = isRecord(frontmatter.domain) ? frontmatter.domain.type : undefined;
-  if (
-    typeof domainType === 'string' &&
-    MANIFEST_DOMAIN_TYPES.has(domainType) &&
-    !roles.includes('manifest')
-  ) {
+  const expectedManifestType =
+    typeof domainType === 'string' ? MANIFEST_TYPE_BY_DOMAIN_TYPE[domainType] : undefined;
+  for (const entry of entries) {
+    if (
+      expectedManifestType !== undefined &&
+      entry.role === 'manifest' &&
+      entry.manifest_type !== expectedManifestType
+    ) {
+      add(
+        findings,
+        'warning',
+        'manifest-type-mismatch',
+        `Domain type ${JSON.stringify(domainType)} defines a ${expectedManifestType} manifest; found manifest_type ${JSON.stringify(entry.manifest_type)}.`,
+        '/documents/entries',
+      );
+    }
+  }
+  if (expectedManifestType !== undefined && !roles.includes('manifest')) {
     add(
       findings,
       'warning',

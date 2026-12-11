@@ -66,7 +66,7 @@ export interface UncheckedStatement {
   layer: StatementLayer;
   coverage: StatementCoverage;
   /** Conformance profiles for which a runtime statement is reported as unverified. */
-  profiles?: Array<'anchored' | 'runtime'>;
+  profiles?: Array<'persisted_draft' | 'anchored' | 'runtime'>;
 }
 
 /** Registry metadata that links a rule code to the statements it enforces. */

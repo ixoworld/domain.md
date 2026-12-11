@@ -9,12 +9,13 @@ export const UNCHECKED_STATEMENTS: readonly UncheckedStatement[] = [
   { id: 'DMD-005', section: 'Preamble', layer: 'static', coverage: 'planned' },
   { id: 'DMD-006', section: 'Preamble', layer: 'reading', coverage: 'reading' },
   { id: 'DMD-221', section: 'Preamble', layer: 'reading', coverage: 'reading' },
+  { id: 'DMD-009', section: '§0', layer: 'reading', coverage: 'reading' },
   {
     id: 'DMD-010',
     section: '§0',
     layer: 'runtime',
     coverage: 'runtime',
-    profiles: ['anchored', 'runtime'],
+    profiles: ['persisted_draft', 'anchored', 'runtime'],
   },
   {
     id: 'DMD-011',
@@ -27,6 +28,7 @@ export const UNCHECKED_STATEMENTS: readonly UncheckedStatement[] = [
   { id: 'DMD-014', section: '§0', layer: 'reading', coverage: 'reading' },
   { id: 'DMD-015', section: '§1', layer: 'reading', coverage: 'reading' },
   { id: 'DMD-016', section: '§1', layer: 'runtime', coverage: 'runtime', profiles: ['runtime'] },
+  { id: 'DMD-021', section: '§2', layer: 'reading', coverage: 'reading' },
   { id: 'DMD-022', section: '§3', layer: 'reading', coverage: 'reading' },
   { id: 'DMD-023', section: '§3', layer: 'reading', coverage: 'reading' },
   { id: 'DMD-024', section: '§3', layer: 'reading', coverage: 'reading' },
@@ -42,9 +44,10 @@ export const UNCHECKED_STATEMENTS: readonly UncheckedStatement[] = [
     section: '§3',
     layer: 'runtime',
     coverage: 'runtime',
-    profiles: ['anchored', 'runtime'],
+    profiles: ['persisted_draft', 'anchored', 'runtime'],
   },
   { id: 'DMD-040', section: '§4.3', layer: 'static', coverage: 'planned' },
+  { id: 'DMD-041', section: '§4.3', layer: 'reading', coverage: 'reading' },
   { id: 'DMD-043', section: '§4.3', layer: 'static', coverage: 'uncovered' },
   { id: 'DMD-055', section: '§4.3', layer: 'runtime', coverage: 'runtime', profiles: ['runtime'] },
   { id: 'DMD-056', section: '§4.3', layer: 'runtime', coverage: 'runtime', profiles: ['runtime'] },
@@ -86,17 +89,25 @@ export const UNCHECKED_STATEMENTS: readonly UncheckedStatement[] = [
     section: '§4.4',
     layer: 'runtime',
     coverage: 'runtime',
-    profiles: ['anchored', 'runtime'],
+    profiles: ['persisted_draft', 'anchored', 'runtime'],
   },
   {
     id: 'DMD-094',
     section: '§4.4',
     layer: 'runtime',
     coverage: 'runtime',
-    profiles: ['anchored', 'runtime'],
+    profiles: ['persisted_draft', 'anchored', 'runtime'],
   },
   { id: 'DMD-095', section: '§4.4', layer: 'static', coverage: 'planned' },
   { id: 'DMD-096', section: '§4.4', layer: 'reading', coverage: 'reading' },
+  { id: 'DMD-097', section: '§4.4', layer: 'reading', coverage: 'reading' },
+  {
+    id: 'DMD-098',
+    section: '§4.4',
+    layer: 'runtime',
+    coverage: 'runtime',
+    profiles: ['persisted_draft', 'anchored', 'runtime'],
+  },
   {
     id: 'DMD-099',
     section: '§4.4',
@@ -246,7 +257,7 @@ export const UNCHECKED_STATEMENTS: readonly UncheckedStatement[] = [
     section: '§16',
     layer: 'runtime',
     coverage: 'runtime',
-    profiles: ['anchored', 'runtime'],
+    profiles: ['persisted_draft', 'anchored', 'runtime'],
   },
   { id: 'DMD-196', section: '§16', layer: 'reading', coverage: 'reading' },
   {
@@ -264,7 +275,7 @@ export const UNCHECKED_STATEMENTS: readonly UncheckedStatement[] = [
     section: '§16',
     layer: 'runtime',
     coverage: 'runtime',
-    profiles: ['anchored', 'runtime'],
+    profiles: ['persisted_draft', 'anchored', 'runtime'],
   },
   { id: 'DMD-203', section: '§16', layer: 'reading', coverage: 'reading' },
   { id: 'DMD-204', section: '§18', layer: 'reading', coverage: 'reading' },
@@ -280,35 +291,35 @@ export const RULE_TRACE: Readonly<Record<string, RuleTrace>> = {
     scope: 'domain.md',
     layer: 'static',
     status: 'implemented',
-    statements: ['DMD-019', 'DMD-020', 'DMD-021', 'DMD-190'],
+    statements: ['DMD-019', 'DMD-020', 'DMD-190'],
   },
   encoding: {
     description: 'Require strict UTF-8 without a byte-order mark.',
     scope: 'domain.md',
     layer: 'static',
     status: 'implemented',
-    statements: ['DMD-002', 'DMD-019', 'DMD-190'],
+    statements: ['DMD-002'],
   },
   'missing-frontmatter': {
     description: 'Require YAML frontmatter at the beginning of every domain.md.',
     scope: 'domain.md',
     layer: 'static',
     status: 'implemented',
-    statements: ['DMD-019'],
+    statements: ['DMD-225'],
   },
   'frontmatter-fence': {
     description: 'Require exactly one valid frontmatter fence at the beginning of the document.',
     scope: 'domain.md',
     layer: 'static',
     status: 'implemented',
-    statements: ['DMD-019'],
+    statements: ['DMD-225'],
   },
   'frontmatter-shape': {
     description: 'Require frontmatter to decode to a mapping.',
     scope: 'domain.md',
     layer: 'static',
     status: 'implemented',
-    statements: ['DMD-019'],
+    statements: [],
   },
   'unsafe-yaml': {
     description:
@@ -327,7 +338,6 @@ export const RULE_TRACE: Readonly<Record<string, RuleTrace>> = {
       'DMD-001',
       'DMD-007',
       'DMD-008',
-      'DMD-009',
       'DMD-010',
       'DMD-011',
       'DMD-035',
@@ -345,7 +355,6 @@ export const RULE_TRACE: Readonly<Record<string, RuleTrace>> = {
       'DMD-074',
       'DMD-083',
       'DMD-092',
-      'DMD-097',
       'DMD-098',
       'DMD-105',
       'DMD-106',
@@ -353,7 +362,6 @@ export const RULE_TRACE: Readonly<Record<string, RuleTrace>> = {
       'DMD-108',
       'DMD-109',
       'DMD-110',
-      'DMD-111',
       'DMD-112',
       'DMD-120',
       'DMD-121',
@@ -368,6 +376,7 @@ export const RULE_TRACE: Readonly<Record<string, RuleTrace>> = {
       'DMD-149',
       'DMD-153',
       'DMD-154',
+      'DMD-155',
       'DMD-164',
       'DMD-193',
     ],
@@ -377,7 +386,7 @@ export const RULE_TRACE: Readonly<Record<string, RuleTrace>> = {
     scope: 'domain.md',
     layer: 'static',
     status: 'implemented',
-    statements: ['DMD-008', 'DMD-193'],
+    statements: ['DMD-008'],
   },
   'template-placeholder': {
     description: 'Reject unresolved authoring or publication placeholders in conforming output.',
@@ -398,7 +407,7 @@ export const RULE_TRACE: Readonly<Record<string, RuleTrace>> = {
     scope: 'domain.md',
     layer: 'static',
     status: 'implemented',
-    statements: ['DMD-160'],
+    statements: [],
   },
   'duplicate-entry-id': {
     description:
@@ -481,7 +490,7 @@ export const RULE_TRACE: Readonly<Record<string, RuleTrace>> = {
     scope: 'domain.md',
     layer: 'static',
     status: 'implemented',
-    statements: ['DMD-042', 'DMD-053'],
+    statements: ['DMD-053'],
   },
   'constitutional-authority-unverified': {
     description:
@@ -529,7 +538,7 @@ export const RULE_TRACE: Readonly<Record<string, RuleTrace>> = {
     scope: 'domain.md',
     layer: 'static',
     status: 'implemented',
-    statements: ['DMD-034', 'DMD-059', 'DMD-155', 'DMD-194'],
+    statements: ['DMD-034', 'DMD-155', 'DMD-194'],
   },
   'source-authority': {
     description:
@@ -537,7 +546,7 @@ export const RULE_TRACE: Readonly<Record<string, RuleTrace>> = {
     scope: 'domain.md',
     layer: 'static',
     status: 'implemented',
-    statements: ['DMD-113'],
+    statements: ['DMD-226'],
   },
   'incomplete-claim-contract': {
     description:
@@ -553,7 +562,7 @@ export const RULE_TRACE: Readonly<Record<string, RuleTrace>> = {
     scope: 'domain.md',
     layer: 'static',
     status: 'implemented',
-    statements: ['DMD-153', 'DMD-154', 'DMD-155', 'DMD-156', 'DMD-194'],
+    statements: ['DMD-153', 'DMD-154', 'DMD-156', 'DMD-194'],
   },
   'template-contract': {
     description:
@@ -598,7 +607,7 @@ export const RULE_TRACE: Readonly<Record<string, RuleTrace>> = {
     scope: 'domain.md',
     layer: 'static',
     status: 'implemented',
-    statements: ['DMD-014', 'DMD-224'],
+    statements: ['DMD-224'],
   },
   'open-ended-agent-authority': {
     description:
@@ -635,8 +644,14 @@ export const RULE_TRACE: Readonly<Record<string, RuleTrace>> = {
     scope: 'domain.md',
     layer: 'static',
     status: 'implemented',
+    statements: ['DMD-075', 'DMD-083'],
+  },
+  'manifest-type-mismatch': {
+    description: 'Report a manifest whose manifest_type is not the type that domain.type defines.',
+    scope: 'domain.md',
+    layer: 'static',
+    status: 'implemented',
     statements: [
-      'DMD-075',
       'DMD-083',
       'DMD-084',
       'DMD-085',
@@ -653,7 +668,7 @@ export const RULE_TRACE: Readonly<Record<string, RuleTrace>> = {
     scope: 'domain.md',
     layer: 'static',
     status: 'implemented',
-    statements: ['DMD-041', 'DMD-076', 'DMD-077', 'DMD-078', 'DMD-079', 'DMD-082'],
+    statements: ['DMD-076', 'DMD-077', 'DMD-078', 'DMD-079', 'DMD-082'],
   },
   'document-pass-mismatch': {
     description:

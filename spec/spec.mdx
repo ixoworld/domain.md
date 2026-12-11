@@ -56,7 +56,7 @@ Passing static conformance never proves runtime authorization. [DMD-014]
 
 ## 2\. Document structure
 
-Two layers: normative YAML frontmatter, then human-readable Markdown.
+Two layers: normative YAML frontmatter, then human-readable Markdown. [DMD-225]
 
 ```
 ---
@@ -208,7 +208,7 @@ source_of_truth:
     - "agent_memory"
   authority_scopes:                         # precedence applies only where a source is competent for the same fact
     - fact: "controller|right|account_balance|claim_status|credential_status|flow_state|domain_intent|custom"
-      sources: [ string ]                   # ordered subset of conflict_resolution_order
+      sources: [ string ]                   # ordered subset of conflict_resolution_order [DMD-226]
 
 documents:
   anchoring:

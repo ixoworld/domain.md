@@ -1120,6 +1120,16 @@
       "status": "active",
       "issuedIn": "1.0.0-rc.4",
       "textSha256": "041dd277216ce7c6ded1fbd50de49ea1a781c13ac10e80cd59fa200ff5eca1f5"
+    },
+    "DMD-225": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "d783b0f1198fe3b53a01be6d24e40cfe451476b621781c432ecedf2057406bc3"
+    },
+    "DMD-226": {
+      "status": "active",
+      "issuedIn": "1.0.0-rc.4",
+      "textSha256": "9cfeaa47f25b64f39896d48298a39b0609f2cacb93e28ee7ef92ac4772ce675d"
     }
   }
 }

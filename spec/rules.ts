@@ -32,7 +32,7 @@ export const RULES: RuleDefinition[] = [
     scope: 'domain.md',
     layer: 'static',
     status: 'implemented',
-    statements: ['DMD-019', 'DMD-020', 'DMD-021', 'DMD-190'],
+    statements: ['DMD-019', 'DMD-020', 'DMD-190'],
   },
   {
     code: 'encoding',
@@ -41,7 +41,7 @@ export const RULES: RuleDefinition[] = [
     scope: 'domain.md',
     layer: 'static',
     status: 'implemented',
-    statements: ['DMD-002', 'DMD-019', 'DMD-190'],
+    statements: ['DMD-002'],
   },
   {
     code: 'missing-frontmatter',
@@ -50,7 +50,7 @@ export const RULES: RuleDefinition[] = [
     scope: 'domain.md',
     layer: 'static',
     status: 'implemented',
-    statements: ['DMD-019'],
+    statements: ['DMD-225'],
   },
   {
     code: 'frontmatter-fence',
@@ -59,7 +59,7 @@ export const RULES: RuleDefinition[] = [
     scope: 'domain.md',
     layer: 'static',
     status: 'implemented',
-    statements: ['DMD-019'],
+    statements: ['DMD-225'],
   },
   {
     code: 'frontmatter-shape',
@@ -68,7 +68,7 @@ export const RULES: RuleDefinition[] = [
     scope: 'domain.md',
     layer: 'static',
     status: 'implemented',
-    statements: ['DMD-019'],
+    statements: [],
   },
   {
     code: 'unsafe-yaml',
@@ -91,7 +91,6 @@ export const RULES: RuleDefinition[] = [
       'DMD-001',
       'DMD-007',
       'DMD-008',
-      'DMD-009',
       'DMD-010',
       'DMD-011',
       'DMD-035',
@@ -109,7 +108,6 @@ export const RULES: RuleDefinition[] = [
       'DMD-074',
       'DMD-083',
       'DMD-092',
-      'DMD-097',
       'DMD-098',
       'DMD-105',
       'DMD-106',
@@ -117,7 +115,6 @@ export const RULES: RuleDefinition[] = [
       'DMD-108',
       'DMD-109',
       'DMD-110',
-      'DMD-111',
       'DMD-112',
       'DMD-120',
       'DMD-121',
@@ -132,6 +129,7 @@ export const RULES: RuleDefinition[] = [
       'DMD-149',
       'DMD-153',
       'DMD-154',
+      'DMD-155',
       'DMD-164',
       'DMD-193',
     ],
@@ -156,7 +154,7 @@ export const RULES: RuleDefinition[] = [
     scope: 'domain.md',
     layer: 'static',
     status: 'implemented',
-    statements: ['DMD-008', 'DMD-193'],
+    statements: ['DMD-008'],
   },
   {
     code: 'template-placeholder',
@@ -183,7 +181,7 @@ export const RULES: RuleDefinition[] = [
     scope: 'domain.md',
     layer: 'static',
     status: 'implemented',
-    statements: ['DMD-160'],
+    statements: [],
   },
   {
     code: 'duplicate-entry-id',
@@ -289,7 +287,7 @@ export const RULES: RuleDefinition[] = [
     scope: 'domain.md',
     layer: 'static',
     status: 'implemented',
-    statements: ['DMD-042', 'DMD-053'],
+    statements: ['DMD-053'],
   },
   {
     code: 'constitutional-authority-unverified',
@@ -349,7 +347,7 @@ export const RULES: RuleDefinition[] = [
     scope: 'domain.md',
     layer: 'static',
     status: 'implemented',
-    statements: ['DMD-034', 'DMD-059', 'DMD-155', 'DMD-194'],
+    statements: ['DMD-034', 'DMD-155', 'DMD-194'],
   },
   {
     code: 'source-authority',
@@ -359,7 +357,7 @@ export const RULES: RuleDefinition[] = [
     scope: 'domain.md',
     layer: 'static',
     status: 'implemented',
-    statements: ['DMD-113'],
+    statements: ['DMD-226'],
   },
   {
     code: 'incomplete-claim-contract',
@@ -379,7 +377,7 @@ export const RULES: RuleDefinition[] = [
     scope: 'domain.md',
     layer: 'static',
     status: 'implemented',
-    statements: ['DMD-153', 'DMD-154', 'DMD-155', 'DMD-156', 'DMD-194'],
+    statements: ['DMD-153', 'DMD-154', 'DMD-156', 'DMD-194'],
   },
   {
     code: 'template-contract',
@@ -432,7 +430,7 @@ export const RULES: RuleDefinition[] = [
     scope: 'domain.md',
     layer: 'static',
     status: 'implemented',
-    statements: ['DMD-014', 'DMD-224'],
+    statements: ['DMD-224'],
   },
   {
     code: 'open-ended-agent-authority',
@@ -479,8 +477,16 @@ export const RULES: RuleDefinition[] = [
     scope: 'domain.md',
     layer: 'static',
     status: 'implemented',
+    statements: ['DMD-075', 'DMD-083'],
+  },
+  {
+    code: 'manifest-type-mismatch',
+    severity: 'warning',
+    description: 'Report a manifest whose manifest_type is not the type that domain.type defines.',
+    scope: 'domain.md',
+    layer: 'static',
+    status: 'implemented',
     statements: [
-      'DMD-075',
       'DMD-083',
       'DMD-084',
       'DMD-085',
@@ -499,7 +505,7 @@ export const RULES: RuleDefinition[] = [
     scope: 'domain.md',
     layer: 'static',
     status: 'implemented',
-    statements: ['DMD-041', 'DMD-076', 'DMD-077', 'DMD-078', 'DMD-079', 'DMD-082'],
+    statements: ['DMD-076', 'DMD-077', 'DMD-078', 'DMD-079', 'DMD-082'],
   },
   {
     code: 'document-pass-mismatch',

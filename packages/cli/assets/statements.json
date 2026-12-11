@@ -1,17 +1,18 @@
 {
   "specVersion": "1.0.0-rc.4",
   "summary": {
-    "total": 224,
+    "total": 226,
+    "partial": 19,
     "byLayer": {
-      "static": 122,
-      "runtime": 51,
-      "reading": 51
+      "static": 119,
+      "runtime": 52,
+      "reading": 55
     },
     "byCoverage": {
-      "implemented": 108,
+      "implemented": 105,
       "planned": 4,
-      "runtime": 51,
-      "reading": 51,
+      "runtime": 52,
+      "reading": 55,
       "uncovered": 10
     }
   },
@@ -160,11 +161,9 @@
         "MAY"
       ],
       "text": "| `authoring_draft` | Local, non-operational composition before persistence | `domain.id` MAY be a `urn:uuid`; `domain.iid` and document CIDs MAY be `null`; the document grants no runtime authority |",
-      "layer": "static",
-      "rules": [
-        "schema"
-      ],
-      "coverage": "implemented"
+      "layer": "reading",
+      "rules": [],
+      "coverage": "reading"
     },
     {
       "id": "DMD-010",
@@ -178,6 +177,7 @@
       "text": "| `persisted_draft` | Content-addressed draft stored outside canonical IID state | every linked document has a verified CID; the index MAY remain unanchored and MAY still use a `urn:uuid` |",
       "layer": "runtime",
       "profiles": [
+        "persisted_draft",
         "anchored",
         "runtime"
       ],
@@ -245,9 +245,7 @@
       "keywords": [],
       "text": "Passing static conformance never proves runtime authorization.",
       "layer": "reading",
-      "rules": [
-        "runtime-external-checks-required"
-      ],
+      "rules": [],
       "coverage": "reading"
     },
     {
@@ -280,6 +278,21 @@
         "runtime-prerequisite-failed"
       ],
       "coverage": "runtime"
+    },
+    {
+      "id": "DMD-225",
+      "section": "§2",
+      "sectionTitle": "Document structure",
+      "kind": "sentence",
+      "keyword": "DECLARATIVE",
+      "keywords": [],
+      "text": "Two layers: normative YAML frontmatter, then human-readable Markdown.",
+      "layer": "static",
+      "rules": [
+        "missing-frontmatter",
+        "frontmatter-fence"
+      ],
+      "coverage": "implemented"
     },
     {
       "id": "DMD-017",
@@ -326,13 +339,10 @@
       "layer": "static",
       "rules": [
         "file-too-large",
-        "encoding",
-        "missing-frontmatter",
-        "frontmatter-fence",
-        "frontmatter-shape",
         "unsafe-yaml"
       ],
-      "coverage": "implemented"
+      "coverage": "implemented",
+      "partial": "Non-UTF-8 byte input is rejected by the CLI reader before lint, not as a finding."
     },
     {
       "id": "DMD-020",
@@ -347,7 +357,8 @@
         "file-too-large",
         "unsafe-yaml"
       ],
-      "coverage": "implemented"
+      "coverage": "implemented",
+      "partial": "The 2 MiB linked-document limit is not checked; static validation fetches no linked document."
     },
     {
       "id": "DMD-021",
@@ -359,11 +370,9 @@
         "MAY"
       ],
       "text": "Implementations MAY enforce lower limits when declared before parsing.",
-      "layer": "static",
-      "rules": [
-        "file-too-large"
-      ],
-      "coverage": "implemented"
+      "layer": "reading",
+      "rules": [],
+      "coverage": "reading"
     },
     {
       "id": "DMD-022",
@@ -500,6 +509,7 @@
       "text": "Every fetched document is verified against its declared `cid` before use (§4.4); on mismatch, do not use it and flag.",
       "layer": "runtime",
       "profiles": [
+        "persisted_draft",
         "anchored",
         "runtime"
       ],
@@ -627,6 +637,20 @@
       "coverage": "planned"
     },
     {
+      "id": "DMD-226",
+      "section": "§4.3",
+      "sectionTitle": "Structural model",
+      "kind": "code-line",
+      "keyword": "DECLARATIVE",
+      "keywords": [],
+      "text": "sources: [ string ] # ordered subset of conflict_resolution_order",
+      "layer": "static",
+      "rules": [
+        "source-authority"
+      ],
+      "coverage": "implemented"
+    },
+    {
       "id": "DMD-041",
       "section": "§4.3",
       "sectionTitle": "Structural model",
@@ -634,11 +658,9 @@
       "keyword": "DECLARATIVE",
       "keywords": [],
       "text": "not_applicable: [ \"governance|data-policy|agents|operations\" ] # surfaces this domain lacks; suppresses operational-doc warnings",
-      "layer": "static",
-      "rules": [
-        "operational-doc-expected"
-      ],
-      "coverage": "implemented"
+      "layer": "reading",
+      "rules": [],
+      "coverage": "reading"
     },
     {
       "id": "DMD-042",
@@ -650,8 +672,7 @@
       "text": "- id: string # unique stable identifier used by constitution.instruments",
       "layer": "static",
       "rules": [
-        "duplicate-entry-id",
-        "constitutional-instrument-unresolved"
+        "duplicate-entry-id"
       ],
       "coverage": "implemented"
     },
@@ -708,7 +729,8 @@
       "rules": [
         "document-contract"
       ],
-      "coverage": "implemented"
+      "coverage": "implemented",
+      "partial": "Only the manifest/defining pairing is checked; changelog/advisory and the interpretive default are not."
     },
     {
       "id": "DMD-047",
@@ -907,8 +929,7 @@
       "text": "Bare identifiers MUST resolve to the corresponding local documents, resources, rights, services, controllers, agents, or linked entities.",
       "layer": "static",
       "rules": [
-        "constitutional-subject-profile-unresolved",
-        "broken-local-reference"
+        "constitutional-subject-profile-unresolved"
       ],
       "coverage": "implemented"
     },
@@ -996,7 +1017,8 @@
       "rules": [
         "constitutional-authority-unverified"
       ],
-      "coverage": "implemented"
+      "coverage": "implemented",
+      "partial": "That the authority evidence resolves externally is a runtime check."
     },
     {
       "id": "DMD-066",
@@ -1030,7 +1052,8 @@
       "rules": [
         "constitutional-execution-incomplete"
       ],
-      "coverage": "implemented"
+      "coverage": "implemented",
+      "partial": "That an implementation is immutable is not checked."
     },
     {
       "id": "DMD-068",
@@ -1266,7 +1289,8 @@
       "rules": [
         "schema",
         "document-contract",
-        "missing-manifest"
+        "missing-manifest",
+        "manifest-type-mismatch"
       ],
       "coverage": "implemented"
     },
@@ -1280,7 +1304,7 @@
       "text": "| dao / organisation / project / pod | `charter` | normative — mandate, principles, non-negotiable commitments |",
       "layer": "static",
       "rules": [
-        "missing-manifest"
+        "manifest-type-mismatch"
       ],
       "coverage": "implemented"
     },
@@ -1294,7 +1318,7 @@
       "text": "| asset | `dossier` | factual — specification, provenance, custody, condition-of-record |",
       "layer": "static",
       "rules": [
-        "missing-manifest"
+        "manifest-type-mismatch"
       ],
       "coverage": "implemented"
     },
@@ -1308,7 +1332,7 @@
       "text": "| investment / portfolio | `prospectus` | offering — thesis, instruments, terms, risk disclosures |",
       "layer": "static",
       "rules": [
-        "missing-manifest"
+        "manifest-type-mismatch"
       ],
       "coverage": "implemented"
     },
@@ -1322,7 +1346,7 @@
       "text": "| deed | `terms` | contractual — request/offer/agreement terms, acceptance criteria |",
       "layer": "static",
       "rules": [
-        "missing-manifest"
+        "manifest-type-mismatch"
       ],
       "coverage": "implemented"
     },
@@ -1336,7 +1360,7 @@
       "text": "| protocol | `specification` | definitional — the protocol's defining narrative |",
       "layer": "static",
       "rules": [
-        "missing-manifest"
+        "manifest-type-mismatch"
       ],
       "coverage": "implemented"
     },
@@ -1350,7 +1374,7 @@
       "text": "| dataset | `datasheet` | provenance — collection method, license, limitations |",
       "layer": "static",
       "rules": [
-        "missing-manifest"
+        "manifest-type-mismatch"
       ],
       "coverage": "implemented"
     },
@@ -1364,7 +1388,7 @@
       "text": "| device | `device-profile` | technical — make/model, capabilities, calibration |",
       "layer": "static",
       "rules": [
-        "missing-manifest"
+        "manifest-type-mismatch"
       ],
       "coverage": "implemented"
     },
@@ -1400,7 +1424,8 @@
       "rules": [
         "schema"
       ],
-      "coverage": "implemented"
+      "coverage": "implemented",
+      "partial": "That the CID matches the exact bytes is a runtime check (DMD-093)."
     },
     {
       "id": "DMD-093",
@@ -1414,6 +1439,7 @@
       "text": "Agents **MUST** fetch by an allowlisted scheme, enforce size and redirect limits, verify the returned bytes against the declared CID, and only then parse or disclose content.",
       "layer": "runtime",
       "profiles": [
+        "persisted_draft",
         "anchored",
         "runtime"
       ],
@@ -1432,6 +1458,7 @@
       "text": "A mismatch, unsupported multicodec/hash, ambiguous gateway transform, or mutable response without immutable verification makes the document untrusted.",
       "layer": "runtime",
       "profiles": [
+        "persisted_draft",
         "anchored",
         "runtime"
       ],
@@ -1480,11 +1507,9 @@
         "MAY"
       ],
       "text": "In `authoring_draft`, linked-document `uri` and `cid` MAY be `null`.",
-      "layer": "static",
-      "rules": [
-        "schema"
-      ],
-      "coverage": "implemented"
+      "layer": "reading",
+      "rules": [],
+      "coverage": "reading"
     },
     {
       "id": "DMD-098",
@@ -1494,11 +1519,16 @@
       "keyword": "DECLARATIVE",
       "keywords": [],
       "text": "From `persisted_draft` onward, both are required and verified.",
-      "layer": "static",
+      "layer": "runtime",
+      "profiles": [
+        "persisted_draft",
+        "anchored",
+        "runtime"
+      ],
       "rules": [
         "schema"
       ],
-      "coverage": "implemented"
+      "coverage": "runtime"
     },
     {
       "id": "DMD-099",
@@ -1607,7 +1637,8 @@
       "rules": [
         "schema"
       ],
-      "coverage": "implemented"
+      "coverage": "implemented",
+      "partial": "Only schema-required fields are checked."
     },
     {
       "id": "DMD-106",
@@ -1622,7 +1653,8 @@
         "schema",
         "missing-controller"
       ],
-      "coverage": "implemented"
+      "coverage": "implemented",
+      "partial": "Only schema-required fields are checked."
     },
     {
       "id": "DMD-107",
@@ -1636,7 +1668,8 @@
       "rules": [
         "schema"
       ],
-      "coverage": "implemented"
+      "coverage": "implemented",
+      "partial": "Only schema-required fields are checked."
     },
     {
       "id": "DMD-108",
@@ -1650,7 +1683,8 @@
       "rules": [
         "schema"
       ],
-      "coverage": "implemented"
+      "coverage": "implemented",
+      "partial": "Only schema-required fields are checked."
     },
     {
       "id": "DMD-109",
@@ -1664,7 +1698,8 @@
       "rules": [
         "schema"
       ],
-      "coverage": "implemented"
+      "coverage": "implemented",
+      "partial": "Only schema-required fields are checked."
     },
     {
       "id": "DMD-110",
@@ -1678,7 +1713,8 @@
       "rules": [
         "schema"
       ],
-      "coverage": "implemented"
+      "coverage": "implemented",
+      "partial": "Only schema-required fields are checked."
     },
     {
       "id": "DMD-111",
@@ -1690,10 +1726,10 @@
       "text": "| `linkedEntity` | `linked_entities` | relationship, direction, role, authority implication, traversal policy, canonical reference |",
       "layer": "static",
       "rules": [
-        "schema",
         "linked-entity-without-rel"
       ],
-      "coverage": "implemented"
+      "coverage": "implemented",
+      "partial": "Only the relationship field is checked."
     },
     {
       "id": "DMD-112",
@@ -1707,7 +1743,8 @@
       "rules": [
         "schema"
       ],
-      "coverage": "implemented"
+      "coverage": "implemented",
+      "partial": "Only schema-required fields are checked."
     },
     {
       "id": "DMD-113",
@@ -1723,7 +1760,6 @@
         "runtime"
       ],
       "rules": [
-        "source-authority",
         "canonical-conflict"
       ],
       "coverage": "runtime"
@@ -2382,9 +2418,9 @@
       "text": "Transition identifiers, state identifiers, POD identifiers, and right references MUST resolve uniquely.",
       "layer": "static",
       "rules": [
+        "schema",
         "duplicate-entry-id",
-        "broken-local-reference",
-        "invalid-flow"
+        "broken-local-reference"
       ],
       "coverage": "implemented"
     },
@@ -2400,7 +2436,8 @@
       "rules": [
         "invalid-flow"
       ],
-      "coverage": "implemented"
+      "coverage": "implemented",
+      "partial": "Only the human-review gate is checked; the matching right, account policy and claim or UDID condition are runtime checks."
     },
     {
       "id": "DMD-157",
@@ -2455,9 +2492,7 @@
       "profiles": [
         "runtime"
       ],
-      "rules": [
-        "privacy-public-sensitive"
-      ],
+      "rules": [],
       "coverage": "runtime"
     },
     {
@@ -2491,7 +2526,8 @@
       "rules": [
         "secret-in-index"
       ],
-      "coverage": "implemented"
+      "coverage": "implemented",
+      "partial": "Raw evidence, personal data and private room history are not detectable statically."
     },
     {
       "id": "DMD-163",
@@ -2933,10 +2969,10 @@
       "text": "**Acquire bytes** — enforce the declared byte limit before parsing; preserve the exact bytes for CID verification; reject compression bombs and ambiguous character encodings.",
       "layer": "static",
       "rules": [
-        "file-too-large",
-        "encoding"
+        "file-too-large"
       ],
-      "coverage": "implemented"
+      "coverage": "implemented",
+      "partial": "Compression bombs and ambiguous encodings are not detected."
     },
     {
       "id": "DMD-191",
@@ -2974,8 +3010,7 @@
       "text": "**Validate structure** — select `domain-md.schema.json` by the exact declared spec version; reject unavailable or mismatched schema artifacts; apply profile-specific JSON Schema rules.",
       "layer": "static",
       "rules": [
-        "schema",
-        "profile-mismatch"
+        "schema"
       ],
       "coverage": "implemented"
     },
@@ -2995,7 +3030,8 @@
         "invalid-flow",
         "prose-conflicts-yaml"
       ],
-      "coverage": "implemented"
+      "coverage": "implemented",
+      "partial": "Denomination-safe value checks and prose/frontmatter consistency checks are not implemented."
     },
     {
       "id": "DMD-195",
@@ -3007,6 +3043,7 @@
       "text": "**Verify integrity** — verify each required CID, including constitutional instruments and executable implementations, over the exact returned bytes using supported multicodecs and hashes.",
       "layer": "runtime",
       "profiles": [
+        "persisted_draft",
         "anchored",
         "runtime"
       ],
@@ -3101,7 +3138,8 @@
       "rules": [
         "network-policy"
       ],
-      "coverage": "implemented"
+      "coverage": "implemented",
+      "partial": "Covers template retrieval only; static validation retrieves no linked document."
     },
     {
       "id": "DMD-202",
@@ -3113,6 +3151,7 @@
       "text": "Mutable HTTP responses are context only unless verified against an immutable CID or digest.",
       "layer": "runtime",
       "profiles": [
+        "persisted_draft",
         "anchored",
         "runtime"
       ],

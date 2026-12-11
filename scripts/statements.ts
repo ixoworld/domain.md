@@ -80,8 +80,7 @@ function listPrefixLength(text: string): number {
 /** Split a prose unit into sentences; offsets are relative to `raw`. */
 function sentences(raw: string): Array<{ start: number; end: number }> {
   const result: Array<{ start: number; end: number }> = [];
-  const boundary =
-    /[.!?](?:\*\*|[)"”’*_`])*(?:\s+\[DMD-\d{3,}\])?(\s+)(?=(?:\*\*|[“"'(`])*[A-Z§`])/g;
+  const boundary = /[.!?][)"”’*_`]*(?:\s+\[DMD-\d{3,}\])?(\s+)(?=(?:\*\*|[“"'(`])*[A-Z§`])/g;
   let start = 0;
   for (const match of raw.matchAll(boundary)) {
     const index = match.index;

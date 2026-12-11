@@ -1,17 +1,18 @@
 {
   "specVersion": "1.0.0-rc.4",
   "summary": {
-    "total": 224,
+    "total": 226,
+    "partial": 19,
     "byLayer": {
-      "static": 122,
-      "runtime": 51,
-      "reading": 51
+      "static": 119,
+      "runtime": 52,
+      "reading": 55
     },
     "byCoverage": {
-      "implemented": 108,
+      "implemented": 105,
       "planned": 4,
-      "runtime": 51,
-      "reading": 51,
+      "runtime": 52,
+      "reading": 55,
       "uncovered": 10
     }
   },
@@ -115,14 +116,9 @@
     {
       "id": "DMD-009",
       "section": "§0",
-      "layer": "static",
-      "coverage": "implemented",
-      "rules": [
-        {
-          "code": "schema",
-          "status": "implemented"
-        }
-      ]
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
     },
     {
       "id": "DMD-010",
@@ -181,12 +177,7 @@
       "section": "§0",
       "layer": "reading",
       "coverage": "reading",
-      "rules": [
-        {
-          "code": "runtime-external-checks-required",
-          "status": "implemented"
-        }
-      ]
+      "rules": []
     },
     {
       "id": "DMD-015",
@@ -204,6 +195,22 @@
         {
           "code": "runtime-prerequisite-failed",
           "status": "runtime"
+        }
+      ]
+    },
+    {
+      "id": "DMD-225",
+      "section": "§2",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "missing-frontmatter",
+          "status": "implemented"
+        },
+        {
+          "code": "frontmatter-fence",
+          "status": "implemented"
         }
       ]
     },
@@ -240,25 +247,10 @@
       "section": "§2",
       "layer": "static",
       "coverage": "implemented",
+      "partial": "Non-UTF-8 byte input is rejected by the CLI reader before lint, not as a finding.",
       "rules": [
         {
           "code": "file-too-large",
-          "status": "implemented"
-        },
-        {
-          "code": "encoding",
-          "status": "implemented"
-        },
-        {
-          "code": "missing-frontmatter",
-          "status": "implemented"
-        },
-        {
-          "code": "frontmatter-fence",
-          "status": "implemented"
-        },
-        {
-          "code": "frontmatter-shape",
           "status": "implemented"
         },
         {
@@ -272,6 +264,7 @@
       "section": "§2",
       "layer": "static",
       "coverage": "implemented",
+      "partial": "The 2 MiB linked-document limit is not checked; static validation fetches no linked document.",
       "rules": [
         {
           "code": "file-too-large",
@@ -286,14 +279,9 @@
     {
       "id": "DMD-021",
       "section": "§2",
-      "layer": "static",
-      "coverage": "implemented",
-      "rules": [
-        {
-          "code": "file-too-large",
-          "status": "implemented"
-        }
-      ]
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
     },
     {
       "id": "DMD-022",
@@ -474,16 +462,23 @@
       ]
     },
     {
-      "id": "DMD-041",
+      "id": "DMD-226",
       "section": "§4.3",
       "layer": "static",
       "coverage": "implemented",
       "rules": [
         {
-          "code": "operational-doc-expected",
+          "code": "source-authority",
           "status": "implemented"
         }
       ]
+    },
+    {
+      "id": "DMD-041",
+      "section": "§4.3",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
     },
     {
       "id": "DMD-042",
@@ -493,10 +488,6 @@
       "rules": [
         {
           "code": "duplicate-entry-id",
-          "status": "implemented"
-        },
-        {
-          "code": "constitutional-instrument-unresolved",
           "status": "implemented"
         }
       ]
@@ -538,6 +529,7 @@
       "section": "§4.3",
       "layer": "static",
       "coverage": "implemented",
+      "partial": "Only the manifest/defining pairing is checked; changelog/advisory and the interpretive default are not.",
       "rules": [
         {
           "code": "document-contract",
@@ -702,10 +694,6 @@
         {
           "code": "constitutional-subject-profile-unresolved",
           "status": "implemented"
-        },
-        {
-          "code": "broken-local-reference",
-          "status": "implemented"
         }
       ]
     },
@@ -772,6 +760,7 @@
       "section": "§4.3.1",
       "layer": "static",
       "coverage": "implemented",
+      "partial": "That the authority evidence resolves externally is a runtime check.",
       "rules": [
         {
           "code": "constitutional-authority-unverified",
@@ -796,6 +785,7 @@
       "section": "§4.3.1",
       "layer": "static",
       "coverage": "implemented",
+      "partial": "That an implementation is immutable is not checked.",
       "rules": [
         {
           "code": "constitutional-execution-incomplete",
@@ -1007,6 +997,10 @@
         {
           "code": "missing-manifest",
           "status": "implemented"
+        },
+        {
+          "code": "manifest-type-mismatch",
+          "status": "implemented"
         }
       ]
     },
@@ -1017,7 +1011,7 @@
       "coverage": "implemented",
       "rules": [
         {
-          "code": "missing-manifest",
+          "code": "manifest-type-mismatch",
           "status": "implemented"
         }
       ]
@@ -1029,7 +1023,7 @@
       "coverage": "implemented",
       "rules": [
         {
-          "code": "missing-manifest",
+          "code": "manifest-type-mismatch",
           "status": "implemented"
         }
       ]
@@ -1041,7 +1035,7 @@
       "coverage": "implemented",
       "rules": [
         {
-          "code": "missing-manifest",
+          "code": "manifest-type-mismatch",
           "status": "implemented"
         }
       ]
@@ -1053,7 +1047,7 @@
       "coverage": "implemented",
       "rules": [
         {
-          "code": "missing-manifest",
+          "code": "manifest-type-mismatch",
           "status": "implemented"
         }
       ]
@@ -1065,7 +1059,7 @@
       "coverage": "implemented",
       "rules": [
         {
-          "code": "missing-manifest",
+          "code": "manifest-type-mismatch",
           "status": "implemented"
         }
       ]
@@ -1077,7 +1071,7 @@
       "coverage": "implemented",
       "rules": [
         {
-          "code": "missing-manifest",
+          "code": "manifest-type-mismatch",
           "status": "implemented"
         }
       ]
@@ -1089,7 +1083,7 @@
       "coverage": "implemented",
       "rules": [
         {
-          "code": "missing-manifest",
+          "code": "manifest-type-mismatch",
           "status": "implemented"
         }
       ]
@@ -1111,6 +1105,7 @@
       "section": "§4.4",
       "layer": "static",
       "coverage": "implemented",
+      "partial": "That the CID matches the exact bytes is a runtime check (DMD-093).",
       "rules": [
         {
           "code": "schema",
@@ -1164,20 +1159,15 @@
     {
       "id": "DMD-097",
       "section": "§4.4",
-      "layer": "static",
-      "coverage": "implemented",
-      "rules": [
-        {
-          "code": "schema",
-          "status": "implemented"
-        }
-      ]
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
     },
     {
       "id": "DMD-098",
       "section": "§4.4",
-      "layer": "static",
-      "coverage": "implemented",
+      "layer": "runtime",
+      "coverage": "runtime",
       "rules": [
         {
           "code": "schema",
@@ -1247,6 +1237,7 @@
       "section": "§5",
       "layer": "static",
       "coverage": "implemented",
+      "partial": "Only schema-required fields are checked.",
       "rules": [
         {
           "code": "schema",
@@ -1259,6 +1250,7 @@
       "section": "§5",
       "layer": "static",
       "coverage": "implemented",
+      "partial": "Only schema-required fields are checked.",
       "rules": [
         {
           "code": "schema",
@@ -1275,6 +1267,7 @@
       "section": "§5",
       "layer": "static",
       "coverage": "implemented",
+      "partial": "Only schema-required fields are checked.",
       "rules": [
         {
           "code": "schema",
@@ -1287,6 +1280,7 @@
       "section": "§5",
       "layer": "static",
       "coverage": "implemented",
+      "partial": "Only schema-required fields are checked.",
       "rules": [
         {
           "code": "schema",
@@ -1299,6 +1293,7 @@
       "section": "§5",
       "layer": "static",
       "coverage": "implemented",
+      "partial": "Only schema-required fields are checked.",
       "rules": [
         {
           "code": "schema",
@@ -1311,6 +1306,7 @@
       "section": "§5",
       "layer": "static",
       "coverage": "implemented",
+      "partial": "Only schema-required fields are checked.",
       "rules": [
         {
           "code": "schema",
@@ -1323,11 +1319,8 @@
       "section": "§5",
       "layer": "static",
       "coverage": "implemented",
+      "partial": "Only the relationship field is checked.",
       "rules": [
-        {
-          "code": "schema",
-          "status": "implemented"
-        },
         {
           "code": "linked-entity-without-rel",
           "status": "implemented"
@@ -1339,6 +1332,7 @@
       "section": "§5",
       "layer": "static",
       "coverage": "implemented",
+      "partial": "Only schema-required fields are checked.",
       "rules": [
         {
           "code": "schema",
@@ -1352,10 +1346,6 @@
       "layer": "runtime",
       "coverage": "runtime",
       "rules": [
-        {
-          "code": "source-authority",
-          "status": "implemented"
-        },
         {
           "code": "canonical-conflict",
           "status": "runtime"
@@ -1833,15 +1823,15 @@
       "coverage": "implemented",
       "rules": [
         {
+          "code": "schema",
+          "status": "implemented"
+        },
+        {
           "code": "duplicate-entry-id",
           "status": "implemented"
         },
         {
           "code": "broken-local-reference",
-          "status": "implemented"
-        },
-        {
-          "code": "invalid-flow",
           "status": "implemented"
         }
       ]
@@ -1851,6 +1841,7 @@
       "section": "§10",
       "layer": "static",
       "coverage": "implemented",
+      "partial": "Only the human-review gate is checked; the matching right, account policy and claim or UDID condition are runtime checks.",
       "rules": [
         {
           "code": "invalid-flow",
@@ -1885,12 +1876,7 @@
       "section": "§11",
       "layer": "runtime",
       "coverage": "runtime",
-      "rules": [
-        {
-          "code": "privacy-public-sensitive",
-          "status": "implemented"
-        }
-      ]
+      "rules": []
     },
     {
       "id": "DMD-161",
@@ -1904,6 +1890,7 @@
       "section": "§11",
       "layer": "static",
       "coverage": "implemented",
+      "partial": "Raw evidence, personal data and private room history are not detectable statically.",
       "rules": [
         {
           "code": "secret-in-index",
@@ -2188,13 +2175,10 @@
       "section": "§16",
       "layer": "static",
       "coverage": "implemented",
+      "partial": "Compression bombs and ambiguous encodings are not detected.",
       "rules": [
         {
           "code": "file-too-large",
-          "status": "implemented"
-        },
-        {
-          "code": "encoding",
           "status": "implemented"
         }
       ]
@@ -2227,10 +2211,6 @@
         {
           "code": "schema",
           "status": "implemented"
-        },
-        {
-          "code": "profile-mismatch",
-          "status": "implemented"
         }
       ]
     },
@@ -2239,6 +2219,7 @@
       "section": "§16",
       "layer": "static",
       "coverage": "implemented",
+      "partial": "Denomination-safe value checks and prose/frontmatter consistency checks are not implemented.",
       "rules": [
         {
           "code": "duplicate-entry-id",
@@ -2328,6 +2309,7 @@
       "section": "§16",
       "layer": "static",
       "coverage": "implemented",
+      "partial": "Covers template retrieval only; static validation retrieves no linked document.",
       "rules": [
         {
           "code": "network-policy",
@@ -2563,7 +2545,6 @@
       "statements": [
         "DMD-019",
         "DMD-020",
-        "DMD-021",
         "DMD-190"
       ],
       "aliases": []
@@ -2574,9 +2555,7 @@
       "layer": "static",
       "status": "implemented",
       "statements": [
-        "DMD-002",
-        "DMD-019",
-        "DMD-190"
+        "DMD-002"
       ],
       "aliases": []
     },
@@ -2586,7 +2565,7 @@
       "layer": "static",
       "status": "implemented",
       "statements": [
-        "DMD-019"
+        "DMD-225"
       ],
       "aliases": []
     },
@@ -2596,7 +2575,7 @@
       "layer": "static",
       "status": "implemented",
       "statements": [
-        "DMD-019"
+        "DMD-225"
       ],
       "aliases": []
     },
@@ -2605,9 +2584,7 @@
       "scope": "domain.md",
       "layer": "static",
       "status": "implemented",
-      "statements": [
-        "DMD-019"
-      ],
+      "statements": [],
       "aliases": []
     },
     {
@@ -2632,7 +2609,6 @@
         "DMD-001",
         "DMD-007",
         "DMD-008",
-        "DMD-009",
         "DMD-010",
         "DMD-011",
         "DMD-035",
@@ -2650,7 +2626,6 @@
         "DMD-074",
         "DMD-083",
         "DMD-092",
-        "DMD-097",
         "DMD-098",
         "DMD-105",
         "DMD-106",
@@ -2658,7 +2633,6 @@
         "DMD-108",
         "DMD-109",
         "DMD-110",
-        "DMD-111",
         "DMD-112",
         "DMD-120",
         "DMD-121",
@@ -2673,6 +2647,7 @@
         "DMD-149",
         "DMD-153",
         "DMD-154",
+        "DMD-155",
         "DMD-164",
         "DMD-193"
       ],
@@ -2696,8 +2671,7 @@
       "layer": "static",
       "status": "implemented",
       "statements": [
-        "DMD-008",
-        "DMD-193"
+        "DMD-008"
       ],
       "aliases": []
     },
@@ -2726,9 +2700,7 @@
       "scope": "domain.md",
       "layer": "static",
       "status": "implemented",
-      "statements": [
-        "DMD-160"
-      ],
+      "statements": [],
       "aliases": []
     },
     {
@@ -2855,7 +2827,6 @@
       "layer": "static",
       "status": "implemented",
       "statements": [
-        "DMD-042",
         "DMD-053"
       ],
       "aliases": []
@@ -2919,7 +2890,6 @@
       "status": "implemented",
       "statements": [
         "DMD-034",
-        "DMD-059",
         "DMD-155",
         "DMD-194"
       ],
@@ -2931,7 +2901,7 @@
       "layer": "static",
       "status": "implemented",
       "statements": [
-        "DMD-113"
+        "DMD-226"
       ],
       "aliases": []
     },
@@ -2953,7 +2923,6 @@
       "statements": [
         "DMD-153",
         "DMD-154",
-        "DMD-155",
         "DMD-156",
         "DMD-194"
       ],
@@ -3009,7 +2978,6 @@
       "layer": "static",
       "status": "implemented",
       "statements": [
-        "DMD-014",
         "DMD-224"
       ],
       "aliases": []
@@ -3063,6 +3031,16 @@
       "status": "implemented",
       "statements": [
         "DMD-075",
+        "DMD-083"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "manifest-type-mismatch",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
         "DMD-083",
         "DMD-084",
         "DMD-085",
@@ -3080,7 +3058,6 @@
       "layer": "static",
       "status": "implemented",
       "statements": [
-        "DMD-041",
         "DMD-076",
         "DMD-077",
         "DMD-078",
@@ -3418,7 +3395,9 @@
   ],
   "untracedRules": {
     "missing-required-section": "validation.required_sections is defined by the schema and the §4.3 notation only; no prose statement requires the listed sections to be present.",
-    "stale-domain-index": "Carried over from the 1.0.0-rc.3 §13 table; no prose statement defines index staleness against validation.stale_after."
+    "stale-domain-index": "Carried over from the 1.0.0-rc.3 §13 table; no prose statement defines index staleness against validation.stale_after.",
+    "frontmatter-shape": "No prose statement requires frontmatter to decode to a mapping; the schema's root type implies it.",
+    "privacy-public-sensitive": "Carried over from the 1.0.0-rc.3 §13 table (\"Sensitive payload marked public\"); no prose statement ties sensitivity to access_policy."
   },
   "retired": []
 }

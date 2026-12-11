@@ -2,6 +2,7 @@
  * Fixtures edit the parsed YAML model of an example, which is untyped by nature.
  */
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access */
+import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
@@ -27,6 +28,7 @@ import {
   validateOracleCapsule,
 } from '../src/index.js';
 import { validateHttpsTarget } from '../src/templates/index.js';
+import type { RenderTemplateRequest, TemplateManifest } from '../src/templates/index.js';
 import {
   example,
   packageRoot,
@@ -43,8 +45,9 @@ const FRONTMATTER = /^---\n([\s\S]*?)\n---\n/;
 async function mutated(
   change: (model: Model) => void,
   body?: (text: string) => string,
+  name?: string,
 ): Promise<string> {
-  const source = await example();
+  const source = await example(name);
   const match = FRONTMATTER.exec(source);
   if (!match?.[1]) throw new Error('example has no frontmatter');
   const model = parse(match[1]) as Model;
@@ -93,6 +96,76 @@ async function thrownCode(action: () => unknown): Promise<string[]> {
 }
 
 const none = (): void => undefined;
+
+const PROTOCOL = 'did:ixo:entity:protocol:verified-services';
+
+/** An in-memory copy of the protocol template bundle with an edited template or manifest. */
+async function bundle(
+  options: {
+    template?: (source: string) => string;
+    manifest?: (manifest: TemplateManifest) => void;
+    parameters?: Record<string, unknown>;
+  } = {},
+): Promise<RenderTemplateRequest> {
+  const root = resolve(repositoryRoot, 'examples/protocol-domain');
+  const manifest = parse(
+    await readFile(resolve(root, 'template-manifest.yaml'), 'utf8'),
+  ) as TemplateManifest;
+  const original = await readFile(resolve(root, 'templates/project/domain.md.tmpl'), 'utf8');
+  const template = options.template?.(original) ?? original;
+  const file = manifest.bundles[0]?.files[0];
+  if (file) file.sha256 = createHash('sha256').update(template).digest('hex');
+  options.manifest?.(manifest);
+  const manifestBytes = new TextEncoder().encode(stringify(manifest));
+  return {
+    manifestUri: 'memory:manifest',
+    expectedProtocol: PROTOCOL,
+    derivedType: 'project',
+    parameters: { ...(await protocolParameters()), ...options.parameters },
+    resolvers: [
+      {
+        supports: () => true,
+        resolve: (uri) =>
+          Promise.resolve(
+            uri === 'memory:manifest'
+              ? { uri: 'https://example.com/template-manifest.yaml', bytes: manifestBytes }
+              : { uri, bytes: new TextEncoder().encode(template) },
+          ),
+      },
+    ],
+  };
+}
+
+const rendered = (options: Parameters<typeof bundle>[0]): Promise<string[]> =>
+  thrownCode(async () => renderTemplateBundle(await bundle(options)));
+const remote = (
+  manifestUri: string,
+  extra: Partial<RenderTemplateRequest> = {},
+): Promise<string[]> =>
+  thrownCode(async () => renderTemplateBundle({ ...(await bundle()), manifestUri, ...extra }));
+const flow = (model: Model): Model => model.pods.entries[0].flows[0] as Model;
+const withProfile =
+  (profile: string) =>
+  (model: Model): void => {
+    model.conformance.profile = profile;
+  };
+const withType =
+  (type: string, manifestType = 'charter') =>
+  (model: Model): void => {
+    model.domain.type = type;
+    for (const entry of model.documents.entries as Model[])
+      if (entry.role === 'manifest') entry.manifest_type = manifestType;
+  };
+const operational = (role: string) => async (): Promise<string[]> =>
+  lint(await example())
+    .findings.filter((finding) => finding.message.includes(`role "${role}"`))
+    .map((finding) => finding.code);
+const passive = (change: (model: Model) => void): Promise<string[]> =>
+  mutated(change, undefined, 'passive-dataset').then((source) =>
+    lint(source).findings.map((finding) => finding.code),
+  );
+const text = (source: string, options?: Parameters<typeof lint>[1]): string[] =>
+  lint(source, options).findings.map((finding) => finding.code);
 const claimType = (model: Model): Model => model.claims.collections[0].claim_types[0] as Model;
 const documents = (model: Model): Model[] => model.documents.entries as Model[];
 const dropRole =
@@ -196,6 +269,7 @@ const FIXTURES: Record<string, () => Promise<string[]> | string[]> = {
   'missing-description-doc': () => codes(dropRole('description')),
   'missing-changelog-doc': () => codes(dropRole('changelog')),
   'missing-manifest': () => codes(dropRole('manifest')),
+  'manifest-type-mismatch': () => codes(withType('project', 'dossier')),
   'operational-doc-expected': () => codes(none),
   'document-pass-mismatch': () =>
     codes((model) => {
@@ -280,6 +354,286 @@ const FIXTURES: Record<string, () => Promise<string[]> | string[]> = {
     thrownCode(() => canonicalizeCapsuleJson(Number.POSITIVE_INFINITY)),
 };
 
+/**
+ * One fixture per citation. A rule may cite a statement only when a fixture that violates the
+ * statement makes that rule fire; the key is `<rule> <statement>`.
+ */
+const persisted = (): Promise<string[]> => codes(withProfile('persisted_draft'));
+const anchored = (): Promise<string[]> => codes(withProfile('anchored'));
+const raised = (): Promise<string[]> =>
+  codes((model) => void (model.agent_default_mode.overrides.release_escrow = true));
+const dropKind = (): Promise<string[]> => codes((model) => void (model.kind = 'other'));
+const oldVersion = (): Promise<string[]> => codes((model) => void (model.version = '1.0.0-rc.3'));
+const noProfile = (): Promise<string[]> =>
+  codes((model) => void delete model.constitution.subject_profile);
+const notApplicable = (): Promise<string[]> =>
+  codes((model) => void (model.constitution.status = 'not_applicable'));
+const noNorms = (): Promise<string[]> => codes((model) => void (model.constitution.norms = []));
+const tooLarge = (): string[] =>
+  parseDomain('---\na: 1\n---\n', { maxBytes: 4 }).findings.map((f) => f.code);
+const again = (heading: string) => (): Promise<string[]> =>
+  codes(none, (body) => `${body}\n## ${heading}\n\nAgain.\n`);
+const unknownKey = (): Promise<string[]> => codes((model) => void (model.unregistered = true));
+
+const CITATIONS: Record<string, () => Promise<string[]> | string[]> = {
+  'file-too-large DMD-019': tooLarge,
+  'file-too-large DMD-020': () => text(`---\na: "${'a'.repeat(1024 * 1024)}"\n---\n`),
+  'file-too-large DMD-190': tooLarge,
+  'encoding DMD-002': async () => text(`${String.fromCharCode(0xfeff)}${await example()}`),
+  'missing-frontmatter DMD-225': () => text('# No frontmatter\n'),
+  'frontmatter-fence DMD-225': async () => text(`${await example()}\n---\nextra: true\n---\n`),
+  'unsafe-yaml DMD-002': () => text('---\na: 1\na: 2\n---\n'),
+  'unsafe-yaml DMD-019': () => text('---\na: &anchor 1\nb: *anchor\n---\n'),
+  'unsafe-yaml DMD-020': () => text(`---\na: ${'['.repeat(70)}${']'.repeat(70)}\n---\n`),
+  'unsafe-yaml DMD-191': () => text('---\na: !custom 1\n---\n'),
+  'schema DMD-001': oldVersion,
+  'schema DMD-007': () => codes((model) => void delete model.conformance.schema),
+  'schema DMD-008': persisted,
+  'schema DMD-010': persisted,
+  'schema DMD-011': anchored,
+  'schema DMD-035': dropKind,
+  'schema DMD-036': anchored,
+  'schema DMD-037': anchored,
+  'schema DMD-038': () => codes((model) => void delete model.domain.class_binding),
+  'schema DMD-039': () => codes((model) => void (model.domain.class_binding.merge_policy = 'deep')),
+  'schema DMD-044': persisted,
+  'schema DMD-045': persisted,
+  'schema DMD-047': () => passive((model) => void (model.constitution.reason = null)),
+  'schema DMD-049': noProfile,
+  'schema DMD-057': () => codes((model) => void (model.validation.max_document_bytes = 2_000_000)),
+  'schema DMD-058': () =>
+    codes((model) => void (model.validation.max_linked_document_bytes = 3_000_000)),
+  'schema DMD-073': () => codes(dropRole('description')),
+  'schema DMD-074': () => codes(dropRole('changelog')),
+  'schema DMD-083': () =>
+    codes(
+      (model) =>
+        void documents(model).push({
+          ...structuredClone(documents(model).find((entry) => entry.role === 'manifest')),
+          id: 'second-manifest',
+        }),
+    ),
+  'schema DMD-092': () => codes((model) => void delete documents(model)[0]?.media_type),
+  'schema DMD-098': persisted,
+  'schema DMD-105': () => codes((model) => void delete model.controllers.entries[0].role),
+  'schema DMD-106': () =>
+    codes((model) => void delete model.controllers.entries[0].approval_policy),
+  'schema DMD-107': () => codes((model) => void delete model.services.entries[0].auth),
+  'schema DMD-108': () => codes((model) => void delete model.resources.entries[0].sensitivity),
+  'schema DMD-109': () => codes((model) => void delete model.rights.entries[0].revocation),
+  'schema DMD-110': () => codes((model) => void delete claimType(model).rubric),
+  'schema DMD-112': () => codes((model) => void delete model.accounts.entries[0].spending_policy),
+  'schema DMD-120': () => codes((model) => void (model.domain.type = ['project', 'asset'])),
+  'schema DMD-121': () => codes((model) => void delete model.protocols),
+  'schema DMD-123': () => codes((model) => void delete model.domain.class_binding.cid),
+  'schema DMD-125': () => codes((model) => void delete model.rights),
+  'schema DMD-126': () => codes(withType('dao')),
+  'schema DMD-127': () => codes((model) => void delete model.pods),
+  'schema DMD-128': () => codes(withType('asset', 'dossier')),
+  'schema DMD-129': () => codes(withType('deed', 'terms')),
+  'schema DMD-130': () => codes(withType('protocol', 'specification')),
+  'schema DMD-131': () => codes(withType('investment', 'prospectus')),
+  'schema DMD-149': () => codes((model) => void delete claimType(model).fact_schema),
+  'schema DMD-153': () => codes((model) => void delete flow(model).trigger),
+  'schema DMD-154': () => codes((model) => void delete flow(model).transitions[0].checks),
+  'schema DMD-155': () => codes((model) => void flow(model).states.push(flow(model).states[0])),
+  'schema DMD-164': dropKind,
+  'schema DMD-193': oldVersion,
+  'profile-mismatch DMD-008': async () => text(await example(), { expectedProfile: 'runtime' }),
+  'template-placeholder DMD-013': () => codes((model) => void (model.name = '{{name}}')),
+  'secret-in-index DMD-162': () => codes((model) => void (model.seed_phrase = 'not a real phrase')),
+  'duplicate-entry-id DMD-042': () =>
+    codes((model) => void documents(model).push({ ...structuredClone(documents(model)[0]) })),
+  'duplicate-entry-id DMD-155': () =>
+    codes(
+      (model) => void flow(model).transitions.push(structuredClone(flow(model).transitions[0])),
+    ),
+  'duplicate-entry-id DMD-194': () =>
+    codes((model) => void model.rights.entries.push(structuredClone(model.rights.entries[0]))),
+  'duplicate-section DMD-018': again('Overview'),
+  'duplicate-section DMD-181': again('Overview'),
+  'section-order DMD-017': again('Authority & Control'),
+  'unknown-section DMD-018': again('Extension Section'),
+  'unknown-section DMD-181': again('Extension Section'),
+  'unknown-top-level-key DMD-033': unknownKey,
+  'unknown-top-level-key DMD-181': unknownKey,
+  'document-contract DMD-046': FIXTURES['document-contract'] as () => Promise<string[]>,
+  'document-contract DMD-073': () => codes(dropRole('description')),
+  'document-contract DMD-074': () => codes(dropRole('changelog')),
+  'document-contract DMD-075': () =>
+    codes((model) => {
+      for (const entry of documents(model))
+        if (entry.role === 'manifest') entry.disclosure_pass = 2;
+    }),
+  'document-contract DMD-083': () =>
+    codes(
+      (model) =>
+        void documents(model).push({
+          ...structuredClone(documents(model).find((entry) => entry.role === 'manifest')),
+          id: 'second-manifest',
+        }),
+    ),
+  'constitution-required DMD-048': FIXTURES['constitution-required'] as () => Promise<string[]>,
+  'constitution-required DMD-052': () =>
+    codes((model) => void delete model.constitution.legal_effect),
+  'constitution-required DMD-062': () => codes((model) => void delete model.constitution),
+  'constitution-required DMD-063': noNorms,
+  'constitution-required DMD-194': noNorms,
+  'constitutional-subject-profile-unresolved DMD-049': noProfile,
+  'constitutional-subject-profile-unresolved DMD-050': () =>
+    codes((model) => void (model.constitution.subject_profile.subject_types = [])),
+  'constitutional-subject-profile-unresolved DMD-051': () =>
+    codes(
+      (model) =>
+        void (model.constitution.subject_profile.identity = [
+          'urn:uuid:123e4567-e89b-42d3-a456-426614174999',
+        ]),
+    ),
+  'constitutional-subject-profile-unresolved DMD-059': FIXTURES[
+    'constitutional-subject-profile-unresolved'
+  ] as () => Promise<string[]>,
+  'constitutional-subject-profile-unresolved DMD-062': noProfile,
+  'constitution-not-applicable-invalid DMD-063': notApplicable,
+  'constitution-not-applicable-invalid DMD-064': notApplicable,
+  'constitutional-instrument-unresolved DMD-053': FIXTURES[
+    'constitutional-instrument-unresolved'
+  ] as () => Promise<string[]>,
+  'constitutional-authority-unverified DMD-065': FIXTURES[
+    'constitutional-authority-unverified'
+  ] as () => Promise<string[]>,
+  'constitutional-execution-incomplete DMD-067': FIXTURES[
+    'constitutional-execution-incomplete'
+  ] as () => Promise<string[]>,
+  'constitutional-ai-incomplete DMD-070': () =>
+    codes(
+      (model) => void (model.constitution.constitutional_ai.conflict_policy = 'model_prevails'),
+    ),
+  'constitutional-ai-incomplete DMD-072': () =>
+    codes(
+      (model) =>
+        void model.controllers.entries.push({
+          ...structuredClone(model.controllers.entries[0]),
+          id: 'did:ixo:agent:controller',
+          type: 'agent',
+        }),
+    ),
+  'constitutional-ai-incomplete DMD-171': () =>
+    codes((model) => void (model.constitution.constitutional_ai.applies_to_agents = [])),
+  'constitution-conflicts-canonical DMD-167': FIXTURES[
+    'constitution-conflicts-canonical'
+  ] as () => Promise<string[]>,
+  'constitutional-amendment-unapproved DMD-179': FIXTURES[
+    'constitutional-amendment-unapproved'
+  ] as () => Promise<string[]>,
+  'broken-local-reference DMD-034': () =>
+    codes((model) => void (claimType(model).rubric.resource_id = 'undeclared-rubric')),
+  'broken-local-reference DMD-155': () =>
+    codes((model) => void (flow(model).transitions[0].actor_rights = ['undeclared-right'])),
+  'broken-local-reference DMD-194': FIXTURES['broken-local-reference'] as () => Promise<string[]>,
+  'source-authority DMD-226': FIXTURES['source-authority'] as () => Promise<string[]>,
+  'incomplete-claim-contract DMD-149': FIXTURES['incomplete-claim-contract'] as () => Promise<
+    string[]
+  >,
+  'invalid-flow DMD-153': FIXTURES['invalid-flow'] as () => Promise<string[]>,
+  'invalid-flow DMD-154': () =>
+    codes((model) => void (flow(model).transitions[0].to = 'undeclared')),
+  'invalid-flow DMD-156': () =>
+    codes((model) => {
+      for (const transition of flow(model).transitions as Model[])
+        if ((transition.effects as string[]).includes('payment')) transition.human_review = false;
+    }),
+  'invalid-flow DMD-194': () => codes((model) => void flow(model).states.push('orphaned')),
+  'template-contract DMD-205': () =>
+    rendered({ manifest: (manifest) => void delete manifest.bundles[0]?.files[0]?.sha256 }),
+  'template-contract DMD-206': () =>
+    rendered({
+      manifest: (manifest) => {
+        const file = manifest.bundles[0]?.files[0];
+        if (file) file.role = 'description';
+      },
+    }),
+  'template-contract DMD-207': () =>
+    rendered({
+      manifest: (manifest) => void manifest.bundles.push(structuredClone(manifest.bundles[0]!)),
+    }),
+  'template-contract DMD-208': () =>
+    rendered({
+      manifest: (manifest) => {
+        const file = manifest.bundles[0]?.files[0];
+        if (file) file.path = 'templates/project/../../outside.tmpl';
+      },
+    }),
+  'template-contract DMD-209': () => remote('https://example.com/manifest.yaml'),
+  'template-contract DMD-210': () =>
+    remote('ipfs://bafybeigdyrzt/path/manifest.yaml', { ipfsGateway: 'https://example.com/' }),
+  'template-contract DMD-211': () => remote('ipfs://bafybeigdyrzt/manifest.yaml'),
+  'template-contract DMD-213': () =>
+    rendered({ template: (source) => source.replace(`  protocol: "${PROTOCOL}"\n`, '') }),
+  'template-contract DMD-214': () =>
+    rendered({ template: (source) => source.replace('$param: name', '$param: undeclared') }),
+  'template-contract DMD-215': () =>
+    rendered({ template: (source) => `${source}\n{{undeclared}}\n` }),
+  'template-contract DMD-216': () => rendered({ parameters: { undeclared: 'value' } }),
+  'template-contract DMD-217': () =>
+    rendered({ template: (source) => `${source}\n<<FILL_AT_PUBLISH:anchor>>\n` }),
+  'template-contract DMD-218': () =>
+    rendered({
+      template: (source) => source.replace('document_revision: "0.1.0"', 'document_revision: 7'),
+    }),
+  'integrity-mismatch DMD-205': () =>
+    rendered({
+      manifest: (manifest) => {
+        const file = manifest.bundles[0]?.files[0];
+        if (file) file.sha256 = '0'.repeat(64);
+      },
+    }),
+  'integrity-mismatch DMD-209': FIXTURES['integrity-mismatch'] as () => Promise<string[]>,
+  'network-policy DMD-201': () =>
+    thrownCode(() => validateHttpsTarget(new URL('https://example.com/'), ['127.0.0.1'])),
+  'network-policy DMD-212': () =>
+    thrownCode(() => validateHttpsTarget(new URL('https://user:secret@example.com/'))),
+  'runtime-external-checks-required DMD-224': anchored,
+  'open-ended-agent-authority DMD-054': raised,
+  'open-ended-agent-authority DMD-145': raised,
+  'open-ended-agent-authority DMD-146': raised,
+  'missing-controller DMD-106': () =>
+    codes((model) => void delete model.controllers.summary.governance_model),
+  'missing-description-doc DMD-073': () => codes(dropRole('description')),
+  'missing-changelog-doc DMD-074': () => codes(dropRole('changelog')),
+  'missing-manifest DMD-075': () => codes(dropRole('manifest')),
+  'missing-manifest DMD-083': () => codes(dropRole('manifest')),
+  'manifest-type-mismatch DMD-083': () => codes(withType('project', 'dossier')),
+  'manifest-type-mismatch DMD-084': () => codes(withType('project', 'dossier')),
+  'manifest-type-mismatch DMD-085': () => codes(withType('asset')),
+  'manifest-type-mismatch DMD-086': () => codes(withType('investment')),
+  'manifest-type-mismatch DMD-087': () => codes(withType('deed')),
+  'manifest-type-mismatch DMD-088': () => codes(withType('protocol')),
+  'manifest-type-mismatch DMD-089': () => codes(withType('dataset')),
+  'manifest-type-mismatch DMD-090': () => codes(withType('device')),
+  'operational-doc-expected DMD-076': operational('operations'),
+  'operational-doc-expected DMD-077': operational('governance'),
+  'operational-doc-expected DMD-078': operational('data-policy'),
+  'operational-doc-expected DMD-079': operational('agents'),
+  'operational-doc-expected DMD-082': () => codes(none),
+  'document-pass-mismatch DMD-073': FIXTURES['document-pass-mismatch'] as () => Promise<string[]>,
+  'document-pass-mismatch DMD-074': () =>
+    codes((model) => {
+      for (const entry of documents(model))
+        if (entry.role === 'changelog') entry.disclosure_pass = 3;
+    }),
+  'document-pass-mismatch DMD-075': () =>
+    codes((model) => {
+      for (const entry of documents(model))
+        if (entry.role === 'manifest') entry.disclosure_pass = 2;
+    }),
+  'linked-entity-without-rel DMD-111': FIXTURES['linked-entity-without-rel'] as () => Promise<
+    string[]
+  >,
+  'claim-without-review-path DMD-149': FIXTURES['claim-without-review-path'] as () => Promise<
+    string[]
+  >,
+};
+
 /** A legacy alias is honoured when the covering rule fires for the alias's rc.3 condition. */
 const ALIAS_FIXTURES: Record<string, (model: Model) => void> = {
   'account-without-policy': (model) => void delete model.accounts.entries[0].spending_policy,
@@ -345,6 +699,30 @@ describe('rule registry', () => {
       const observed = await FIXTURES[rule.code]?.();
       expect(observed, `fixture for ${rule.code}`).toContain(rule.code);
     }
+  }, 120_000);
+
+  it('proves every citation of an implemented rule with a violating fixture', async () => {
+    const baseline = text(await example());
+    expect([...new Set(baseline)]).toEqual(['operational-doc-expected']);
+    const pairs = rules
+      .filter((rule) => rule.status === 'implemented')
+      .flatMap((rule) => rule.statements.map((id) => `${rule.code} ${id}`));
+    expect(Object.keys(CITATIONS).sort()).toEqual([...pairs].sort());
+    for (const pair of pairs) {
+      const observed = await CITATIONS[pair]?.();
+      expect(observed, pair).toContain(pair.split(' ')[0]);
+    }
+  }, 120_000);
+
+  it('reports a manifest type that does not follow the domain type', async () => {
+    expect(await codes(none)).not.toContain('manifest-type-mismatch');
+    expect(await codes(withType('custom', 'dossier'))).not.toContain('manifest-type-mismatch');
+    expect(await codes(dropRole('manifest'))).not.toContain('manifest-type-mismatch');
+    const report = lint(await mutated(withType('project', 'dossier')));
+    const finding = report.findings.find((item) => item.code === 'manifest-type-mismatch');
+    expect(finding?.severity).toBe('warning');
+    expect(finding?.message).toContain('charter');
+    expect(report.ok).toBe(true);
   });
 
   it('never emits a runtime or planned rule from static validation', async () => {
@@ -376,7 +754,7 @@ describe('rule registry', () => {
       if (!change) throw new Error(`no fixture for alias ${alias}`);
       expect(await codes(change), `${alias} → ${covering}`).toContain(covering);
     }
-  });
+  }, 120_000);
 
   it('accounts for every 1.0.0-rc.3 section 13 code as a rule or an alias', () => {
     const rc3 = [
@@ -530,6 +908,24 @@ describe('unchecked statements', () => {
         .filter((statement) => statement.layer === 'runtime')
         .map((statement) => statement.id),
     );
+  });
+
+  it('lists integrity statements for a persisted draft', async () => {
+    const report = lint(await mutated(withProfile('persisted_draft')), { unchecked: true });
+    expect(report.externalChecksRequired.map((check) => check.code)).toEqual(['cid-verification']);
+    const ids = (report.uncheckedStatements ?? []).map((statement) => statement.id);
+    expect(ids).toEqual(expect.arrayContaining(['DMD-010', 'DMD-032', 'DMD-093', 'DMD-098']));
+    expect(ids).not.toContain('DMD-011');
+    const runtimeLayer = (profile: Parameters<typeof uncheckedStatementsFor>[0]): number =>
+      uncheckedStatementsFor(profile).filter((statement) => statement.layer === 'runtime').length;
+    expect(runtimeLayer('authoring_draft')).toBe(0);
+    expect(runtimeLayer('persisted_draft')).toBeGreaterThan(0);
+    expect(runtimeLayer('persisted_draft')).toBeLessThan(runtimeLayer('anchored'));
+    for (const statement of uncheckedStatementsFor('persisted_draft'))
+      if (statement.layer === 'runtime') {
+        expect(uncheckedStatementsFor('anchored'), statement.id).toContainEqual(statement);
+        expect(uncheckedStatementsFor('runtime'), statement.id).toContainEqual(statement);
+      }
   });
 
   it('filters runtime statements by profile and returns everything without one', async () => {

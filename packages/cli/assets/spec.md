@@ -59,7 +59,7 @@ Passing static conformance never proves runtime authorization. <sup id="DMD-014"
 
 ## 2\. Document structure
 
-Two layers: normative YAML frontmatter, then human-readable Markdown.
+Two layers: normative YAML frontmatter, then human-readable Markdown. <sup id="DMD-225">[DMD-225]</sup>
 
 ```
 ---
@@ -153,7 +153,7 @@ An unknown, unprefixed top-level key produces a **warning**. <sup id="DMD-033">[
 
 The block below is readable notation, not a substitute for `domain-md.schema.json`. A production validator **MUST** validate against the matching JSON Schema before applying the semantic lint rules in §13. <sup id="DMD-035">[DMD-035]</sup>
 
-<a id="DMD-036"></a><a id="DMD-037"></a><a id="DMD-038"></a><a id="DMD-039"></a><a id="DMD-040"></a><a id="DMD-041"></a><a id="DMD-042"></a><a id="DMD-043"></a><a id="DMD-044"></a><a id="DMD-045"></a><a id="DMD-046"></a><a id="DMD-047"></a><a id="DMD-048"></a><a id="DMD-049"></a><a id="DMD-050"></a><a id="DMD-051"></a><a id="DMD-052"></a><a id="DMD-053"></a><a id="DMD-054"></a><a id="DMD-055"></a><a id="DMD-056"></a><a id="DMD-057"></a><a id="DMD-058"></a>
+<a id="DMD-036"></a><a id="DMD-037"></a><a id="DMD-038"></a><a id="DMD-039"></a><a id="DMD-040"></a><a id="DMD-226"></a><a id="DMD-041"></a><a id="DMD-042"></a><a id="DMD-043"></a><a id="DMD-044"></a><a id="DMD-045"></a><a id="DMD-046"></a><a id="DMD-047"></a><a id="DMD-048"></a><a id="DMD-049"></a><a id="DMD-050"></a><a id="DMD-051"></a><a id="DMD-052"></a><a id="DMD-053"></a><a id="DMD-054"></a><a id="DMD-055"></a><a id="DMD-056"></a><a id="DMD-057"></a><a id="DMD-058"></a>
 
 ```
 version: "1.0.0-rc.4"
@@ -213,7 +213,7 @@ source_of_truth:
     - "agent_memory"
   authority_scopes:                         # precedence applies only where a source is competent for the same fact
     - fact: "controller|right|account_balance|claim_status|credential_status|flow_state|domain_intent|custom"
-      sources: [ string ]                   # ordered subset of conflict_resolution_order
+      sources: [ string ]                   # ordered subset of conflict_resolution_order [DMD-226]
 
 documents:
   anchoring:
@@ -944,17 +944,17 @@ For an `anchored` or `runtime` document, a static validator **MUST** list the ru
 
 | Rule | Severity | Layer | Status | Check | Statements | Legacy aliases |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| `file-too-large` | error | static | implemented | Reject domain input that exceeds the configured byte limit before model construction. | [DMD-019](#DMD-019) [DMD-020](#DMD-020) [DMD-021](#DMD-021) [DMD-190](#DMD-190) | — |
-| `encoding` | error | static | implemented | Require strict UTF-8 without a byte-order mark. | [DMD-002](#DMD-002) [DMD-019](#DMD-019) [DMD-190](#DMD-190) | — |
-| `missing-frontmatter` | error | static | implemented | Require YAML frontmatter at the beginning of every domain.md. | [DMD-019](#DMD-019) | — |
-| `frontmatter-fence` | error | static | implemented | Require exactly one valid frontmatter fence at the beginning of the document. | [DMD-019](#DMD-019) | — |
-| `frontmatter-shape` | error | static | implemented | Require frontmatter to decode to a mapping. | [DMD-019](#DMD-019) | — |
+| `file-too-large` | error | static | implemented | Reject domain input that exceeds the configured byte limit before model construction. | [DMD-019](#DMD-019) [DMD-020](#DMD-020) [DMD-190](#DMD-190) | — |
+| `encoding` | error | static | implemented | Require strict UTF-8 without a byte-order mark. | [DMD-002](#DMD-002) | — |
+| `missing-frontmatter` | error | static | implemented | Require YAML frontmatter at the beginning of every domain.md. | [DMD-225](#DMD-225) | — |
+| `frontmatter-fence` | error | static | implemented | Require exactly one valid frontmatter fence at the beginning of the document. | [DMD-225](#DMD-225) | — |
+| `frontmatter-shape` | error | static | implemented | Require frontmatter to decode to a mapping. | — | — |
 | `unsafe-yaml` | error | static | implemented | Reject duplicate keys, aliases, anchors, custom tags, merge keys, and unsafe YAML limits. | [DMD-002](#DMD-002) [DMD-019](#DMD-019) [DMD-020](#DMD-020) [DMD-191](#DMD-191) | — |
-| `schema` | error | static | implemented | Require frontmatter to satisfy the matching domain.md JSON Schema. | [DMD-001](#DMD-001) [DMD-007](#DMD-007) [DMD-008](#DMD-008) [DMD-009](#DMD-009) [DMD-010](#DMD-010) [DMD-011](#DMD-011) [DMD-035](#DMD-035) [DMD-036](#DMD-036) [DMD-037](#DMD-037) [DMD-038](#DMD-038) [DMD-039](#DMD-039) [DMD-044](#DMD-044) [DMD-045](#DMD-045) [DMD-047](#DMD-047) [DMD-049](#DMD-049) [DMD-057](#DMD-057) [DMD-058](#DMD-058) [DMD-073](#DMD-073) [DMD-074](#DMD-074) [DMD-083](#DMD-083) [DMD-092](#DMD-092) [DMD-097](#DMD-097) [DMD-098](#DMD-098) [DMD-105](#DMD-105) [DMD-106](#DMD-106) [DMD-107](#DMD-107) [DMD-108](#DMD-108) [DMD-109](#DMD-109) [DMD-110](#DMD-110) [DMD-111](#DMD-111) [DMD-112](#DMD-112) [DMD-120](#DMD-120) [DMD-121](#DMD-121) [DMD-123](#DMD-123) [DMD-125](#DMD-125) [DMD-126](#DMD-126) [DMD-127](#DMD-127) [DMD-128](#DMD-128) [DMD-129](#DMD-129) [DMD-130](#DMD-130) [DMD-131](#DMD-131) [DMD-149](#DMD-149) [DMD-153](#DMD-153) [DMD-154](#DMD-154) [DMD-164](#DMD-164) [DMD-193](#DMD-193) | `account-without-policy`, `claim-without-schema`, `document-without-cid`, `invalid-class-binding`, `invalid-conformance-profile`, `invalid-kind`, `missing-domain-id`, `missing-rights-baseline`, `missing-source-of-truth`, `resource-without-sensitivity`, `service-without-auth-boundary` |
-| `profile-mismatch` | error | static | implemented | Require an asserted profile to match the document profile. | [DMD-008](#DMD-008) [DMD-193](#DMD-193) | — |
+| `schema` | error | static | implemented | Require frontmatter to satisfy the matching domain.md JSON Schema. | [DMD-001](#DMD-001) [DMD-007](#DMD-007) [DMD-008](#DMD-008) [DMD-010](#DMD-010) [DMD-011](#DMD-011) [DMD-035](#DMD-035) [DMD-036](#DMD-036) [DMD-037](#DMD-037) [DMD-038](#DMD-038) [DMD-039](#DMD-039) [DMD-044](#DMD-044) [DMD-045](#DMD-045) [DMD-047](#DMD-047) [DMD-049](#DMD-049) [DMD-057](#DMD-057) [DMD-058](#DMD-058) [DMD-073](#DMD-073) [DMD-074](#DMD-074) [DMD-083](#DMD-083) [DMD-092](#DMD-092) [DMD-098](#DMD-098) [DMD-105](#DMD-105) [DMD-106](#DMD-106) [DMD-107](#DMD-107) [DMD-108](#DMD-108) [DMD-109](#DMD-109) [DMD-110](#DMD-110) [DMD-112](#DMD-112) [DMD-120](#DMD-120) [DMD-121](#DMD-121) [DMD-123](#DMD-123) [DMD-125](#DMD-125) [DMD-126](#DMD-126) [DMD-127](#DMD-127) [DMD-128](#DMD-128) [DMD-129](#DMD-129) [DMD-130](#DMD-130) [DMD-131](#DMD-131) [DMD-149](#DMD-149) [DMD-153](#DMD-153) [DMD-154](#DMD-154) [DMD-155](#DMD-155) [DMD-164](#DMD-164) [DMD-193](#DMD-193) | `account-without-policy`, `claim-without-schema`, `document-without-cid`, `invalid-class-binding`, `invalid-conformance-profile`, `invalid-kind`, `missing-domain-id`, `missing-rights-baseline`, `missing-source-of-truth`, `resource-without-sensitivity`, `service-without-auth-boundary` |
+| `profile-mismatch` | error | static | implemented | Require an asserted profile to match the document profile. | [DMD-008](#DMD-008) | — |
 | `template-placeholder` | error | static | implemented | Reject unresolved authoring or publication placeholders in conforming output. | [DMD-013](#DMD-013) | — |
 | `secret-in-index` | error | static | implemented | Reject secret-bearing fields and private key material. | [DMD-162](#DMD-162) | — |
-| `privacy-public-sensitive` | error | static | implemented | Reject public access for sensitive documents, resources, and services. | [DMD-160](#DMD-160) | — |
+| `privacy-public-sensitive` | error | static | implemented | Reject public access for sensitive documents, resources, and services. | — | — |
 | `duplicate-entry-id` | error | static | implemented | Require controller, right, resource, flow, and transition identifiers to be unique. | [DMD-042](#DMD-042) [DMD-155](#DMD-155) [DMD-194](#DMD-194) | — |
 | `duplicate-section` | error | static | implemented | Reject duplicate canonical Markdown sections. | [DMD-018](#DMD-018) [DMD-181](#DMD-181) | — |
 | `missing-required-section` | error | static | implemented | Require every section declared by validation.required_sections. | — | — |
@@ -965,26 +965,27 @@ For an `anchored` or `runtime` document, a static validator **MUST** list the ru
 | `constitution-required` | error | static | implemented | Require governed and agentic domains to declare a complete constitutional package. | [DMD-048](#DMD-048) [DMD-052](#DMD-052) [DMD-062](#DMD-062) [DMD-063](#DMD-063) [DMD-194](#DMD-194) | — |
 | `constitutional-subject-profile-unresolved` | error | static | implemented | Require every domain to classify its subject and resolve each declared constitutional facet. | [DMD-049](#DMD-049) [DMD-050](#DMD-050) [DMD-051](#DMD-051) [DMD-059](#DMD-059) [DMD-062](#DMD-062) | — |
 | `constitution-not-applicable-invalid` | error | static | implemented | Permit not_applicable only for passive domains without agent or executable governance. | [DMD-063](#DMD-063) [DMD-064](#DMD-064) | — |
-| `constitutional-instrument-unresolved` | error | static | implemented | Require every constitutional instrument to resolve to a unique domain document entry. | [DMD-042](#DMD-042) [DMD-053](#DMD-053) | — |
+| `constitutional-instrument-unresolved` | error | static | implemented | Require every constitutional instrument to resolve to a unique domain document entry. | [DMD-053](#DMD-053) | — |
 | `constitutional-authority-unverified` | error | static | implemented | Require jurisdiction and authority evidence before legal effect may be marked verified. | [DMD-065](#DMD-065) | — |
 | `constitutional-execution-incomplete` | error | static | implemented | Require executable governance implementations, tests, enforcement points, and fail-closed policy. | [DMD-067](#DMD-067) | — |
 | `constitutional-ai-incomplete` | error | static | implemented | Require agentic domains to bind principles, procedures, agents, conflict policy, and an audit record. | [DMD-070](#DMD-070) [DMD-072](#DMD-072) [DMD-171](#DMD-171) | — |
 | `constitution-conflicts-canonical` | error | static | implemented | Reject inconsistent effective periods or simultaneously canonical superseded instruments. | [DMD-167](#DMD-167) | — |
 | `constitutional-amendment-unapproved` | error | static | implemented | Require amending instruments to resolve an amendment procedure and constitutional authority source. | [DMD-179](#DMD-179) | — |
-| `broken-local-reference` | error | static | implemented | Require locally scoped controller, right, resource, claim, flow, and transition references to resolve. | [DMD-034](#DMD-034) [DMD-059](#DMD-059) [DMD-155](#DMD-155) [DMD-194](#DMD-194) | — |
-| `source-authority` | error | static | implemented | Require fact-scoped authority sources to appear in the conflict-resolution order. | [DMD-113](#DMD-113) | — |
+| `broken-local-reference` | error | static | implemented | Require locally scoped controller, right, resource, claim, flow, and transition references to resolve. | [DMD-034](#DMD-034) [DMD-155](#DMD-155) [DMD-194](#DMD-194) | — |
+| `source-authority` | error | static | implemented | Require fact-scoped authority sources to appear in the conflict-resolution order. | [DMD-226](#DMD-226) | — |
 | `incomplete-claim-contract` | error | static | implemented | Require claim evidence, rubric, determination, review, and next-action contracts. | [DMD-149](#DMD-149) | — |
-| `invalid-flow` | error | static | implemented | Require valid, reachable, right-gated flow transitions and review for consequential effects. | [DMD-153](#DMD-153) [DMD-154](#DMD-154) [DMD-155](#DMD-155) [DMD-156](#DMD-156) [DMD-194](#DMD-194) | — |
+| `invalid-flow` | error | static | implemented | Require valid, reachable, right-gated flow transitions and review for consequential effects. | [DMD-153](#DMD-153) [DMD-154](#DMD-154) [DMD-156](#DMD-156) [DMD-194](#DMD-194) | — |
 | `template-contract` | error | static | implemented | Require a pinned protocol, derived type, allowlisted path, parameter schema, and verified file identity. | [DMD-205](#DMD-205) [DMD-206](#DMD-206) [DMD-207](#DMD-207) [DMD-208](#DMD-208) [DMD-209](#DMD-209) [DMD-210](#DMD-210) [DMD-211](#DMD-211) [DMD-213](#DMD-213) [DMD-214](#DMD-214) [DMD-215](#DMD-215) [DMD-216](#DMD-216) [DMD-217](#DMD-217) [DMD-218](#DMD-218) | — |
 | `integrity-mismatch` | error | static | implemented | Reject bytes that do not match their declared SHA-256 digest or CID. | [DMD-205](#DMD-205) [DMD-209](#DMD-209) | — |
 | `network-policy` | error | static | implemented | Reject unsafe HTTPS or IPFS retrieval, redirects, credentials, and private network targets. | [DMD-201](#DMD-201) [DMD-212](#DMD-212) | — |
-| `runtime-external-checks-required` | info | static | implemented | Identify checks that static validation cannot prove for anchored and runtime profiles. | [DMD-014](#DMD-014) [DMD-224](#DMD-224) | — |
+| `runtime-external-checks-required` | info | static | implemented | Identify checks that static validation cannot prove for anchored and runtime profiles. | [DMD-224](#DMD-224) | — |
 | `open-ended-agent-authority` | error | static | implemented | Reject agent_default_mode.overrides that raise the mode ceiling; a scoped right check for each consequential action remains a runtime check. | [DMD-054](#DMD-054) [DMD-145](#DMD-145) [DMD-146](#DMD-146) | — |
 | `missing-controller` | error | static | implemented | Require a primary controller that resolves to a controller entry and a declared governance model. | [DMD-106](#DMD-106) | — |
 | `missing-description-doc` | error | static | implemented | Require a documents entry with role description. | [DMD-073](#DMD-073) | — |
 | `missing-changelog-doc` | error | static | implemented | Require a documents entry with role changelog. | [DMD-074](#DMD-074) | — |
-| `missing-manifest` | warning | static | implemented | Report a domain type that defines a manifest when no manifest entry exists. | [DMD-075](#DMD-075) [DMD-083](#DMD-083) [DMD-084](#DMD-084) [DMD-085](#DMD-085) [DMD-086](#DMD-086) [DMD-087](#DMD-087) [DMD-088](#DMD-088) [DMD-089](#DMD-089) [DMD-090](#DMD-090) | — |
-| `operational-doc-expected` | warning | static | implemented | Report a governance, agents, data-policy, or operations surface with no matching operational document and no not_applicable entry. | [DMD-041](#DMD-041) [DMD-076](#DMD-076) [DMD-077](#DMD-077) [DMD-078](#DMD-078) [DMD-079](#DMD-079) [DMD-082](#DMD-082) | — |
+| `missing-manifest` | warning | static | implemented | Report a domain type that defines a manifest when no manifest entry exists. | [DMD-075](#DMD-075) [DMD-083](#DMD-083) | — |
+| `manifest-type-mismatch` | warning | static | implemented | Report a manifest whose manifest_type is not the type that domain.type defines. | [DMD-083](#DMD-083) [DMD-084](#DMD-084) [DMD-085](#DMD-085) [DMD-086](#DMD-086) [DMD-087](#DMD-087) [DMD-088](#DMD-088) [DMD-089](#DMD-089) [DMD-090](#DMD-090) | — |
+| `operational-doc-expected` | warning | static | implemented | Report a governance, agents, data-policy, or operations surface with no matching operational document and no not_applicable entry. | [DMD-076](#DMD-076) [DMD-077](#DMD-077) [DMD-078](#DMD-078) [DMD-079](#DMD-079) [DMD-082](#DMD-082) | — |
 | `document-pass-mismatch` | warning | static | implemented | Report a description, changelog, or manifest entry at a non-standard disclosure pass. | [DMD-073](#DMD-073) [DMD-074](#DMD-074) [DMD-075](#DMD-075) | — |
 | `linked-entity-without-rel` | warning | static | implemented | Report a linked entity that declares no relationship. | [DMD-111](#DMD-111) | — |
 | `claim-without-review-path` | warning | static | implemented | Report a claim type with no human-review trigger and no disputed or manual-review outcome. | [DMD-149](#DMD-149) | — |
@@ -1046,6 +1047,7 @@ For an `anchored` or `runtime` document, a static validator **MUST** list the ru
 | `missing-description-doc` | error | Require a documents entry with role description. |
 | `missing-changelog-doc` | error | Require a documents entry with role changelog. |
 | `missing-manifest` | warning | Report a domain type that defines a manifest when no manifest entry exists. |
+| `manifest-type-mismatch` | warning | Report a manifest whose manifest_type is not the type that domain.type defines. |
 | `operational-doc-expected` | warning | Report a governance, agents, data-policy, or operations surface with no matching operational document and no not_applicable entry. |
 | `document-pass-mismatch` | warning | Report a description, changelog, or manifest entry at a non-standard disclosure pass. |
 | `linked-entity-without-rel` | warning | Report a linked entity that declares no relationship. |

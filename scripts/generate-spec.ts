@@ -75,11 +75,12 @@ const paths = {
 
 type StatementLayer = 'static' | 'runtime' | 'reading';
 type StatementCoverage = 'implemented' | 'planned' | 'runtime' | 'reading' | 'uncovered';
-type RuntimeProfile = 'anchored' | 'runtime';
+type RuntimeProfile = 'persisted_draft' | 'anchored' | 'runtime';
 
 interface RegisterEntry {
   layer: StatementLayer;
   profiles?: RuntimeProfile[];
+  partial?: string;
   uncovered?: string;
 }
 
@@ -108,6 +109,8 @@ interface StatementRecord {
   profiles?: RuntimeProfile[];
   rules: string[];
   coverage: StatementCoverage;
+  /** What the implemented rules that cite the statement leave unchecked. */
+  partial?: string;
   note?: string;
 }
 
@@ -325,6 +328,8 @@ function buildStatements(
       problems.push(`${id} is static but is cited by a runtime rule`);
     if (coverage === 'uncovered' && entry.uncovered === undefined)
       problems.push(`${id} is static, cited by no rule, and has no "uncovered" reason`);
+    if (entry.partial !== undefined && !implemented)
+      problems.push(`${id} records "partial" but no implemented rule cites it`);
     if (coverage !== 'uncovered' && entry.uncovered !== undefined)
       problems.push(`${id} has an "uncovered" reason but its coverage is ${coverage}`);
     statements.push({
@@ -339,6 +344,7 @@ function buildStatements(
       ...(entry.profiles ? { profiles: entry.profiles } : {}),
       rules: rules.map((rule) => rule.code),
       coverage,
+      ...(entry.partial ? { partial: entry.partial } : {}),
       ...(entry.uncovered ? { note: entry.uncovered } : {}),
     });
   }
@@ -370,9 +376,11 @@ function coverageSummary(statements: StatementRecord[]): {
   total: number;
   byLayer: Record<StatementLayer, number>;
   byCoverage: Record<StatementCoverage, number>;
+  partial: number;
 } {
   return {
     total: statements.length,
+    partial: statements.filter((item) => item.coverage === 'implemented' && item.partial).length,
     byLayer: Object.fromEntries(
       LAYERS.map((layer) => [layer, statements.filter((item) => item.layer === layer).length]),
     ) as Record<StatementLayer, number>,
@@ -411,7 +419,7 @@ function coverageMarkdown(statements: StatementRecord[], register: StatementRegi
     '',
     '| Coverage | Statements | Meaning |',
     '| :---- | ----: | :---- |',
-    `| implemented | ${summary.byCoverage.implemented} | static statement cited by at least one implemented rule |`,
+    `| implemented | ${summary.byCoverage.implemented} | static statement cited by at least one implemented rule; ${summary.partial} of these are checked in part (see below) |`,
     `| planned | ${summary.byCoverage.planned} | static statement cited only by planned rules |`,
     `| uncovered | ${summary.byCoverage.uncovered} | static statement cited by no rule, with a recorded reason |`,
     `| runtime | ${summary.byCoverage.runtime} | left to a runtime validator; an implemented rule that cites it checks only its static portion |`,
@@ -454,6 +462,19 @@ function coverageMarkdown(statements: StatementRecord[], register: StatementRegi
     ...Object.entries(register.untracedRules).map(
       ([code, reason]) => `| \`${code}\` | ${reason} |`,
     ),
+    '',
+    '## Statements checked in part',
+    '',
+    'An implemented rule cites each of these statements and a fixture proves the rule fails for a violation, but part of the statement is not checked.',
+    '',
+    '| Statement | Section | Layer | Not checked |',
+    '| :---- | :---- | :---- | :---- |',
+    ...statements
+      .filter((item) => item.partial)
+      .map(
+        (item) =>
+          `| [${item.id}](${spec}#${item.id}) | ${item.section} | ${item.layer} | ${item.partial ?? ''} |`,
+      ),
     '',
     '## Static statements without a rule',
     '',
@@ -706,6 +727,7 @@ async function main(): Promise<void> {
         section: item.section,
         layer: item.layer,
         coverage: item.coverage,
+        ...(item.partial ? { partial: item.partial } : {}),
         rules: item.rules.map((code) => ({
           code,
           status: RULES.find((rule) => rule.code === code)?.status,

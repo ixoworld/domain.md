@@ -163,6 +163,14 @@ describe('statement markers', () => {
     );
   });
 
+  it('splits sentences in linear time on adversarial emphasis runs', () => {
+    const started = performance.now();
+    expect(statements.locateStatements(`!${'**'.repeat(5000)}x`)).toEqual([]);
+    expect(statements.locateStatements(`It MUST hold.${'**'.repeat(5000)} x`)).toHaveLength(1);
+    expect(statements.locateStatements(`It MUST hold.${'*'.repeat(20_000)}`)).toHaveLength(1);
+    expect(performance.now() - started).toBeLessThan(5000);
+  });
+
   it('rejects malformed marker placement', () => {
     expect(() => statements.locateStatements('It MUST [DMD-001] hold here.')).toThrow(
       'must close its sentence',

@@ -11,7 +11,6 @@
       "statements": [
         "DMD-019",
         "DMD-020",
-        "DMD-021",
         "DMD-190"
       ]
     },
@@ -23,9 +22,7 @@
       "layer": "static",
       "status": "implemented",
       "statements": [
-        "DMD-002",
-        "DMD-019",
-        "DMD-190"
+        "DMD-002"
       ]
     },
     {
@@ -36,7 +33,7 @@
       "layer": "static",
       "status": "implemented",
       "statements": [
-        "DMD-019"
+        "DMD-225"
       ]
     },
     {
@@ -47,7 +44,7 @@
       "layer": "static",
       "status": "implemented",
       "statements": [
-        "DMD-019"
+        "DMD-225"
       ]
     },
     {
@@ -57,9 +54,7 @@
       "scope": "domain.md",
       "layer": "static",
       "status": "implemented",
-      "statements": [
-        "DMD-019"
-      ]
+      "statements": []
     },
     {
       "code": "unsafe-yaml",
@@ -86,7 +81,6 @@
         "DMD-001",
         "DMD-007",
         "DMD-008",
-        "DMD-009",
         "DMD-010",
         "DMD-011",
         "DMD-035",
@@ -104,7 +98,6 @@
         "DMD-074",
         "DMD-083",
         "DMD-092",
-        "DMD-097",
         "DMD-098",
         "DMD-105",
         "DMD-106",
@@ -112,7 +105,6 @@
         "DMD-108",
         "DMD-109",
         "DMD-110",
-        "DMD-111",
         "DMD-112",
         "DMD-120",
         "DMD-121",
@@ -127,6 +119,7 @@
         "DMD-149",
         "DMD-153",
         "DMD-154",
+        "DMD-155",
         "DMD-164",
         "DMD-193"
       ],
@@ -152,8 +145,7 @@
       "layer": "static",
       "status": "implemented",
       "statements": [
-        "DMD-008",
-        "DMD-193"
+        "DMD-008"
       ]
     },
     {
@@ -185,9 +177,7 @@
       "scope": "domain.md",
       "layer": "static",
       "status": "implemented",
-      "statements": [
-        "DMD-160"
-      ]
+      "statements": []
     },
     {
       "code": "duplicate-entry-id",
@@ -326,7 +316,6 @@
       "layer": "static",
       "status": "implemented",
       "statements": [
-        "DMD-042",
         "DMD-053"
       ]
     },
@@ -396,7 +385,6 @@
       "status": "implemented",
       "statements": [
         "DMD-034",
-        "DMD-059",
         "DMD-155",
         "DMD-194"
       ]
@@ -409,7 +397,7 @@
       "layer": "static",
       "status": "implemented",
       "statements": [
-        "DMD-113"
+        "DMD-226"
       ]
     },
     {
@@ -433,7 +421,6 @@
       "statements": [
         "DMD-153",
         "DMD-154",
-        "DMD-155",
         "DMD-156",
         "DMD-194"
       ]
@@ -493,7 +480,6 @@
       "layer": "static",
       "status": "implemented",
       "statements": [
-        "DMD-014",
         "DMD-224"
       ]
     },
@@ -552,6 +538,17 @@
       "status": "implemented",
       "statements": [
         "DMD-075",
+        "DMD-083"
+      ]
+    },
+    {
+      "code": "manifest-type-mismatch",
+      "severity": "warning",
+      "description": "Report a manifest whose manifest_type is not the type that domain.type defines.",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
         "DMD-083",
         "DMD-084",
         "DMD-085",
@@ -570,7 +567,6 @@
       "layer": "static",
       "status": "implemented",
       "statements": [
-        "DMD-041",
         "DMD-076",
         "DMD-077",
         "DMD-078",

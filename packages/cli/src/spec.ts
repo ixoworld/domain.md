@@ -61,7 +61,9 @@ export interface SpecificationStatement {
   keywords: string[];
   text: string;
   layer: StatementLayer;
-  profiles?: Array<'anchored' | 'runtime'>;
+  profiles?: Array<'persisted_draft' | 'anchored' | 'runtime'>;
+  /** What the implemented rules that cite the statement leave unchecked. */
+  partial?: string;
   /** Registry rule codes that cite the statement. */
   rules: string[];
   coverage: StatementCoverage;
@@ -75,6 +77,8 @@ export function getStatements(): {
     total: number;
     byLayer: Record<StatementLayer, number>;
     byCoverage: Record<StatementCoverage, number>;
+    /** Implemented statements whose rules check only part of the statement. */
+    partial: number;
   };
   statements: SpecificationStatement[];
 } {

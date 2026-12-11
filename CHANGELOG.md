@@ -8,7 +8,7 @@ changes.
 
 ### Specification 1.0.0-rc.4: statement traceability
 
-- Every normative statement in the specification carries a stable identifier (`DMD-001` to `DMD-224`).
+- Every normative statement in the specification carries a stable identifier (`DMD-001` to `DMD-226`).
   `spec/statements.json` records each statement's section, keyword, text, and verification layer;
   `spec/statements.lock.json` records every identifier issued, and `npm run spec:check` fails when a
   normative keyword sentence has no identifier, an identifier is duplicated, or an issued identifier
@@ -22,13 +22,13 @@ changes.
 - New implemented rules: `open-ended-agent-authority`, `missing-controller`, `missing-description-doc`,
   `missing-changelog-doc` (errors); `missing-manifest`, `operational-doc-expected`,
   `document-pass-mismatch`, `linked-entity-without-rel`, `claim-without-review-path`, `stale-domain-index`
-  (warnings). No existing finding code is renamed or removed.
+  (warnings), plus `manifest-type-mismatch` (warning) for a manifest whose type does not follow `domain.type`. No existing finding code is renamed or removed.
 - `runtime-external-checks-required` lists the runtime-layer statements left unverified for the document's
   profile. Findings carry `statements`. `domainmd spec --unchecked` and `domainmd lint --unchecked` list the
   statements static validation cannot verify; `domainmd lint --as-of <date>` enables `stale-domain-index`.
 - SARIF rule metadata carries statement identifiers, layer, status, and a `helpUri` into `docs/spec.md`.
 - Template errors carry a registry `code` (`template-contract`, `integrity-mismatch`, `network-policy`).
-- `docs/statement-coverage.md` and `docs/statement-coverage.json` map each statement to its rules.
+- `docs/statement-coverage.md` and `docs/statement-coverage.json` map each statement to its rules. A rule cites a statement only when a test fixture that violates the statement makes the rule fire; statements checked in part are listed with what is not checked.
 - Migration: [docs/migrations/1.0.0-rc.4.md](docs/migrations/1.0.0-rc.4.md).
 
 - Add a Workers `nodejs_compat` export for shared domain and capsule validation without filesystem reads or dynamic schema compilation.
