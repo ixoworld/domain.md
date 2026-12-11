@@ -17,6 +17,7 @@
     "format:check": "prettier --check .",
     "spec:generate": "tsx scripts/generate-spec.ts",
     "spec:check": "tsx scripts/generate-spec.ts --check",
+    "spec:assign-ids": "tsx scripts/generate-spec.ts --assign",
     "examples:check": "tsx scripts/check-examples.ts",
     "package:check": "npm run package:check --workspace @ixo/domain.md",
     "package:smoke": "tsx scripts/package-smoke.ts",

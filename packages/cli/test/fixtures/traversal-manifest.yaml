@@ -1,4 +1,4 @@
-version: '1.0.0-rc.3'
+version: '1.0.0-rc.4'
 kind: 'domain.md/template-manifest'
 protocol: 'did:ixo:entity:protocol:verified-services'
 protocol_version: '1.0.0'

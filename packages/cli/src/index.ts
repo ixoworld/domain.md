@@ -12,10 +12,18 @@ export {
   getSchema,
   getSchemaSource,
   getSpecification,
+  getStatements,
   getTemplateManifestSchema,
 } from './spec.js';
+export { RULE_TRACE, UNCHECKED_STATEMENTS } from './statement-index.js';
+export { uncheckedStatementsFor } from './unchecked.js';
 export { renderTemplateBundle } from './templates/render.js';
-export { TemplateValidationError } from './templates/errors.js';
+export {
+  TEMPLATE_ERROR_CODES,
+  TemplatePolicyError,
+  TemplateValidationError,
+} from './templates/errors.js';
+export type { TemplateErrorCode } from './templates/errors.js';
 export {
   CONSTITUTIONAL_ARCHETYPES,
   CONSTITUTIONAL_SUBJECT_TYPES,

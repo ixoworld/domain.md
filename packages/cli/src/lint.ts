@@ -1,6 +1,8 @@
 import { EXTERNAL_CHECKS, PACKAGE_VERSION, SPEC_VERSION } from './constants.js';
 import { parseDomain } from './parser.js';
 import { getProfile, inferMode, validateSemantics } from './semantic.js';
+import { RULE_TRACE } from './statement-index.js';
+import { uncheckedStatementsFor } from './unchecked.js';
 import type { Finding, FindingSummary, LintOptions, LintReport } from './types.js';
 
 function summarize(findings: Finding[]): FindingSummary {
@@ -13,9 +15,20 @@ function summarize(findings: Finding[]): FindingSummary {
 
 export function lint(content: string, options: LintOptions = {}): LintReport {
   const parsed = parseDomain(content, options);
-  const findings = [...parsed.findings];
+  const collected = [...parsed.findings];
   if (parsed.document)
-    findings.push(...validateSemantics(parsed.document, options.expectedProfile));
+    collected.push(
+      ...validateSemantics(
+        parsed.document,
+        options.expectedProfile,
+        options.asOf === undefined ? {} : { asOf: options.asOf },
+      ),
+    );
+  // Every finding traces to the statements its rule enforces; a finding MAY narrow that list.
+  const findings = collected.map((finding) => {
+    const statements = finding.statements ?? RULE_TRACE[finding.code]?.statements ?? [];
+    return statements.length > 0 ? { ...finding, statements } : finding;
+  });
   const summary = summarize(findings);
   const profile = parsed.document ? getProfile(parsed.document.frontmatter) : null;
   const externalChecksRequired =
@@ -37,6 +50,7 @@ export function lint(content: string, options: LintOptions = {}): LintReport {
     findings,
     externalChecksRequired,
   };
+  if (options.unchecked) result.uncheckedStatements = uncheckedStatementsFor(profile);
   if (parsed.document) result.document = parsed.document;
   return result;
 }

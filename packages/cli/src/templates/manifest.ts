@@ -10,6 +10,7 @@ import {
   MAX_YAML_NODES,
 } from '../constants.js';
 import { getTemplateManifestSchema } from '../spec.js';
+import { TemplatePolicyError } from './errors.js';
 import type { TemplateManifest } from './types.js';
 
 const Ajv2020 = Ajv2020Import as unknown as new (options?: Options) => AjvCore;
@@ -20,12 +21,16 @@ const validate = ajv.compile(getTemplateManifestSchema());
 
 export function parseTemplateManifest(bytes: Uint8Array): TemplateManifest {
   if (bytes.byteLength > MAX_LINKED_BYTES)
-    throw new Error(`Template manifest exceeds ${MAX_LINKED_BYTES} bytes.`);
+    throw new TemplatePolicyError(
+      `Template manifest exceeds ${MAX_LINKED_BYTES} bytes.`,
+      'template-contract',
+    );
   const source = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
   const document = parseDocument(source, { prettyErrors: true, uniqueKeys: true, version: '1.2' });
   if (document.errors.length > 0 || document.warnings.length > 0) {
-    throw new Error(
+    throw new TemplatePolicyError(
       [...document.errors, ...document.warnings].map((item) => item.message).join('; '),
+      'template-contract',
     );
   }
   const unsafe = new Set<string>();
@@ -49,33 +54,42 @@ export function parseTemplateManifest(bytes: Uint8Array): TemplateManifest {
     },
   });
   if (nodes > MAX_YAML_NODES || depth > MAX_YAML_DEPTH || scalarTooLong) {
-    throw new Error('Template manifest exceeds YAML node, depth, or scalar limits.');
+    throw new TemplatePolicyError(
+      'Template manifest exceeds YAML node, depth, or scalar limits.',
+      'template-contract',
+    );
   }
   if (unsafe.size > 0)
-    throw new Error(
+    throw new TemplatePolicyError(
       `Template manifest contains forbidden YAML features: ${[...unsafe].sort().join(', ')}.`,
+      'template-contract',
     );
   const value: unknown = document.toJS({ maxAliasCount: 0 });
   if (!validate(value)) {
     const message = (validate.errors ?? [])
       .map((error) => `${error.instancePath || '$'} ${error.message ?? 'is invalid'}`)
       .join('; ');
-    throw new Error(`Invalid template manifest: ${message}`);
+    throw new TemplatePolicyError(`Invalid template manifest: ${message}`, 'template-contract');
   }
   const manifest = value as TemplateManifest;
   const derivedTypes = new Set<string>();
   for (const bundle of manifest.bundles) {
     if (derivedTypes.has(bundle.derived_type))
-      throw new Error(`Duplicate template bundle ${bundle.derived_type}.`);
+      throw new TemplatePolicyError(
+        `Duplicate template bundle ${bundle.derived_type}.`,
+        'template-contract',
+      );
     derivedTypes.add(bundle.derived_type);
     const paths = new Set<string>();
     for (const file of bundle.files) {
       if (!file.path.startsWith(`templates/${bundle.derived_type}/`)) {
-        throw new Error(
+        throw new TemplatePolicyError(
           `Template path ${file.path} does not match bundle type ${bundle.derived_type}.`,
+          'template-contract',
         );
       }
-      if (paths.has(file.path)) throw new Error(`Duplicate template path ${file.path}.`);
+      if (paths.has(file.path))
+        throw new TemplatePolicyError(`Duplicate template path ${file.path}.`, 'template-contract');
       paths.add(file.path);
     }
     const domainFiles = bundle.files.filter((file) => file.role === 'domain.md');
@@ -85,8 +99,9 @@ export function parseTemplateManifest(bytes: Uint8Array): TemplateManifest {
       domainFiles[0].required !== true ||
       domainFiles[0].path !== `templates/${bundle.derived_type}/domain.md.tmpl`
     ) {
-      throw new Error(
+      throw new TemplatePolicyError(
         `Template bundle ${bundle.derived_type} must contain exactly one required Markdown domain.md.`,
+        'template-contract',
       );
     }
   }

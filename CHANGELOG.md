@@ -6,6 +6,31 @@ changes.
 
 ## Unreleased
 
+### Specification 1.0.0-rc.4: statement traceability
+
+- Every normative statement in the specification carries a stable identifier (`DMD-001` to `DMD-224`).
+  `spec/statements.json` records each statement's section, keyword, text, and verification layer;
+  `spec/statements.lock.json` records every identifier issued, and `npm run spec:check` fails when a
+  normative keyword sentence has no identifier, an identifier is duplicated, or an issued identifier
+  disappears. No statement changed meaning; the schema shape is unchanged apart from the version and URN.
+- `spec/rules.ts` is the only source of lint rules. Each rule cites the statements it enforces and declares
+  `layer`, `status` (`implemented`, `runtime`, `planned`), and legacy `aliases`. §13 of the specification is
+  generated from it, replacing the hand-written table that had drifted from the registry.
+- The 31 `1.0.0-rc.3` §13 codes that no registry or validator carried are reconciled: 12 are legacy aliases
+  of `schema` or `document-contract`, 10 are implemented, 7 are `runtime` rules, and 2 are `planned`.
+  `anchoring-self-cid` is added as a `planned` rule.
+- New implemented rules: `open-ended-agent-authority`, `missing-controller`, `missing-description-doc`,
+  `missing-changelog-doc` (errors); `missing-manifest`, `operational-doc-expected`,
+  `document-pass-mismatch`, `linked-entity-without-rel`, `claim-without-review-path`, `stale-domain-index`
+  (warnings). No existing finding code is renamed or removed.
+- `runtime-external-checks-required` lists the runtime-layer statements left unverified for the document's
+  profile. Findings carry `statements`. `domainmd spec --unchecked` and `domainmd lint --unchecked` list the
+  statements static validation cannot verify; `domainmd lint --as-of <date>` enables `stale-domain-index`.
+- SARIF rule metadata carries statement identifiers, layer, status, and a `helpUri` into `docs/spec.md`.
+- Template errors carry a registry `code` (`template-contract`, `integrity-mismatch`, `network-policy`).
+- `docs/statement-coverage.md` and `docs/statement-coverage.json` map each statement to its rules.
+- Migration: [docs/migrations/1.0.0-rc.4.md](docs/migrations/1.0.0-rc.4.md).
+
 - Add a Workers `nodejs_compat` export for shared domain and capsule validation without filesystem reads or dynamic schema compilation.
 - Generate schema validators ahead of time and verify generated-source drift in CI.
 

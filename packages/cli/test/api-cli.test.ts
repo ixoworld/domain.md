@@ -61,7 +61,7 @@ describe('public API', () => {
     expect(parseDomain(source).ok).toBe(true);
     expect(lint(source).ok).toBe(true);
     expect(getSpecification()).toContain('# domain.md Specification');
-    expect(getSchema().$id).toBe('urn:ixo:domain-md:schema:1.0.0-rc.3');
+    expect(getSchema().$id).toBe('urn:ixo:domain-md:schema:1.0.0-rc.4');
     expect(getTemplateManifestSchema().$id).toContain('template-manifest-schema');
     expect(getOracleCapsuleSchema().$id).toContain('x-oracle-capsule:manifest:0.1.0');
     expect(getOracleCapsuleSourceLockSchema().$id).toContain('source-lock:0.1.0');
