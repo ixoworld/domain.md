@@ -1,4 +1,4 @@
-export const SPEC_VERSION = '1.0.0-rc.3';
+export const SPEC_VERSION = '1.0.0-rc.4';
 export const SCHEMA_ID = `urn:ixo:domain-md:schema:${SPEC_VERSION}`;
 export const TEMPLATE_SCHEMA_ID = `urn:ixo:domain-md:template-manifest-schema:${SPEC_VERSION}`;
 export const ORACLE_CAPSULE_CONTRACT = 'ixo.earth/oracle-capsule/v0alpha1';

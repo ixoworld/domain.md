@@ -18,7 +18,7 @@ import { diffDomains } from './diff.js';
 import { exportDomain } from './export.js';
 import { lint } from './lint.js';
 import { toSarif } from './sarif.js';
-import { getRules, getSchemaSource, getSpecification } from './spec.js';
+import { getRules, getSchemaSource, getSpecification, getStatements } from './spec.js';
 import { TemplateValidationError } from './templates/errors.js';
 import { renderTemplateBundle } from './templates/render.js';
 import type { TemplateDerivedType } from './templates/types.js';
@@ -86,6 +86,11 @@ function textReport(report: LintReport): string {
       `External checks required: ${report.externalChecksRequired.map((check) => check.code).join(', ')}`,
     );
   }
+  if (report.uncheckedStatements) {
+    lines.push(`Unchecked statements (${report.uncheckedStatements.length}):`);
+    for (const statement of report.uncheckedStatements)
+      lines.push(`  ${statement.id} ${statement.layer} ${statement.section}`);
+  }
   return `${lines.join('\n')}\n`;
 }
 
@@ -109,6 +114,15 @@ const lintCommand = defineCommand({
       type: 'string',
       description: 'Assert authoring_draft, persisted_draft, anchored, or runtime',
     },
+    asOf: {
+      type: 'string',
+      description: 'Reference date (YYYY-MM-DD) for stale-domain-index; omitted = not evaluated',
+    },
+    unchecked: {
+      type: 'boolean',
+      default: false,
+      description: 'List every statement static validation cannot verify for this profile',
+    },
   },
   async run({ args }) {
     const input = await readInput(args.input);
@@ -122,9 +136,13 @@ const lintCommand = defineCommand({
       throw new InputError(`Unsupported profile ${args.profile}.`);
     }
     const profile = args.profile as ConformanceProfile | undefined;
+    if (args.asOf !== undefined && Number.isNaN(Date.parse(args.asOf)))
+      throw new InputError(`Unsupported --as-of date ${args.asOf}.`);
     const report = lint(input.content, {
       sourceName: input.sourceName,
       ...(profile === undefined ? {} : { expectedProfile: profile }),
+      ...(args.asOf === undefined ? {} : { asOf: args.asOf }),
+      ...(args.unchecked ? { unchecked: true } : {}),
     });
     process.stdout.write(outputLint(report, args.format));
     process.exitCode = report.ok ? 0 : 1;
@@ -187,8 +205,34 @@ const specCommand = defineCommand({
   args: {
     format: { type: 'string', default: 'markdown', description: 'markdown or json' },
     rules: { type: 'boolean', default: false },
+    unchecked: {
+      type: 'boolean',
+      default: false,
+      description: 'Print every statement static validation cannot verify, with its layer',
+    },
   },
   run({ args }) {
+    if (args.unchecked) {
+      if (args.format !== 'markdown' && args.format !== 'json' && args.format !== 'text')
+        throw new InputError(`Unsupported format ${args.format}.`);
+      const { specVersion, statements } = getStatements();
+      const unchecked = statements.filter((statement) => statement.coverage !== 'implemented');
+      if (args.format === 'json') {
+        process.stdout.write(
+          `${JSON.stringify({ specVersion, total: statements.length, unchecked }, null, 2)}\n`,
+        );
+        return;
+      }
+      const lines = unchecked.map(
+        (statement) =>
+          `${statement.id} ${statement.layer} ${statement.coverage} ${statement.section}: ${statement.text.replace(/\s+/g, ' ')}`,
+      );
+      lines.push(
+        `${unchecked.length} of ${statements.length} statements are not verified by static validation (specification ${specVersion}).`,
+      );
+      process.stdout.write(`${lines.join('\n')}\n`);
+      return;
+    }
     if (args.format === 'markdown') {
       process.stdout.write(getSpecification());
       if (args.rules) process.stdout.write(`\n\n${JSON.stringify(getRules(), null, 2)}\n`);

@@ -1,0 +1,3403 @@
+{
+  "specVersion": "1.0.0-rc.4",
+  "summary": {
+    "total": 226,
+    "partial": 19,
+    "byLayer": {
+      "static": 119,
+      "runtime": 52,
+      "reading": 55
+    },
+    "byCoverage": {
+      "implemented": 105,
+      "planned": 4,
+      "runtime": 52,
+      "reading": 55,
+      "uncovered": 10
+    }
+  },
+  "statements": [
+    {
+      "id": "DMD-001",
+      "section": "Preamble",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-002",
+      "section": "Preamble",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "encoding",
+          "status": "implemented"
+        },
+        {
+          "code": "unsafe-yaml",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-003",
+      "section": "Preamble",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-004",
+      "section": "Preamble",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-005",
+      "section": "Preamble",
+      "layer": "static",
+      "coverage": "planned",
+      "rules": [
+        {
+          "code": "spec-artifact-conflict",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "DMD-006",
+      "section": "Preamble",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-221",
+      "section": "Preamble",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-007",
+      "section": "§0",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-008",
+      "section": "§0",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        },
+        {
+          "code": "profile-mismatch",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-009",
+      "section": "§0",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-010",
+      "section": "§0",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-011",
+      "section": "§0",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        },
+        {
+          "code": "document-unanchored",
+          "status": "runtime"
+        }
+      ]
+    },
+    {
+      "id": "DMD-012",
+      "section": "§0",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": [
+        {
+          "code": "runtime-prerequisite-failed",
+          "status": "runtime"
+        }
+      ]
+    },
+    {
+      "id": "DMD-013",
+      "section": "§0",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "template-placeholder",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-014",
+      "section": "§0",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-015",
+      "section": "§1",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-016",
+      "section": "§1",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": [
+        {
+          "code": "runtime-prerequisite-failed",
+          "status": "runtime"
+        }
+      ]
+    },
+    {
+      "id": "DMD-225",
+      "section": "§2",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "missing-frontmatter",
+          "status": "implemented"
+        },
+        {
+          "code": "frontmatter-fence",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-017",
+      "section": "§2",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "section-order",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-018",
+      "section": "§2",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "duplicate-section",
+          "status": "implemented"
+        },
+        {
+          "code": "unknown-section",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-019",
+      "section": "§2",
+      "layer": "static",
+      "coverage": "implemented",
+      "partial": "Non-UTF-8 byte input is rejected by the CLI reader before lint, not as a finding.",
+      "rules": [
+        {
+          "code": "file-too-large",
+          "status": "implemented"
+        },
+        {
+          "code": "unsafe-yaml",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-020",
+      "section": "§2",
+      "layer": "static",
+      "coverage": "implemented",
+      "partial": "The 2 MiB linked-document limit is not checked; static validation fetches no linked document.",
+      "rules": [
+        {
+          "code": "file-too-large",
+          "status": "implemented"
+        },
+        {
+          "code": "unsafe-yaml",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-021",
+      "section": "§2",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-022",
+      "section": "§3",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-023",
+      "section": "§3",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-024",
+      "section": "§3",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-025",
+      "section": "§3",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-026",
+      "section": "§3",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-027",
+      "section": "§3",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-028",
+      "section": "§3",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-029",
+      "section": "§3",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-030",
+      "section": "§3",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-031",
+      "section": "§3",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": []
+    },
+    {
+      "id": "DMD-032",
+      "section": "§3",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": [
+        {
+          "code": "invalid-cid",
+          "status": "runtime"
+        }
+      ]
+    },
+    {
+      "id": "DMD-033",
+      "section": "§4.1",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "unknown-top-level-key",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-034",
+      "section": "§4.2",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "broken-local-reference",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-035",
+      "section": "§4.3",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-036",
+      "section": "§4.3",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-037",
+      "section": "§4.3",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-038",
+      "section": "§4.3",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-039",
+      "section": "§4.3",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-040",
+      "section": "§4.3",
+      "layer": "static",
+      "coverage": "planned",
+      "rules": [
+        {
+          "code": "prose-conflicts-yaml",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "DMD-226",
+      "section": "§4.3",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "source-authority",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-041",
+      "section": "§4.3",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-042",
+      "section": "§4.3",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "duplicate-entry-id",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-043",
+      "section": "§4.3",
+      "layer": "static",
+      "coverage": "uncovered",
+      "rules": [],
+      "note": "No schema or lint rule ties manifest_type to category: manifest."
+    },
+    {
+      "id": "DMD-044",
+      "section": "§4.3",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-045",
+      "section": "§4.3",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-046",
+      "section": "§4.3",
+      "layer": "static",
+      "coverage": "implemented",
+      "partial": "Only the manifest/defining pairing is checked; changelog/advisory and the interpretive default are not.",
+      "rules": [
+        {
+          "code": "document-contract",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-047",
+      "section": "§4.3",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-048",
+      "section": "§4.3",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "constitution-required",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-049",
+      "section": "§4.3",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        },
+        {
+          "code": "constitutional-subject-profile-unresolved",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-050",
+      "section": "§4.3",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "constitutional-subject-profile-unresolved",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-051",
+      "section": "§4.3",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "constitutional-subject-profile-unresolved",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-052",
+      "section": "§4.3",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "constitution-required",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-053",
+      "section": "§4.3",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "constitutional-instrument-unresolved",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-054",
+      "section": "§4.3",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "open-ended-agent-authority",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-055",
+      "section": "§4.3",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": [
+        {
+          "code": "invalid-grant",
+          "status": "runtime"
+        }
+      ]
+    },
+    {
+      "id": "DMD-056",
+      "section": "§4.3",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": [
+        {
+          "code": "invalid-grant",
+          "status": "runtime"
+        }
+      ]
+    },
+    {
+      "id": "DMD-057",
+      "section": "§4.3",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-058",
+      "section": "§4.3",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-059",
+      "section": "§4.3.1",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "constitutional-subject-profile-unresolved",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-060",
+      "section": "§4.3.1",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-061",
+      "section": "§4.3.1",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-062",
+      "section": "§4.3.1",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "constitution-required",
+          "status": "implemented"
+        },
+        {
+          "code": "constitutional-subject-profile-unresolved",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-063",
+      "section": "§4.3.1",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "constitution-required",
+          "status": "implemented"
+        },
+        {
+          "code": "constitution-not-applicable-invalid",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-064",
+      "section": "§4.3.1",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "constitution-not-applicable-invalid",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-065",
+      "section": "§4.3.1",
+      "layer": "static",
+      "coverage": "implemented",
+      "partial": "That the authority evidence resolves externally is a runtime check.",
+      "rules": [
+        {
+          "code": "constitutional-authority-unverified",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-066",
+      "section": "§4.3.1",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": [
+        {
+          "code": "runtime-prerequisite-failed",
+          "status": "runtime"
+        }
+      ]
+    },
+    {
+      "id": "DMD-067",
+      "section": "§4.3.1",
+      "layer": "static",
+      "coverage": "implemented",
+      "partial": "That an implementation is immutable is not checked.",
+      "rules": [
+        {
+          "code": "constitutional-execution-incomplete",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-068",
+      "section": "§4.3.1",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-069",
+      "section": "§4.3.1",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": []
+    },
+    {
+      "id": "DMD-070",
+      "section": "§4.3.1",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "constitutional-ai-incomplete",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-071",
+      "section": "§4.3.1",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": []
+    },
+    {
+      "id": "DMD-072",
+      "section": "§4.3.1",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "constitutional-ai-incomplete",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-073",
+      "section": "§4.4",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        },
+        {
+          "code": "document-contract",
+          "status": "implemented"
+        },
+        {
+          "code": "missing-description-doc",
+          "status": "implemented"
+        },
+        {
+          "code": "document-pass-mismatch",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-074",
+      "section": "§4.4",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        },
+        {
+          "code": "document-contract",
+          "status": "implemented"
+        },
+        {
+          "code": "missing-changelog-doc",
+          "status": "implemented"
+        },
+        {
+          "code": "document-pass-mismatch",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-075",
+      "section": "§4.4",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "document-contract",
+          "status": "implemented"
+        },
+        {
+          "code": "missing-manifest",
+          "status": "implemented"
+        },
+        {
+          "code": "document-pass-mismatch",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-076",
+      "section": "§4.4",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "operational-doc-expected",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-077",
+      "section": "§4.4",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "operational-doc-expected",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-078",
+      "section": "§4.4",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "operational-doc-expected",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-079",
+      "section": "§4.4",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "operational-doc-expected",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-080",
+      "section": "§4.4",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-081",
+      "section": "§4.4",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-082",
+      "section": "§4.4",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "operational-doc-expected",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-083",
+      "section": "§4.4",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        },
+        {
+          "code": "document-contract",
+          "status": "implemented"
+        },
+        {
+          "code": "missing-manifest",
+          "status": "implemented"
+        },
+        {
+          "code": "manifest-type-mismatch",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-084",
+      "section": "§4.4",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "manifest-type-mismatch",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-085",
+      "section": "§4.4",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "manifest-type-mismatch",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-086",
+      "section": "§4.4",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "manifest-type-mismatch",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-087",
+      "section": "§4.4",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "manifest-type-mismatch",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-088",
+      "section": "§4.4",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "manifest-type-mismatch",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-089",
+      "section": "§4.4",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "manifest-type-mismatch",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-090",
+      "section": "§4.4",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "manifest-type-mismatch",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-091",
+      "section": "§4.4",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": [
+        {
+          "code": "document-unanchored",
+          "status": "runtime"
+        }
+      ]
+    },
+    {
+      "id": "DMD-092",
+      "section": "§4.4",
+      "layer": "static",
+      "coverage": "implemented",
+      "partial": "That the CID matches the exact bytes is a runtime check (DMD-093).",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-093",
+      "section": "§4.4",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": [
+        {
+          "code": "invalid-cid",
+          "status": "runtime"
+        }
+      ]
+    },
+    {
+      "id": "DMD-094",
+      "section": "§4.4",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": [
+        {
+          "code": "invalid-cid",
+          "status": "runtime"
+        }
+      ]
+    },
+    {
+      "id": "DMD-095",
+      "section": "§4.4",
+      "layer": "static",
+      "coverage": "planned",
+      "rules": [
+        {
+          "code": "anchoring-self-cid",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "DMD-096",
+      "section": "§4.4",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-097",
+      "section": "§4.4",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-098",
+      "section": "§4.4",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-099",
+      "section": "§4.4",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": [
+        {
+          "code": "document-unanchored",
+          "status": "runtime"
+        }
+      ]
+    },
+    {
+      "id": "DMD-100",
+      "section": "§4.4",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": [
+        {
+          "code": "runtime-prerequisite-failed",
+          "status": "runtime"
+        }
+      ]
+    },
+    {
+      "id": "DMD-101",
+      "section": "§4.4",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-102",
+      "section": "§4.4",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": [
+        {
+          "code": "manifest-overrides-canonical",
+          "status": "runtime"
+        }
+      ]
+    },
+    {
+      "id": "DMD-103",
+      "section": "§4.4",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-104",
+      "section": "§4.4",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": []
+    },
+    {
+      "id": "DMD-105",
+      "section": "§5",
+      "layer": "static",
+      "coverage": "implemented",
+      "partial": "Only schema-required fields are checked.",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-106",
+      "section": "§5",
+      "layer": "static",
+      "coverage": "implemented",
+      "partial": "Only schema-required fields are checked.",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        },
+        {
+          "code": "missing-controller",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-107",
+      "section": "§5",
+      "layer": "static",
+      "coverage": "implemented",
+      "partial": "Only schema-required fields are checked.",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-108",
+      "section": "§5",
+      "layer": "static",
+      "coverage": "implemented",
+      "partial": "Only schema-required fields are checked.",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-109",
+      "section": "§5",
+      "layer": "static",
+      "coverage": "implemented",
+      "partial": "Only schema-required fields are checked.",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-110",
+      "section": "§5",
+      "layer": "static",
+      "coverage": "implemented",
+      "partial": "Only schema-required fields are checked.",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-111",
+      "section": "§5",
+      "layer": "static",
+      "coverage": "implemented",
+      "partial": "Only the relationship field is checked.",
+      "rules": [
+        {
+          "code": "linked-entity-without-rel",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-112",
+      "section": "§5",
+      "layer": "static",
+      "coverage": "implemented",
+      "partial": "Only schema-required fields are checked.",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-113",
+      "section": "§6",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": [
+        {
+          "code": "canonical-conflict",
+          "status": "runtime"
+        }
+      ]
+    },
+    {
+      "id": "DMD-114",
+      "section": "§6",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": [
+        {
+          "code": "unscoped-authority-conflict",
+          "status": "runtime"
+        }
+      ]
+    },
+    {
+      "id": "DMD-115",
+      "section": "§6",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": [
+        {
+          "code": "canonical-conflict",
+          "status": "runtime"
+        }
+      ]
+    },
+    {
+      "id": "DMD-116",
+      "section": "§6",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-117",
+      "section": "§6",
+      "layer": "static",
+      "coverage": "planned",
+      "rules": [
+        {
+          "code": "prose-conflicts-yaml",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "DMD-118",
+      "section": "§6",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": [
+        {
+          "code": "canonical-conflict",
+          "status": "runtime"
+        }
+      ]
+    },
+    {
+      "id": "DMD-119",
+      "section": "§6",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": [
+        {
+          "code": "runtime-prerequisite-failed",
+          "status": "runtime"
+        }
+      ]
+    },
+    {
+      "id": "DMD-120",
+      "section": "§7",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-121",
+      "section": "§7",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-122",
+      "section": "§7",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-123",
+      "section": "§7",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-124",
+      "section": "§7",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": []
+    },
+    {
+      "id": "DMD-125",
+      "section": "§7",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-126",
+      "section": "§7",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-127",
+      "section": "§7",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-128",
+      "section": "§7",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-129",
+      "section": "§7",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-130",
+      "section": "§7",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-131",
+      "section": "§7",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-132",
+      "section": "§7",
+      "layer": "static",
+      "coverage": "uncovered",
+      "rules": [],
+      "note": "No rule rejects a conditional type block borrowed by a type without a profile row; the schema accepts it."
+    },
+    {
+      "id": "DMD-133",
+      "section": "§8",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": [
+        {
+          "code": "invalid-grant",
+          "status": "runtime"
+        }
+      ]
+    },
+    {
+      "id": "DMD-134",
+      "section": "§8",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": [
+        {
+          "code": "invalid-grant",
+          "status": "runtime"
+        }
+      ]
+    },
+    {
+      "id": "DMD-135",
+      "section": "§8",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": [
+        {
+          "code": "invalid-grant",
+          "status": "runtime"
+        }
+      ]
+    },
+    {
+      "id": "DMD-136",
+      "section": "§8",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": [
+        {
+          "code": "invalid-grant",
+          "status": "runtime"
+        }
+      ]
+    },
+    {
+      "id": "DMD-137",
+      "section": "§8",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": [
+        {
+          "code": "invalid-grant",
+          "status": "runtime"
+        }
+      ]
+    },
+    {
+      "id": "DMD-138",
+      "section": "§8",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": [
+        {
+          "code": "invalid-grant",
+          "status": "runtime"
+        }
+      ]
+    },
+    {
+      "id": "DMD-139",
+      "section": "§8",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": [
+        {
+          "code": "invalid-grant",
+          "status": "runtime"
+        }
+      ]
+    },
+    {
+      "id": "DMD-140",
+      "section": "§8",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": [
+        {
+          "code": "invalid-grant",
+          "status": "runtime"
+        }
+      ]
+    },
+    {
+      "id": "DMD-141",
+      "section": "§8",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": [
+        {
+          "code": "invalid-grant",
+          "status": "runtime"
+        }
+      ]
+    },
+    {
+      "id": "DMD-142",
+      "section": "§8",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": [
+        {
+          "code": "invalid-grant",
+          "status": "runtime"
+        }
+      ]
+    },
+    {
+      "id": "DMD-143",
+      "section": "§8",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": [
+        {
+          "code": "invalid-grant",
+          "status": "runtime"
+        }
+      ]
+    },
+    {
+      "id": "DMD-144",
+      "section": "§8",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": [
+        {
+          "code": "invalid-grant",
+          "status": "runtime"
+        }
+      ]
+    },
+    {
+      "id": "DMD-145",
+      "section": "§8",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "open-ended-agent-authority",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-146",
+      "section": "§8",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "open-ended-agent-authority",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-147",
+      "section": "§8",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-148",
+      "section": "§8",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-149",
+      "section": "§9",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        },
+        {
+          "code": "incomplete-claim-contract",
+          "status": "implemented"
+        },
+        {
+          "code": "claim-without-review-path",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-150",
+      "section": "§9",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-151",
+      "section": "§9",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-152",
+      "section": "§9",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": []
+    },
+    {
+      "id": "DMD-153",
+      "section": "§10",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        },
+        {
+          "code": "invalid-flow",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-154",
+      "section": "§10",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        },
+        {
+          "code": "invalid-flow",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-155",
+      "section": "§10",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        },
+        {
+          "code": "duplicate-entry-id",
+          "status": "implemented"
+        },
+        {
+          "code": "broken-local-reference",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-156",
+      "section": "§10",
+      "layer": "static",
+      "coverage": "implemented",
+      "partial": "Only the human-review gate is checked; the matching right, account policy and claim or UDID condition are runtime checks.",
+      "rules": [
+        {
+          "code": "invalid-flow",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-157",
+      "section": "§10",
+      "layer": "static",
+      "coverage": "uncovered",
+      "rules": [],
+      "note": "No rule checks that execute_transition remains in disabled_agent_actions absent an explicit delegation."
+    },
+    {
+      "id": "DMD-158",
+      "section": "§10",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-159",
+      "section": "§11",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-160",
+      "section": "§11",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": []
+    },
+    {
+      "id": "DMD-161",
+      "section": "§11",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": []
+    },
+    {
+      "id": "DMD-162",
+      "section": "§11",
+      "layer": "static",
+      "coverage": "implemented",
+      "partial": "Raw evidence, personal data and private room history are not detectable statically.",
+      "rules": [
+        {
+          "code": "secret-in-index",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-163",
+      "section": "§11",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-164",
+      "section": "§12",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-165",
+      "section": "§12",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-166",
+      "section": "§12",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": [
+        {
+          "code": "runtime-prerequisite-failed",
+          "status": "runtime"
+        }
+      ]
+    },
+    {
+      "id": "DMD-167",
+      "section": "§12",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": [
+        {
+          "code": "constitution-conflicts-canonical",
+          "status": "implemented"
+        },
+        {
+          "code": "runtime-prerequisite-failed",
+          "status": "runtime"
+        }
+      ]
+    },
+    {
+      "id": "DMD-168",
+      "section": "§12",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": [
+        {
+          "code": "runtime-prerequisite-failed",
+          "status": "runtime"
+        }
+      ]
+    },
+    {
+      "id": "DMD-169",
+      "section": "§12",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-170",
+      "section": "§12",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": []
+    },
+    {
+      "id": "DMD-171",
+      "section": "§12",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "constitutional-ai-incomplete",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-172",
+      "section": "§12",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-173",
+      "section": "§12",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": [
+        {
+          "code": "invalid-grant",
+          "status": "runtime"
+        }
+      ]
+    },
+    {
+      "id": "DMD-174",
+      "section": "§12",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": []
+    },
+    {
+      "id": "DMD-175",
+      "section": "§12",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-176",
+      "section": "§12",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-177",
+      "section": "§12",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-178",
+      "section": "§12",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-179",
+      "section": "§12",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": [
+        {
+          "code": "constitutional-amendment-unapproved",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-180",
+      "section": "§12",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-181",
+      "section": "§12",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "duplicate-section",
+          "status": "implemented"
+        },
+        {
+          "code": "unknown-section",
+          "status": "implemented"
+        },
+        {
+          "code": "unknown-top-level-key",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-222",
+      "section": "§13",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-223",
+      "section": "§13",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-224",
+      "section": "§13",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": [
+        {
+          "code": "runtime-external-checks-required",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-182",
+      "section": "§14",
+      "layer": "static",
+      "coverage": "uncovered",
+      "rules": [],
+      "note": "Change classification is applied by `domainmd diff`, not by a lint rule; the diff classifier is not traced to this statement."
+    },
+    {
+      "id": "DMD-183",
+      "section": "§14",
+      "layer": "static",
+      "coverage": "uncovered",
+      "rules": [],
+      "note": "Change classification is applied by `domainmd diff`, not by a lint rule; the diff classifier is not traced to this statement."
+    },
+    {
+      "id": "DMD-184",
+      "section": "§14",
+      "layer": "static",
+      "coverage": "uncovered",
+      "rules": [],
+      "note": "Change classification is applied by `domainmd diff`, not by a lint rule; the diff classifier is not traced to this statement."
+    },
+    {
+      "id": "DMD-185",
+      "section": "§14",
+      "layer": "static",
+      "coverage": "uncovered",
+      "rules": [],
+      "note": "No rule compares validation.review_required_for_changes_to with the §14 security-sensitive set."
+    },
+    {
+      "id": "DMD-186",
+      "section": "§14",
+      "layer": "static",
+      "coverage": "uncovered",
+      "rules": [],
+      "note": "Document-role change tiers are applied by `domainmd diff`, not by a lint rule; the diff classifier is not traced to this statement."
+    },
+    {
+      "id": "DMD-187",
+      "section": "§14",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": []
+    },
+    {
+      "id": "DMD-188",
+      "section": "§14",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-189",
+      "section": "§16",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-190",
+      "section": "§16",
+      "layer": "static",
+      "coverage": "implemented",
+      "partial": "Compression bombs and ambiguous encodings are not detected.",
+      "rules": [
+        {
+          "code": "file-too-large",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-191",
+      "section": "§16",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "unsafe-yaml",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-192",
+      "section": "§16",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-193",
+      "section": "§16",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "schema",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-194",
+      "section": "§16",
+      "layer": "static",
+      "coverage": "implemented",
+      "partial": "Denomination-safe value checks and prose/frontmatter consistency checks are not implemented.",
+      "rules": [
+        {
+          "code": "duplicate-entry-id",
+          "status": "implemented"
+        },
+        {
+          "code": "constitution-required",
+          "status": "implemented"
+        },
+        {
+          "code": "broken-local-reference",
+          "status": "implemented"
+        },
+        {
+          "code": "invalid-flow",
+          "status": "implemented"
+        },
+        {
+          "code": "prose-conflicts-yaml",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "DMD-195",
+      "section": "§16",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": [
+        {
+          "code": "invalid-cid",
+          "status": "runtime"
+        }
+      ]
+    },
+    {
+      "id": "DMD-196",
+      "section": "§16",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-197",
+      "section": "§16",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": [
+        {
+          "code": "canonical-conflict",
+          "status": "runtime"
+        },
+        {
+          "code": "document-unanchored",
+          "status": "runtime"
+        }
+      ]
+    },
+    {
+      "id": "DMD-198",
+      "section": "§16",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": [
+        {
+          "code": "invalid-grant",
+          "status": "runtime"
+        }
+      ]
+    },
+    {
+      "id": "DMD-199",
+      "section": "§16",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-200",
+      "section": "§16",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-201",
+      "section": "§16",
+      "layer": "static",
+      "coverage": "implemented",
+      "partial": "Covers template retrieval only; static validation retrieves no linked document.",
+      "rules": [
+        {
+          "code": "network-policy",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-202",
+      "section": "§16",
+      "layer": "runtime",
+      "coverage": "runtime",
+      "rules": [
+        {
+          "code": "invalid-cid",
+          "status": "runtime"
+        }
+      ]
+    },
+    {
+      "id": "DMD-203",
+      "section": "§16",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-204",
+      "section": "§18",
+      "layer": "reading",
+      "coverage": "reading",
+      "rules": []
+    },
+    {
+      "id": "DMD-205",
+      "section": "§18",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "template-contract",
+          "status": "implemented"
+        },
+        {
+          "code": "integrity-mismatch",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-206",
+      "section": "§18",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "template-contract",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-207",
+      "section": "§18",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "template-contract",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-208",
+      "section": "§18",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "template-contract",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-209",
+      "section": "§18",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "template-contract",
+          "status": "implemented"
+        },
+        {
+          "code": "integrity-mismatch",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-210",
+      "section": "§18",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "template-contract",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-211",
+      "section": "§18",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "template-contract",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-212",
+      "section": "§18",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "network-policy",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-213",
+      "section": "§18",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "template-contract",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-214",
+      "section": "§18",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "template-contract",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-215",
+      "section": "§18",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "template-contract",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-216",
+      "section": "§18",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "template-contract",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-217",
+      "section": "§18",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "template-contract",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-218",
+      "section": "§18",
+      "layer": "static",
+      "coverage": "implemented",
+      "rules": [
+        {
+          "code": "template-contract",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "DMD-219",
+      "section": "§18",
+      "layer": "static",
+      "coverage": "uncovered",
+      "rules": [],
+      "note": "Renderer control flow in `domainmd init`; a violation is not expressible as a finding on a document."
+    },
+    {
+      "id": "DMD-220",
+      "section": "§18",
+      "layer": "static",
+      "coverage": "uncovered",
+      "rules": [],
+      "note": "Renderer control flow in `domainmd init`; a violation is not expressible as a finding on a document."
+    }
+  ],
+  "rules": [
+    {
+      "code": "file-too-large",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-019",
+        "DMD-020",
+        "DMD-190"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "encoding",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-002"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "missing-frontmatter",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-225"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "frontmatter-fence",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-225"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "frontmatter-shape",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [],
+      "aliases": []
+    },
+    {
+      "code": "unsafe-yaml",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-002",
+        "DMD-019",
+        "DMD-020",
+        "DMD-191"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "schema",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-001",
+        "DMD-007",
+        "DMD-008",
+        "DMD-010",
+        "DMD-011",
+        "DMD-035",
+        "DMD-036",
+        "DMD-037",
+        "DMD-038",
+        "DMD-039",
+        "DMD-044",
+        "DMD-045",
+        "DMD-047",
+        "DMD-049",
+        "DMD-057",
+        "DMD-058",
+        "DMD-073",
+        "DMD-074",
+        "DMD-083",
+        "DMD-092",
+        "DMD-098",
+        "DMD-105",
+        "DMD-106",
+        "DMD-107",
+        "DMD-108",
+        "DMD-109",
+        "DMD-110",
+        "DMD-112",
+        "DMD-120",
+        "DMD-121",
+        "DMD-123",
+        "DMD-125",
+        "DMD-126",
+        "DMD-127",
+        "DMD-128",
+        "DMD-129",
+        "DMD-130",
+        "DMD-131",
+        "DMD-149",
+        "DMD-153",
+        "DMD-154",
+        "DMD-155",
+        "DMD-164",
+        "DMD-193"
+      ],
+      "aliases": [
+        "account-without-policy",
+        "claim-without-schema",
+        "document-without-cid",
+        "invalid-class-binding",
+        "invalid-conformance-profile",
+        "invalid-kind",
+        "missing-domain-id",
+        "missing-rights-baseline",
+        "missing-source-of-truth",
+        "resource-without-sensitivity",
+        "service-without-auth-boundary"
+      ]
+    },
+    {
+      "code": "profile-mismatch",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-008"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "template-placeholder",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-013"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "secret-in-index",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-162"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "privacy-public-sensitive",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [],
+      "aliases": []
+    },
+    {
+      "code": "duplicate-entry-id",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-042",
+        "DMD-155",
+        "DMD-194"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "duplicate-section",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-018",
+        "DMD-181"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "missing-required-section",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [],
+      "aliases": []
+    },
+    {
+      "code": "section-order",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-017"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "unknown-section",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-018",
+        "DMD-181"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "unknown-top-level-key",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-033",
+        "DMD-181"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "document-contract",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-046",
+        "DMD-073",
+        "DMD-074",
+        "DMD-075",
+        "DMD-083"
+      ],
+      "aliases": [
+        "duplicate-document-role"
+      ]
+    },
+    {
+      "code": "constitution-required",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-048",
+        "DMD-052",
+        "DMD-062",
+        "DMD-063",
+        "DMD-194"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "constitutional-subject-profile-unresolved",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-049",
+        "DMD-050",
+        "DMD-051",
+        "DMD-059",
+        "DMD-062"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "constitution-not-applicable-invalid",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-063",
+        "DMD-064"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "constitutional-instrument-unresolved",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-053"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "constitutional-authority-unverified",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-065"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "constitutional-execution-incomplete",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-067"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "constitutional-ai-incomplete",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-070",
+        "DMD-072",
+        "DMD-171"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "constitution-conflicts-canonical",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-167"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "constitutional-amendment-unapproved",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-179"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "broken-local-reference",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-034",
+        "DMD-155",
+        "DMD-194"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "source-authority",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-226"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "incomplete-claim-contract",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-149"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "invalid-flow",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-153",
+        "DMD-154",
+        "DMD-156",
+        "DMD-194"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "template-contract",
+      "scope": "template-manifest",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-205",
+        "DMD-206",
+        "DMD-207",
+        "DMD-208",
+        "DMD-209",
+        "DMD-210",
+        "DMD-211",
+        "DMD-213",
+        "DMD-214",
+        "DMD-215",
+        "DMD-216",
+        "DMD-217",
+        "DMD-218"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "integrity-mismatch",
+      "scope": "template-manifest",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-205",
+        "DMD-209"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "network-policy",
+      "scope": "template-manifest",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-201",
+        "DMD-212"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "runtime-external-checks-required",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-224"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "open-ended-agent-authority",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-054",
+        "DMD-145",
+        "DMD-146"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "missing-controller",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-106"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "missing-description-doc",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-073"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "missing-changelog-doc",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-074"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "missing-manifest",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-075",
+        "DMD-083"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "manifest-type-mismatch",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-083",
+        "DMD-084",
+        "DMD-085",
+        "DMD-086",
+        "DMD-087",
+        "DMD-088",
+        "DMD-089",
+        "DMD-090"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "operational-doc-expected",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-076",
+        "DMD-077",
+        "DMD-078",
+        "DMD-079",
+        "DMD-082"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "document-pass-mismatch",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-073",
+        "DMD-074",
+        "DMD-075"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "linked-entity-without-rel",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-111"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "claim-without-review-path",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [
+        "DMD-149"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "stale-domain-index",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [],
+      "aliases": []
+    },
+    {
+      "code": "unscoped-authority-conflict",
+      "scope": "domain.md",
+      "layer": "runtime",
+      "status": "runtime",
+      "statements": [
+        "DMD-114"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "canonical-conflict",
+      "scope": "domain.md",
+      "layer": "runtime",
+      "status": "runtime",
+      "statements": [
+        "DMD-113",
+        "DMD-115",
+        "DMD-118",
+        "DMD-197"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "document-unanchored",
+      "scope": "domain.md",
+      "layer": "runtime",
+      "status": "runtime",
+      "statements": [
+        "DMD-011",
+        "DMD-091",
+        "DMD-099",
+        "DMD-197"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "invalid-cid",
+      "scope": "domain.md",
+      "layer": "runtime",
+      "status": "runtime",
+      "statements": [
+        "DMD-032",
+        "DMD-093",
+        "DMD-094",
+        "DMD-195",
+        "DMD-202"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "invalid-grant",
+      "scope": "domain.md",
+      "layer": "runtime",
+      "status": "runtime",
+      "statements": [
+        "DMD-055",
+        "DMD-056",
+        "DMD-133",
+        "DMD-134",
+        "DMD-135",
+        "DMD-136",
+        "DMD-137",
+        "DMD-138",
+        "DMD-139",
+        "DMD-140",
+        "DMD-141",
+        "DMD-142",
+        "DMD-143",
+        "DMD-144",
+        "DMD-173",
+        "DMD-198"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "manifest-overrides-canonical",
+      "scope": "domain.md",
+      "layer": "runtime",
+      "status": "runtime",
+      "statements": [
+        "DMD-102"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "runtime-prerequisite-failed",
+      "scope": "domain.md",
+      "layer": "runtime",
+      "status": "runtime",
+      "statements": [
+        "DMD-012",
+        "DMD-016",
+        "DMD-066",
+        "DMD-100",
+        "DMD-119",
+        "DMD-166",
+        "DMD-167",
+        "DMD-168"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "prose-conflicts-yaml",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "planned",
+      "statements": [
+        "DMD-040",
+        "DMD-117",
+        "DMD-194"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "spec-artifact-conflict",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "planned",
+      "statements": [
+        "DMD-005"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "anchoring-self-cid",
+      "scope": "domain.md",
+      "layer": "static",
+      "status": "planned",
+      "statements": [
+        "DMD-095"
+      ],
+      "aliases": []
+    },
+    {
+      "code": "capsule-file-too-large",
+      "scope": "x-oracle-capsule",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [],
+      "aliases": []
+    },
+    {
+      "code": "capsule-encoding",
+      "scope": "x-oracle-capsule",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [],
+      "aliases": []
+    },
+    {
+      "code": "capsule-json-syntax",
+      "scope": "x-oracle-capsule",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [],
+      "aliases": []
+    },
+    {
+      "code": "capsule-duplicate-key",
+      "scope": "x-oracle-capsule",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [],
+      "aliases": []
+    },
+    {
+      "code": "capsule-unicode",
+      "scope": "x-oracle-capsule",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [],
+      "aliases": []
+    },
+    {
+      "code": "capsule-number",
+      "scope": "x-oracle-capsule",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [],
+      "aliases": []
+    },
+    {
+      "code": "capsule-limit",
+      "scope": "x-oracle-capsule",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [],
+      "aliases": []
+    },
+    {
+      "code": "capsule-schema",
+      "scope": "x-oracle-capsule",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [],
+      "aliases": []
+    },
+    {
+      "code": "capsule-cid",
+      "scope": "x-oracle-capsule",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [],
+      "aliases": []
+    },
+    {
+      "code": "capsule-integrity",
+      "scope": "x-oracle-capsule",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [],
+      "aliases": []
+    },
+    {
+      "code": "capsule-uri-policy",
+      "scope": "x-oracle-capsule",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [],
+      "aliases": []
+    },
+    {
+      "code": "capsule-duplicate-id",
+      "scope": "x-oracle-capsule",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [],
+      "aliases": []
+    },
+    {
+      "code": "capsule-reference",
+      "scope": "x-oracle-capsule",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [],
+      "aliases": []
+    },
+    {
+      "code": "capsule-dependency-cycle",
+      "scope": "x-oracle-capsule",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [],
+      "aliases": []
+    },
+    {
+      "code": "capsule-lock",
+      "scope": "x-oracle-capsule",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [],
+      "aliases": []
+    },
+    {
+      "code": "capsule-duplicate-path",
+      "scope": "x-oracle-capsule",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [],
+      "aliases": []
+    },
+    {
+      "code": "capsule-path-collision",
+      "scope": "x-oracle-capsule",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [],
+      "aliases": []
+    },
+    {
+      "code": "capsule-release-digest",
+      "scope": "x-oracle-capsule",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [],
+      "aliases": []
+    },
+    {
+      "code": "capsule-canonicalization",
+      "scope": "x-oracle-capsule",
+      "layer": "static",
+      "status": "implemented",
+      "statements": [],
+      "aliases": []
+    }
+  ],
+  "untracedRules": {
+    "missing-required-section": "validation.required_sections is defined by the schema and the §4.3 notation only; no prose statement requires the listed sections to be present.",
+    "stale-domain-index": "Carried over from the 1.0.0-rc.3 §13 table; no prose statement defines index staleness against validation.stale_after.",
+    "frontmatter-shape": "No prose statement requires frontmatter to decode to a mapping; the schema's root type implies it.",
+    "privacy-public-sensitive": "Carried over from the 1.0.0-rc.3 §13 table (\"Sensitive payload marked public\"); no prose statement ties sensitivity to access_policy."
+  },
+  "retired": []
+}

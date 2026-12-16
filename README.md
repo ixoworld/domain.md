@@ -29,7 +29,7 @@ node packages/cli/dist/cli.js lint examples/project-authoring/domain.md
 ```
 
 Package versions are cut automatically from `main` by semantic-release and published to npm (see
-[RELEASING.md](RELEASING.md)); the bundled specification version is `1.0.0-rc.3`. They are
+[RELEASING.md](RELEASING.md)); the bundled specification version is `1.0.0-rc.4`. They are
 intentionally independent.
 
 ## Library API
@@ -96,8 +96,13 @@ Reports enumerate those unresolved checks.
 
 ## Specification
 
-The current specification is `1.0.0-rc.3`. Read [the generated specification](docs/spec.md) and the
+The current specification is `1.0.0-rc.4`. Read [the generated specification](docs/spec.md) and the
 [machine-readable schema](spec/domain-md.schema.json) together.
+
+rc.4 adds statement traceability and changes no normative meaning. Every normative statement has a stable
+`DMD-NNN` identifier, every lint rule in `spec/rules.ts` cites the statements it enforces, and the
+[statement coverage map](docs/statement-coverage.md) shows which statements static validation verifies.
+`domainmd spec --unchecked` lists the rest. See the [rc.4 migration note](docs/migrations/1.0.0-rc.4.md).
 
 rc.3 treats a constitutional subject as a general semantic role rather than a legal-entity taxon.
 Persons, assets, work, services, claims, evidence, places, biological subjects, networks, and agentic

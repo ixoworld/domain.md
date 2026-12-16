@@ -297,10 +297,10 @@ var require_stdin = __commonJS({
     exports.domain = validate20;
     var schema31 = {
       $schema: 'https://json-schema.org/draft/2020-12/schema',
-      $id: 'urn:ixo:domain-md:schema:1.0.0-rc.3',
+      $id: 'urn:ixo:domain-md:schema:1.0.0-rc.4',
       title: 'IXO domain.md frontmatter',
       description:
-        'Structural and profile-specific validation for domain.md 1.0.0-rc.3. Semantic and runtime conformance checks remain mandatory.',
+        'Structural and profile-specific validation for domain.md 1.0.0-rc.4. Semantic and runtime conformance checks remain mandatory.',
       type: 'object',
       required: [
         'version',
@@ -322,7 +322,7 @@ var require_stdin = __commonJS({
         'critical_do_not',
       ],
       properties: {
-        version: { const: '1.0.0-rc.3' },
+        version: { const: '1.0.0-rc.4' },
         kind: { const: 'domain.md' },
         conformance: { $ref: '#/$defs/conformance' },
         document_revision: { $ref: '#/$defs/nonEmptyString' },
@@ -664,8 +664,8 @@ var require_stdin = __commonJS({
           type: 'object',
           required: ['spec_version', 'schema', 'profile'],
           properties: {
-            spec_version: { const: '1.0.0-rc.3' },
-            schema: { const: 'urn:ixo:domain-md:schema:1.0.0-rc.3' },
+            spec_version: { const: '1.0.0-rc.4' },
+            schema: { const: 'urn:ixo:domain-md:schema:1.0.0-rc.4' },
             profile: { enum: ['authoring_draft', 'persisted_draft', 'anchored', 'runtime'] },
           },
           additionalProperties: false,
@@ -1800,8 +1800,8 @@ var require_stdin = __commonJS({
       type: 'object',
       required: ['spec_version', 'schema', 'profile'],
       properties: {
-        spec_version: { const: '1.0.0-rc.3' },
-        schema: { const: 'urn:ixo:domain-md:schema:1.0.0-rc.3' },
+        spec_version: { const: '1.0.0-rc.4' },
+        schema: { const: 'urn:ixo:domain-md:schema:1.0.0-rc.4' },
         profile: { enum: ['authoring_draft', 'persisted_draft', 'anchored', 'runtime'] },
       },
       additionalProperties: false,
@@ -24182,12 +24182,12 @@ var require_stdin = __commonJS({
           errors++;
         }
         if (data.version !== void 0) {
-          if ('1.0.0-rc.3' !== data.version) {
+          if ('1.0.0-rc.4' !== data.version) {
             const err100 = {
               instancePath: instancePath + '/version',
               schemaPath: '#/properties/version/const',
               keyword: 'const',
-              params: { allowedValue: '1.0.0-rc.3' },
+              params: { allowedValue: '1.0.0-rc.4' },
               message: 'must be equal to constant',
             };
             if (vErrors === null) {
@@ -24281,12 +24281,12 @@ var require_stdin = __commonJS({
               }
             }
             if (data53.spec_version !== void 0) {
-              if ('1.0.0-rc.3' !== data53.spec_version) {
+              if ('1.0.0-rc.4' !== data53.spec_version) {
                 const err106 = {
                   instancePath: instancePath + '/conformance/spec_version',
                   schemaPath: '#/$defs/conformance/properties/spec_version/const',
                   keyword: 'const',
-                  params: { allowedValue: '1.0.0-rc.3' },
+                  params: { allowedValue: '1.0.0-rc.4' },
                   message: 'must be equal to constant',
                 };
                 if (vErrors === null) {
@@ -24298,12 +24298,12 @@ var require_stdin = __commonJS({
               }
             }
             if (data53.schema !== void 0) {
-              if ('urn:ixo:domain-md:schema:1.0.0-rc.3' !== data53.schema) {
+              if ('urn:ixo:domain-md:schema:1.0.0-rc.4' !== data53.schema) {
                 const err107 = {
                   instancePath: instancePath + '/conformance/schema',
                   schemaPath: '#/$defs/conformance/properties/schema/const',
                   keyword: 'const',
-                  params: { allowedValue: 'urn:ixo:domain-md:schema:1.0.0-rc.3' },
+                  params: { allowedValue: 'urn:ixo:domain-md:schema:1.0.0-rc.4' },
                   message: 'must be equal to constant',
                 };
                 if (vErrors === null) {

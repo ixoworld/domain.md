@@ -1,4 +1,4 @@
-version: "1.0.0-rc.3"
+version: "1.0.0-rc.4"
 kind: "domain.md/template-manifest"
 protocol: "did:ixo:entity:protocol:verified-services"
 protocol_version: "1.0.0"
@@ -11,5 +11,5 @@ bundles:
         media_type: "text/markdown"
         max_bytes: 1048576
         cid: null
-        sha256: "3b2d1d34559b1b001ed87aa8a14babb290cda0eab2b38c57340a8d828e1318a5"
+        sha256: "423e1f3840d8509f603842432525b65b7a09f3c56fa24de2d1be169552b86b50"
         required: true

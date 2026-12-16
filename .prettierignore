@@ -5,3 +5,7 @@ packages/cli/assets/
 examples/
 LICENSE
 package-lock.json
+docs/statement-coverage.md
+docs/statement-coverage.json
+spec/statements.json
+spec/statements.lock.json

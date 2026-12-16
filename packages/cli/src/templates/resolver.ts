@@ -6,6 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import ipaddr from 'ipaddr.js';
 
+import { TemplatePolicyError } from './errors.js';
 import type {
   ResolvedTemplateResource,
   TemplateResolver,
@@ -19,11 +20,17 @@ function isPublicAddress(address: string): boolean {
 }
 
 export function validateHttpsTarget(url: URL, addresses: string[] = []): void {
-  if (url.protocol !== 'https:') throw new Error('Only HTTPS template retrieval is allowed.');
-  if (url.username || url.password) throw new Error('Credentials in template URLs are forbidden.');
-  if (!url.hostname) throw new Error('Template URL hostname is required.');
+  if (url.protocol !== 'https:')
+    throw new TemplatePolicyError('Only HTTPS template retrieval is allowed.', 'network-policy');
+  if (url.username || url.password)
+    throw new TemplatePolicyError('Credentials in template URLs are forbidden.', 'network-policy');
+  if (!url.hostname)
+    throw new TemplatePolicyError('Template URL hostname is required.', 'network-policy');
   if (addresses.some((address) => !isPublicAddress(address))) {
-    throw new Error(`Template hostname ${url.hostname} resolves to a non-public address.`);
+    throw new TemplatePolicyError(
+      `Template hostname ${url.hostname} resolves to a non-public address.`,
+      'network-policy',
+    );
   }
 }
 
@@ -36,11 +43,21 @@ export class FileTemplateResolver implements TemplateResolver {
     const path = resolve(uri.startsWith('file:') ? fileURLToPath(uri) : uri);
     const stat = await lstat(path);
     if (!stat.isFile() || stat.isSymbolicLink())
-      throw new Error('Template resources must be regular files, not symlinks.');
+      throw new TemplatePolicyError(
+        'Template resources must be regular files, not symlinks.',
+        'template-contract',
+      );
     if (stat.size > context.maxBytes)
-      throw new Error(`Template resource exceeds ${context.maxBytes} bytes.`);
+      throw new TemplatePolicyError(
+        `Template resource exceeds ${context.maxBytes} bytes.`,
+        'template-contract',
+      );
     const canonical = await realpath(path);
-    if (canonical !== path) throw new Error('Template resource paths must not contain symlinks.');
+    if (canonical !== path)
+      throw new TemplatePolicyError(
+        'Template resource paths must not contain symlinks.',
+        'template-contract',
+      );
     return { uri: pathToFileURL(canonical).href, bytes: await readFile(canonical) };
   }
 
@@ -54,18 +71,27 @@ export class FileTemplateResolver implements TemplateResolver {
       lexicalTraversal.startsWith('/') ||
       lexicalTraversal === ''
     ) {
-      throw new Error(`Template path escapes or aliases the manifest root: ${logicalPath}`);
+      throw new TemplatePolicyError(
+        `Template path escapes or aliases the manifest root: ${logicalPath}`,
+        'template-contract',
+      );
     }
     let current = root;
     for (const component of lexicalTraversal.split(/[\\/]/)) {
       current = resolve(current, component);
       if ((await lstat(current)).isSymbolicLink())
-        throw new Error(`Template path contains a symlink: ${logicalPath}`);
+        throw new TemplatePolicyError(
+          `Template path contains a symlink: ${logicalPath}`,
+          'template-contract',
+        );
     }
     const target = await realpath(requested);
     const traversal = relative(root, target);
     if (traversal.startsWith('..') || traversal.startsWith('/') || traversal === '') {
-      throw new Error(`Template path escapes or aliases the manifest root: ${logicalPath}`);
+      throw new TemplatePolicyError(
+        `Template path escapes or aliases the manifest root: ${logicalPath}`,
+        'template-contract',
+      );
     }
     return pathToFileURL(target).href;
   }
@@ -98,13 +124,20 @@ export class HttpsTemplateResolver implements TemplateResolver {
     validateHttpsTarget(url);
     const addresses = await lookup(url.hostname, { all: true, verbatim: true });
     if (addresses.length === 0)
-      throw new Error(`Template hostname ${url.hostname} did not resolve.`);
+      throw new TemplatePolicyError(
+        `Template hostname ${url.hostname} did not resolve.`,
+        'network-policy',
+      );
     validateHttpsTarget(
       url,
       addresses.map((entry) => entry.address),
     );
     const approved = addresses[0];
-    if (!approved) throw new Error(`Template hostname ${url.hostname} did not resolve.`);
+    if (!approved)
+      throw new TemplatePolicyError(
+        `Template hostname ${url.hostname} did not resolve.`,
+        'network-policy',
+      );
 
     return new Promise((resolvePromise, reject) => {
       const req = request(
@@ -122,7 +155,12 @@ export class HttpsTemplateResolver implements TemplateResolver {
           if (status >= 300 && status < 400 && location) {
             response.resume();
             if (redirects >= this.maxRedirects) {
-              reject(new Error('Template retrieval exceeded the redirect limit.'));
+              reject(
+                new TemplatePolicyError(
+                  'Template retrieval exceeded the redirect limit.',
+                  'network-policy',
+                ),
+              );
               return;
             }
             const redirected = new URL(location, url);
@@ -131,7 +169,12 @@ export class HttpsTemplateResolver implements TemplateResolver {
           }
           if (status !== 200) {
             response.resume();
-            reject(new Error(`Template retrieval returned HTTP ${status}.`));
+            reject(
+              new TemplatePolicyError(
+                `Template retrieval returned HTTP ${status}.`,
+                'network-policy',
+              ),
+            );
             return;
           }
           const chunks: Buffer[] = [];
@@ -139,7 +182,12 @@ export class HttpsTemplateResolver implements TemplateResolver {
           response.on('data', (chunk: Buffer) => {
             size += chunk.length;
             if (size > context.maxBytes) {
-              req.destroy(new Error(`Template resource exceeds ${context.maxBytes} bytes.`));
+              req.destroy(
+                new TemplatePolicyError(
+                  `Template resource exceeds ${context.maxBytes} bytes.`,
+                  'network-policy',
+                ),
+              );
               return;
             }
             chunks.push(chunk);
@@ -156,7 +204,7 @@ export class HttpsTemplateResolver implements TemplateResolver {
         },
       );
       req.setTimeout(context.timeoutMs, () =>
-        req.destroy(new Error('Template retrieval timed out.')),
+        req.destroy(new TemplatePolicyError('Template retrieval timed out.', 'network-policy')),
       );
       req.on('error', reject);
       req.end();
@@ -181,7 +229,8 @@ export class IpfsTemplateResolver implements TemplateResolver {
   async resolve(uri: string, context: TemplateResolverContext): Promise<ResolvedTemplateResource> {
     const source = new URL(uri);
     const cid = source.hostname;
-    if (!cid) throw new Error('IPFS URI must include a CID host.');
+    if (!cid)
+      throw new TemplatePolicyError('IPFS URI must include a CID host.', 'template-contract');
     const path = source.pathname.replace(/^\/+/, '');
     const target = new URL(`ipfs/${cid}/${path}`, this.gateway);
     const result = await this.https.resolve(target.href, context);

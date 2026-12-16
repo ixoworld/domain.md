@@ -17,6 +17,8 @@ export interface Finding {
   path: string;
   location: SourceLocation;
   remediation?: string;
+  /** Specification statements (`DMD-NNN`) the finding traces to. */
+  statements?: string[];
 }
 
 export interface DomainSection {
@@ -45,6 +47,35 @@ export interface ParseResult {
 
 export interface LintOptions extends ParseOptions {
   expectedProfile?: ConformanceProfile;
+  /**
+   * Reference date (`YYYY-MM-DD` or an RFC 3339 date-time) for `stale-domain-index`. Static
+   * validation reads no clock, so the rule is evaluated only when this is supplied.
+   */
+  asOf?: string;
+  /** Attach every statement the static validator cannot verify for the document's profile. */
+  unchecked?: boolean;
+}
+
+export type StatementLayer = 'static' | 'runtime' | 'reading';
+export type StatementCoverage = 'implemented' | 'planned' | 'runtime' | 'reading' | 'uncovered';
+
+/** A specification statement that static validation leaves unverified. */
+export interface UncheckedStatement {
+  id: string;
+  section: string;
+  layer: StatementLayer;
+  coverage: StatementCoverage;
+  /** Conformance profiles for which a runtime statement is reported as unverified. */
+  profiles?: Array<'persisted_draft' | 'anchored' | 'runtime'>;
+}
+
+/** Registry metadata that links a rule code to the statements it enforces. */
+export interface RuleTrace {
+  description: string;
+  scope: 'domain.md' | 'template-manifest' | 'x-oracle-capsule';
+  layer: 'static' | 'runtime';
+  status: 'implemented' | 'runtime' | 'planned';
+  statements: string[];
 }
 
 export interface FindingSummary {
@@ -164,6 +195,8 @@ export interface LintReport {
   summary: FindingSummary;
   findings: Finding[];
   externalChecksRequired: ExternalCheck[];
+  /** Present when `LintOptions.unchecked` is set. */
+  uncheckedStatements?: UncheckedStatement[];
   document?: DomainDocument;
 }
 
